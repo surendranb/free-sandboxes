@@ -1,0 +1,74 @@
+[
+  {
+    "name": "Cloudflare Sandbox",
+    "url": "https://developers.cloudflare.com/sandbox/platform/pricing/",
+    "docs_url": "https://developers.cloudflare.com/sandbox/",
+    "status": "rejected",
+    "evaluated_on": "2026-12-14",
+    "free_type": "None",
+    "summary": "Cloudflare Sandboxes and Containers require a Workers Paid plan to access, and the documentation indicates that instances are billed based on usage (vCPU, memory, disk, network) without a dedicated $0 free tier or free trial credits."
+  },
+  {
+    "name": "Render Sandboxes",
+    "url": "https://render.com/pricing",
+    "docs_url": "https://render.com/docs",
+    "status": "rejected",
+    "evaluated_on": "2026-12-14",
+    "free_type": "None",
+    "summary": "Render offers platform features and general web services with a free tier, but Render Sandboxes limits and pricing require a paid plan without a genuine free tier or trial credits."
+  },
+  {
+    "name": "Baseten Sandboxes",
+    "url": "https://www.baseten.co/pricing/",
+    "docs_url": "https://docs.baseten.co",
+    "status": "rejected",
+    "evaluated_on": "2026-12-14",
+    "free_type": "None",
+    "summary": "The provided documentation does not specify the existence of a free tier or trial credits for Baseten Sandboxes, and pricing or free tier availability cannot be confirmed from the source."
+  },
+  {
+    "name": "Kernel",
+    "url": "https://www.onkernel.com/pricing",
+    "docs_url": "https://docs.onkernel.com",
+    "status": "qualified",
+    "evaluated_on": "2026-12-14",
+    "free_type": "Monthly free",
+    "summary": "Kernel offers a Free plan with a $0 monthly cost that includes $5 of usage credits per month, with no paid base subscription required."
+  },
+  {
+    "name": "Runloop",
+    "url": "https://runloop.ai/pricing",
+    "docs_url": "https://docs.runloop.ai",
+    "status": "rejected",
+    "evaluated_on": "2026-12-14",
+    "free_type": "None",
+    "summary": "The provided documentation details the usage of Runloop's Devboxes and their hourly pricing (ranging from $0.0806/hr to $1.6760/hr depending on size), but it contains no mention of a $0 free tier or trial credits."
+  },
+  {
+    "name": "Hyperbrowser",
+    "url": "https://www.hyperbrowser.ai/pricing",
+    "docs_url": "https://docs.hyperbrowser.ai",
+    "status": "rejected",
+    "evaluated_on": "2026-12-14",
+    "free_type": "None",
+    "summary": "Hyperbrowser bills all sandbox, browser session, and agent usage purely on a prepaid credit basis ($0.001 per credit) or subscription plan, with no recurring monthly free tier or trial credits offered for sandboxes."
+  },
+  {
+    "name": "Azure Container Apps Dynamic Sessions",
+    "url": "https://azure.microsoft.com/en-us/pricing/details/container-apps/",
+    "docs_url": "https://learn.microsoft.com/en-us/azure/container-apps/sessions",
+    "status": "rejected",
+    "evaluated_on": "2026-12-14",
+    "free_type": "None",
+    "summary": "Azure Container Apps dynamic sessions require an active billed Azure subscription and lack a dedicated permanent free sandbox tier outside general new-account Azure trial credits."
+  },
+  {
+    "name": "AWS Bedrock AgentCore",
+    "url": "https://aws.amazon.com/bedrock/pricing/",
+    "docs_url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html",
+    "status": "rejected",
+    "evaluated_on": "2026-12-14",
+    "free_type": "None",
+    "summary": "Amazon Bedrock AgentCore Runtime uses consumption-based billing requiring a Paid AWS account plan rather than a dedicated free sandbox tier."
+  }
+]

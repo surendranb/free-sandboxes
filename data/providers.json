@@ -1,0 +1,985 @@
+{
+  "title": "Free Sandboxes",
+  "tagline": "Free hosted cloud sandboxes you can build and run agents with: grab an API key or CLI login and spin up microVMs, containers, GPUs, or headless browsers for $0. Self-hosted runtimes and pay-from-minute-one sandboxes are excluded.",
+  "verified": "2026-12-14",
+  "website": "https://freesandboxes.dev",
+  "repo": "https://github.com/surendranb/free-sandboxes",
+  "columns": [
+    "Provider",
+    "Free tier",
+    "Sandbox runtime",
+    "Capabilities",
+    "Isolation",
+    "Allowance",
+    "Max session",
+    "Concurrency",
+    "Idle behavior",
+    "Card?"
+  ],
+  "providers": [
+    {
+      "name": "Freestyle",
+      "url": "https://www.freestyle.sh/pricing",
+      "docs_url": "https://docs.freestyle.sh",
+      "free_type": "Monthly free",
+      "access_method": "api_key",
+      "sdk_languages": [
+        "typescript",
+        "rest"
+      ],
+      "card_required": false,
+      "status": "active",
+      "failure_streak": 0,
+      "notes": "Adding a card to a Free account charges $1 USD for verification, which is then automatically refunded. Free tier operates on strict monthly allowances without paid overage.",
+      "sandboxes": [
+        {
+          "name": "Freestyle VM Sandbox",
+          "cost": "$0",
+          "allowance": "200 vCPU-hrs, 400 GiB memory-hrs, 60,000 GiB storage-hrs, 50 GB data transfer per month",
+          "capabilities": [
+            "compute",
+            "persistent_fs",
+            "checkpoints"
+          ],
+          "isolation": "KVM",
+          "vcpu": "4 vCPUs max per VM (40 total)",
+          "ram": "8 GiB max per VM (80 GiB total)",
+          "disk": "32 GB max per VM (320 GB total)",
+          "gpu": "Not published",
+          "max_session": "Unlimited (persistent)",
+          "max_session_minutes": null,
+          "concurrency": "10 concurrent VMs",
+          "concurrency_cap": 10,
+          "idle_behavior": "Persistent disk retained when stopped; paused when allowance exhausted",
+          "verified": "2026-12-14"
+        }
+      ],
+      "verified": "2026-12-14",
+      "verified_method": "docs",
+      "capabilities": [
+        "compute",
+        "persistent_fs",
+        "checkpoints"
+      ]
+    },
+    {
+      "name": "Modal Sandboxes",
+      "url": "https://modal.com/pricing",
+      "docs_url": "https://modal.com/docs/guide/sandbox",
+      "free_type": "Monthly free",
+      "access_method": "api_key",
+      "sdk_languages": [
+        "python",
+        "typescript",
+        "cli"
+      ],
+      "card_required": true,
+      "status": "active",
+      "failure_streak": 0,
+      "notes": "Modal offers $30/month of credits for free on sign-up, supporting serverless container and GPU sandboxes in gVisor or hardware-virtualized microVMs.",
+      "sandboxes": [
+        {
+          "name": "Modal Sandbox (CPU)",
+          "cost": "Pay-as-you-go with $30/month recurring credit",
+          "allowance": "$30/month recurring compute credit",
+          "capabilities": [
+            "compute",
+            "gpu",
+            "persistent_fs",
+            "checkpoints"
+          ],
+          "isolation": "gVisor",
+          "vcpu": "0.125 default request (burst-capable up to limits or available capacity), 1 core = 2 vCPUs optics in docs reference resource parameter conversions or unconstrained burst model limits specified up to 4.0 or more depending on request/limit settings (0.25 vCPU default request context equivalent approximation per current specs or unconstrained up to node limits). Note: CPU parameter specifies physical CPU cores (1 core = 2 vCPUs). Default 0.125 cores (0.25 vCPUs). Max limits up to configurable values (e.g. 4.0 cores). Default request specified as 0.125 CPU cores and 128 MiB memory default request (burst-capable). Setting explicit requests/limits via cpu and memory parameters supported. Let's list typical default requests directly from docs: 0.125 CPU cores (0.25 vCPUs) default request, bursting as needed up to limits or node capacity. Let's record concise exact specs: 0.125 physical CPU cores (0.25 vCPUs) default request; adjustable / optional limits up to 4.0+ cores as needed. Let's provide standard summary string or concise description matching expected format: '0.125 default request cores (0.25 vCPUs)'.",
+          "ram": "128 MiB default request (burst-capable)",
+          "disk": "512 GiB root filesystem (VM runtime)",
+          "gpu": "None",
+          "max_session": "24 hours",
+          "max_session_minutes": 1440,
+          "concurrency": "Not published",
+          "concurrency_cap": null,
+          "idle_behavior": "Optional idle timeout termination",
+          "verified": "2026-12-14"
+        },
+        {
+          "name": "Modal Sandbox (GPU)",
+          "cost": "Pay-as-you-go with $30/month recurring credit",
+          "allowance": "$30/month recurring compute credit",
+          "capabilities": [
+            "compute",
+            "gpu",
+            "persistent_fs",
+            "checkpoints"
+          ],
+          "isolation": "gVisor",
+          "vcpu": "Not published",
+          "ram": "Not published",
+          "disk": "512 GiB root filesystem (VM runtime)",
+          "gpu": "H100, A100-80GB, and others with fallback support",
+          "max_session": "24 hours",
+          "max_session_minutes": 1440,
+          "concurrency": "Not published",
+          "concurrency_cap": null,
+          "idle_behavior": "Optional idle timeout termination",
+          "verified": "2026-12-14"
+        }
+      ],
+      "verified": "2026-12-14",
+      "verified_method": "docs",
+      "capabilities": [
+        "compute",
+        "gpu",
+        "persistent_fs",
+        "checkpoints"
+      ]
+    },
+    {
+      "name": "Upstash Box",
+      "url": "https://upstash.com/pricing",
+      "docs_url": "https://upstash.com/docs/box/overall/pricing",
+      "free_type": "Monthly free",
+      "access_method": "api_key",
+      "sdk_languages": [
+        "typescript",
+        "python",
+        "rest"
+      ],
+      "card_required": false,
+      "status": "active",
+      "failure_streak": 0,
+      "notes": "Hosted sandboxes billed only on active CPU with free memory and automatic idle pause.",
+      "sandboxes": [
+        {
+          "name": "Standard Box",
+          "cost": "$0",
+          "allowance": "5 CPU hours per month",
+          "capabilities": [
+            "compute",
+            "browser",
+            "persistent_fs"
+          ],
+          "isolation": "Unknown",
+          "vcpu": "2 vCPU",
+          "ram": "4 GB RAM",
+          "disk": "10 GB",
+          "gpu": "None",
+          "max_session": "Not published",
+          "max_session_minutes": null,
+          "concurrency": "10 concurrent",
+          "concurrency_cap": 10,
+          "idle_behavior": "Auto-pauses when idle (no CPU charges)",
+          "verified": "2026-12-14"
+        }
+      ],
+      "verified": "2026-12-14",
+      "verified_method": "docs",
+      "capabilities": [
+        "compute",
+        "browser",
+        "persistent_fs"
+      ]
+    },
+    {
+      "name": "Tensorlake",
+      "url": "https://www.tensorlake.ai/pricing",
+      "docs_url": "https://docs.tensorlake.ai",
+      "free_type": "Monthly free",
+      "access_method": "api_key",
+      "sdk_languages": [
+        "python",
+        "rest"
+      ],
+      "card_required": false,
+      "status": "active",
+      "failure_streak": 0,
+      "notes": "Firecracker microVM sandboxes on a $0 forever plan.",
+      "sandboxes": [
+        {
+          "name": "Tensorlake Free Sandbox",
+          "cost": "$0 forever",
+          "allowance": "1 concurrent sandbox, 2-hour max session",
+          "capabilities": [
+            "compute",
+            "persistent_fs",
+            "checkpoints"
+          ],
+          "isolation": "Firecracker",
+          "vcpu": "1 vCPU",
+          "ram": "1 GB",
+          "disk": "10 GB root disk",
+          "gpu": "Not published",
+          "max_session": "2 hours",
+          "max_session_minutes": 120,
+          "concurrency": "1",
+          "concurrency_cap": 1,
+          "idle_behavior": "Not published",
+          "verified": "2026-12-14"
+        }
+      ],
+      "verified": "2026-12-14",
+      "verified_method": "docs",
+      "capabilities": [
+        "compute",
+        "persistent_fs",
+        "checkpoints"
+      ]
+    },
+    {
+      "name": "Vercel Sandbox",
+      "url": "https://vercel.com/pricing",
+      "docs_url": "https://vercel.com/docs/vercel-sandbox",
+      "free_type": "Monthly free",
+      "access_method": "api_key",
+      "sdk_languages": [
+        "typescript",
+        "cli"
+      ],
+      "card_required": false,
+      "status": "active",
+      "failure_streak": 0,
+      "notes": "Ephemeral Linux microVMs included in Vercel Hobby with hard cap pause instead of billing once limits are reached.",
+      "sandboxes": [
+        {
+          "name": "Vercel Sandbox",
+          "cost": "Free",
+          "allowance": "5 hours/mo Active CPU, 420 GB-hrs/mo Provisioned Memory, 5,000 creations/mo, 20 GB/mo Data Transfer",
+          "capabilities": [
+            "compute",
+            "persistent_fs",
+            "checkpoints"
+          ],
+          "isolation": "Firecracker",
+          "vcpu": "up to 4",
+          "ram": "up to 8GB",
+          "disk": "64 GB",
+          "gpu": "None",
+          "max_session": "45 minutes",
+          "max_session_minutes": 45,
+          "concurrency": "10",
+          "concurrency_cap": 10,
+          "idle_behavior": "Not published",
+          "verified": "2026-12-14"
+        }
+      ],
+      "verified": "2026-12-14",
+      "verified_method": "docs",
+      "capabilities": [
+        "compute",
+        "persistent_fs",
+        "checkpoints"
+      ]
+    },
+    {
+      "name": "Railway Sandboxes",
+      "url": "https://railway.com/pricing",
+      "docs_url": "https://docs.railway.com",
+      "free_type": "Monthly free",
+      "access_method": "api_key",
+      "sdk_languages": [
+        "cli",
+        "rest"
+      ],
+      "card_required": false,
+      "status": "active",
+      "failure_streak": 0,
+      "notes": "Container sandboxes drawing from Railway's free workspace credit.",
+      "sandboxes": [
+        {
+          "name": "Railway Sandbox",
+          "cost": "$0",
+          "allowance": "$5 monthly credit",
+          "capabilities": [
+            "compute",
+            "persistent_fs",
+            "checkpoints"
+          ],
+          "isolation": "VM",
+          "vcpu": "2 vCPU",
+          "ram": "2 GB",
+          "disk": "500 MB max volume size",
+          "gpu": "None",
+          "max_session": "Up to 5 min idle timeout",
+          "max_session_minutes": 5,
+          "concurrency": "10 running sandboxes per environment",
+          "concurrency_cap": 10,
+          "idle_behavior": "Not published",
+          "verified": "2026-12-14"
+        }
+      ],
+      "verified": "2026-12-14",
+      "verified_method": "docs",
+      "capabilities": [
+        "compute",
+        "persistent_fs",
+        "checkpoints"
+      ]
+    },
+    {
+      "name": "Google Cloud Run",
+      "url": "https://cloud.google.com/run/pricing",
+      "docs_url": "https://cloud.google.com/run/pricing",
+      "free_type": "Monthly free",
+      "access_method": "cli",
+      "sdk_languages": [
+        "cli",
+        "python",
+        "typescript",
+        "rest"
+      ],
+      "card_required": true,
+      "status": "active",
+      "failure_streak": 0,
+      "notes": "Serverless gVisor containers & jobs with monthly Always Free CPU/RAM/request grants aggregated by GCP billing account (billing account / card required).",
+      "sandboxes": [
+        {
+          "name": "Cloud Run Service (Request-based)",
+          "cost": "$0 up to monthly free tier",
+          "allowance": "180,000 vCPU-sec + 360,000 GiB-sec + 2M requests/mo",
+          "capabilities": [
+            "compute"
+          ],
+          "isolation": "gVisor",
+          "vcpu": "Not published",
+          "ram": "Not published",
+          "disk": "Not published",
+          "gpu": "None",
+          "max_session": "Not published",
+          "max_session_minutes": null,
+          "concurrency": "Not published",
+          "concurrency_cap": null,
+          "idle_behavior": "Not published",
+          "verified": "2026-12-14"
+        },
+        {
+          "name": "Cloud Run Job",
+          "cost": "$0 up to monthly free tier",
+          "allowance": "240,000 vCPU-sec + 450,000 GiB-sec/mo",
+          "capabilities": [
+            "compute"
+          ],
+          "isolation": "gVisor",
+          "vcpu": "Not published",
+          "ram": "Not published",
+          "disk": "Not published",
+          "gpu": "None",
+          "max_session": "Not published",
+          "max_session_minutes": null,
+          "concurrency": "Not published",
+          "concurrency_cap": null,
+          "idle_behavior": "Not published",
+          "verified": "2026-12-14"
+        }
+      ],
+      "capabilities": [
+        "compute"
+      ],
+      "verified": "2026-12-14",
+      "verified_method": "docs"
+    },
+    {
+      "name": "Koyeb",
+      "url": "https://www.koyeb.com/pricing",
+      "docs_url": "https://www.koyeb.com/pricing",
+      "free_type": "Monthly free",
+      "access_method": "api_key",
+      "sdk_languages": [
+        "python",
+        "typescript",
+        "cli",
+        "rest"
+      ],
+      "card_required": true,
+      "status": "active",
+      "failure_streak": 0,
+      "notes": "Eco Free VM instance ($0/hr) running on bare-metal servers with Scale-to-Zero. Card verification required; ephemeral Koyeb Sandboxes SDK bills per-second on Pro/usage tiers.",
+      "sandboxes": [
+        {
+          "name": "Eco Free Instance",
+          "cost": "$0",
+          "allowance": "1 Free Eco VM ($0/hr, scale-to-zero)",
+          "capabilities": [
+            "compute"
+          ],
+          "isolation": "VM",
+          "vcpu": "0.1 vCPU",
+          "ram": "512 MB",
+          "disk": "2000 MB",
+          "gpu": "None",
+          "max_session": "Not published",
+          "max_session_minutes": null,
+          "concurrency": "1",
+          "concurrency_cap": 1,
+          "idle_behavior": "Scale-to-zero",
+          "verified": "2026-12-14"
+        }
+      ],
+      "capabilities": [
+        "compute"
+      ],
+      "verified": "2026-12-14",
+      "verified_method": "docs"
+    },
+    {
+      "name": "Daytona",
+      "url": "https://www.daytona.io/pricing",
+      "docs_url": "https://www.daytona.io/docs",
+      "free_type": "Trial credits",
+      "access_method": "api_key",
+      "sdk_languages": [
+        "python",
+        "typescript",
+        "cli"
+      ],
+      "card_required": false,
+      "status": "active",
+      "failure_streak": 0,
+      "notes": "Cloud AI sandboxes with $200 free compute included and card-free sign up.",
+      "sandboxes": [
+        {
+          "name": "Container Sandbox",
+          "cost": "$0",
+          "allowance": "$200 in free compute",
+          "capabilities": [
+            "compute",
+            "persistent_fs",
+            "checkpoints"
+          ],
+          "isolation": "Container",
+          "vcpu": "1",
+          "ram": "1GiB",
+          "disk": "3GiB",
+          "gpu": "None",
+          "max_session": "Not published",
+          "max_session_minutes": null,
+          "concurrency": "Not published",
+          "concurrency_cap": null,
+          "idle_behavior": "Not published",
+          "verified": "2026-12-14"
+        },
+        {
+          "name": "Linux VM Sandbox",
+          "cost": "$0",
+          "allowance": "$200 in free compute",
+          "capabilities": [
+            "compute",
+            "persistent_fs",
+            "checkpoints"
+          ],
+          "isolation": "VM",
+          "vcpu": "1",
+          "ram": "1GiB",
+          "disk": "3GiB",
+          "gpu": "None",
+          "max_session": "Not published",
+          "max_session_minutes": null,
+          "concurrency": "Not published",
+          "concurrency_cap": null,
+          "idle_behavior": "Not published",
+          "verified": "2026-12-14"
+        },
+        {
+          "name": "GPU Sandbox",
+          "cost": "$0",
+          "allowance": "$200 in free compute",
+          "capabilities": [
+            "compute",
+            "gpu",
+            "persistent_fs",
+            "checkpoints"
+          ],
+          "isolation": "VM",
+          "vcpu": "1",
+          "ram": "1GiB",
+          "disk": "1GiB",
+          "gpu": "None",
+          "max_session": "Not published",
+          "max_session_minutes": null,
+          "concurrency": "Not published",
+          "concurrency_cap": null,
+          "idle_behavior": "Not published",
+          "verified": "2026-12-14"
+        },
+        {
+          "name": "Windows Sandbox",
+          "cost": "$0",
+          "allowance": "$200 in free compute",
+          "capabilities": [
+            "compute",
+            "persistent_fs",
+            "checkpoints"
+          ],
+          "isolation": "VM",
+          "vcpu": "1",
+          "ram": "4GiB",
+          "disk": "30GiB",
+          "gpu": "None",
+          "max_session": "Not published",
+          "max_session_minutes": null,
+          "concurrency": "Not published",
+          "concurrency_cap": null,
+          "idle_behavior": "Not published",
+          "verified": "2026-12-14"
+        }
+      ],
+      "verified": "2026-12-14",
+      "verified_method": "docs",
+      "capabilities": [
+        "compute",
+        "gpu",
+        "persistent_fs",
+        "checkpoints"
+      ]
+    },
+    {
+      "name": "Blaxel",
+      "url": "https://blaxel.ai/pricing",
+      "docs_url": "https://docs.blaxel.ai",
+      "free_type": "Trial credits",
+      "access_method": "api_key",
+      "sdk_languages": [
+        "python",
+        "typescript",
+        "cli"
+      ],
+      "card_required": false,
+      "status": "active",
+      "failure_streak": 0,
+      "notes": "Agent sandboxes with standby memory-freeze at $0 idle compute and upfront trial credits. Tier 0 grants up to 10 concurrent sandboxes.",
+      "sandboxes": [
+        {
+          "name": "Blaxel Cloud Sandbox",
+          "cost": "$0",
+          "allowance": "Up to $200 in free trial credits",
+          "capabilities": [
+            "compute",
+            "persistent_fs",
+            "checkpoints"
+          ],
+          "isolation": "Firecracker",
+          "vcpu": "Scales automatically with memory",
+          "ram": "Up to 256 GB RAM",
+          "disk": "Half of sandbox memory allocation",
+          "gpu": "None",
+          "max_session": "Multiple days",
+          "max_session_minutes": null,
+          "concurrency": "10 concurrent (Tier 0)",
+          "concurrency_cap": 10,
+          "idle_behavior": "Scale to zero after ~5s idle, resume in ~25ms",
+          "verified": "2026-12-14"
+        }
+      ],
+      "verified": "2026-12-14",
+      "verified_method": "docs",
+      "capabilities": [
+        "compute",
+        "persistent_fs",
+        "checkpoints"
+      ]
+    },
+    {
+      "name": "E2B",
+      "url": "https://e2b.dev/pricing",
+      "docs_url": "https://e2b.dev/docs",
+      "free_type": "Trial credits",
+      "access_method": "api_key",
+      "sdk_languages": [
+        "python",
+        "typescript",
+        "cli"
+      ],
+      "card_required": false,
+      "status": "active",
+      "failure_streak": 0,
+      "notes": "No credit card required to start, although some accounts may be asked to verify with a one-time $5 card payment (added as non-refundable usage credits).",
+      "sandboxes": [
+        {
+          "name": "Hobby Sandbox",
+          "cost": "$0",
+          "allowance": "$100 one-time credit",
+          "capabilities": [
+            "compute",
+            "persistent_fs",
+            "checkpoints"
+          ],
+          "isolation": "Firecracker",
+          "vcpu": "8 vCPU",
+          "ram": "8 GiB",
+          "disk": "10 GiB",
+          "gpu": "None",
+          "max_session": "1 hour",
+          "max_session_minutes": 60,
+          "concurrency": "10 concurrent",
+          "concurrency_cap": 10,
+          "idle_behavior": "Auto-pause supported",
+          "verified": "2026-12-14"
+        }
+      ],
+      "verified": "2026-12-14",
+      "verified_method": "docs",
+      "capabilities": [
+        "compute",
+        "persistent_fs",
+        "checkpoints"
+      ]
+    },
+    {
+      "name": "Namespace",
+      "url": "https://namespace.so/pricing",
+      "docs_url": "https://namespace.so/docs",
+      "free_type": "Monthly free",
+      "access_method": "cli",
+      "sdk_languages": [
+        "cli",
+        "rest"
+      ],
+      "card_required": false,
+      "status": "active",
+      "failure_streak": 0,
+      "notes": "Developer plan provides pay-as-you-go access with $0 minimum and includes Linux and macOS instances.",
+      "sandboxes": [
+        {
+          "name": "Devbox",
+          "cost": "Pay as you go ($0 base)",
+          "allowance": "Pay-as-you-go developer tier",
+          "capabilities": [
+            "compute",
+            "macos",
+            "persistent_fs"
+          ],
+          "isolation": "VM",
+          "vcpu": "Up to 32 vCPU",
+          "ram": "8 GB to 64 GB",
+          "disk": "Configurable persistent volume",
+          "gpu": "None",
+          "max_session": "3 hours",
+          "max_session_minutes": 180,
+          "concurrency": "32 vCPU Linux, 12 vCPU macOS",
+          "concurrency_cap": 32,
+          "idle_behavior": "Not published",
+          "verified": "2026-12-14"
+        }
+      ],
+      "verified": "2026-12-14",
+      "verified_method": "docs",
+      "capabilities": [
+        "compute",
+        "macos",
+        "persistent_fs"
+      ]
+    },
+    {
+      "name": "Fly.io Sprites",
+      "url": "https://sprites.dev",
+      "docs_url": "https://fly.io/docs/sprites/",
+      "free_type": "Monthly free",
+      "access_method": "cli",
+      "sdk_languages": [
+        "cli",
+        "typescript",
+        "rest"
+      ],
+      "card_required": false,
+      "status": "active",
+      "failure_streak": 0,
+      "notes": "Stateful Firecracker microVM sandboxes with automatic idle sleep.",
+      "sandboxes": [
+        {
+          "name": "Fly.io Sprites",
+          "cost": "Free ($1 trial credit without card; $5 monthly usage allowance on Free plan with card)",
+          "allowance": "$1 trial credit / $5 usage per month",
+          "capabilities": [
+            "compute",
+            "persistent_fs",
+            "checkpoints"
+          ],
+          "isolation": "Firecracker",
+          "vcpu": "Not published",
+          "ram": "Not published",
+          "disk": "100 GB volume",
+          "gpu": "None",
+          "max_session": "Not published",
+          "max_session_minutes": null,
+          "concurrency": "Not published",
+          "concurrency_cap": null,
+          "idle_behavior": "Computes free when idle, automatic wake on request",
+          "verified": "2026-12-14"
+        }
+      ],
+      "verified": "2026-12-14",
+      "verified_method": "docs",
+      "capabilities": [
+        "compute",
+        "persistent_fs",
+        "checkpoints"
+      ]
+    },
+    {
+      "name": "Steel",
+      "url": "https://steel.dev/pricing",
+      "docs_url": "https://docs.steel.dev",
+      "free_type": "Trial credits",
+      "access_method": "api_key",
+      "sdk_languages": [
+        "python",
+        "typescript",
+        "rest"
+      ],
+      "card_required": false,
+      "status": "active",
+      "failure_streak": 0,
+      "notes": "Hosted headless browser sandboxes for AI agents with free monthly browser hours.",
+      "sandboxes": [
+        {
+          "name": "Launch Browser Session",
+          "cost": "$0",
+          "allowance": "$30 one-time credits",
+          "capabilities": [
+            "compute",
+            "browser",
+            "persistent_fs"
+          ],
+          "isolation": "Managed Browser",
+          "vcpu": "Not published",
+          "ram": "Not published",
+          "disk": "Not published",
+          "gpu": "None",
+          "max_session": "15 minutes",
+          "max_session_minutes": 15,
+          "concurrency": "10",
+          "concurrency_cap": 10,
+          "idle_behavior": "Not published",
+          "verified": "2026-12-14"
+        }
+      ],
+      "verified": "2026-12-14",
+      "verified_method": "docs",
+      "capabilities": [
+        "compute",
+        "browser",
+        "persistent_fs"
+      ]
+    },
+    {
+      "name": "Browserbase",
+      "url": "https://www.browserbase.com/pricing",
+      "docs_url": "https://docs.browserbase.com",
+      "free_type": "Monthly free",
+      "access_method": "api_key",
+      "sdk_languages": [
+        "python",
+        "typescript",
+        "rest"
+      ],
+      "card_required": false,
+      "status": "active",
+      "failure_streak": 0,
+      "notes": "Managed headless Chromium infrastructure with a $0 Developer free tier.",
+      "sandboxes": [
+        {
+          "name": "Managed Browser Session",
+          "cost": "$0/mo",
+          "allowance": "1 browser hour",
+          "capabilities": [
+            "compute",
+            "browser"
+          ],
+          "isolation": "Managed Browser",
+          "vcpu": "Not published",
+          "ram": "Not published",
+          "disk": "Not published",
+          "gpu": "None",
+          "max_session": "15 minutes",
+          "max_session_minutes": 15,
+          "concurrency": "3 concurrent",
+          "concurrency_cap": 3,
+          "idle_behavior": "Not published",
+          "verified": "2026-12-14"
+        }
+      ],
+      "verified": "2026-12-14",
+      "verified_method": "docs",
+      "capabilities": [
+        "compute",
+        "browser"
+      ]
+    },
+    {
+      "name": "Anchor Browser",
+      "url": "https://anchorbrowser.io/pricing",
+      "docs_url": "https://docs.anchorbrowser.io",
+      "free_type": "Monthly free",
+      "access_method": "api_key",
+      "sdk_languages": [
+        "python",
+        "typescript",
+        "rest"
+      ],
+      "card_required": false,
+      "status": "active",
+      "failure_streak": 0,
+      "notes": "Cloud browser sandboxes with built-in stealth and agent session API.",
+      "sandboxes": [
+        {
+          "name": "Cloud Browser Session",
+          "cost": "$0",
+          "allowance": "5 credits/month",
+          "capabilities": [
+            "compute",
+            "browser"
+          ],
+          "isolation": "VM",
+          "vcpu": "Not published",
+          "ram": "Not published",
+          "disk": "Not published",
+          "gpu": "Not published",
+          "max_session": "Not published",
+          "max_session_minutes": null,
+          "concurrency": "Up to 5",
+          "concurrency_cap": 5,
+          "idle_behavior": "Not published",
+          "verified": "2026-12-14"
+        }
+      ],
+      "verified": "2026-12-14",
+      "verified_method": "docs",
+      "capabilities": [
+        "compute",
+        "browser"
+      ]
+    },
+    {
+      "name": "Browserless",
+      "url": "https://www.browserless.io/pricing",
+      "docs_url": "https://docs.browserless.io",
+      "free_type": "Monthly free",
+      "access_method": "api_key",
+      "sdk_languages": [
+        "python",
+        "typescript",
+        "rest"
+      ],
+      "card_required": false,
+      "status": "active",
+      "failure_streak": 0,
+      "notes": "Cloud headless Chromium units with recurring monthly free tier.",
+      "sandboxes": [
+        {
+          "name": "Cloud Browser Session",
+          "cost": "$0/mo",
+          "allowance": "1,000 units/mo",
+          "capabilities": [
+            "browser"
+          ],
+          "isolation": "Managed Browser",
+          "vcpu": "Not published",
+          "ram": "Not published",
+          "disk": "Not published",
+          "gpu": "Not published",
+          "max_session": "2 min",
+          "max_session_minutes": 2,
+          "concurrency": "2 concurrent",
+          "concurrency_cap": 2,
+          "idle_behavior": "Not published",
+          "verified": "2026-12-14"
+        }
+      ],
+      "verified": "2026-12-14",
+      "verified_method": "docs",
+      "capabilities": [
+        "browser"
+      ]
+    },
+    {
+      "name": "Kernel",
+      "url": "https://www.onkernel.com/pricing",
+      "docs_url": "https://www.kernel.sh/docs/info/pricing",
+      "free_type": "Monthly free",
+      "access_method": "api_key",
+      "sdk_languages": [
+        "python",
+        "typescript",
+        "cli",
+        "rest"
+      ],
+      "card_required": false,
+      "status": "active",
+      "failure_streak": 0,
+      "notes": "Hosted browser and computer-use sandboxes with $0 Free plan ($5/mo recurring credits) and Standby Mode.",
+      "sandboxes": [
+        {
+          "name": "Headless Browser",
+          "cost": "$0 + usage ($5 monthly credits included)",
+          "allowance": "$5 credit/mo",
+          "capabilities": [
+            "compute",
+            "browser",
+            "persistent_fs",
+            "checkpoints"
+          ],
+          "isolation": "VM",
+          "vcpu": "Not published",
+          "ram": "1 GB, 2 GB, or 4 GB",
+          "disk": "Not published",
+          "gpu": "Not published",
+          "max_session": "72h (259200 seconds)",
+          "max_session_minutes": 4320,
+          "concurrency": "5 concurrent",
+          "concurrency_cap": 5,
+          "idle_behavior": "Standby Mode stops usage charges",
+          "verified": "2026-12-14"
+        },
+        {
+          "name": "Headful Browser",
+          "cost": "$0 + usage ($5 monthly credits included)",
+          "allowance": "$5 credit/mo",
+          "capabilities": [
+            "compute",
+            "browser",
+            "persistent_fs",
+            "checkpoints"
+          ],
+          "isolation": "VM",
+          "vcpu": "Not published",
+          "ram": "8 GB or 16 GB",
+          "disk": "Not published",
+          "gpu": "Not published",
+          "max_session": "72h (259200 seconds)",
+          "max_session_minutes": 4320,
+          "concurrency": "5 concurrent",
+          "concurrency_cap": 5,
+          "idle_behavior": "Standby Mode stops usage charges",
+          "verified": "2026-12-14"
+        },
+        {
+          "name": "App Invocations",
+          "cost": "$0 + usage ($5 monthly credits included)",
+          "allowance": "$5 credit/mo",
+          "capabilities": [
+            "compute",
+            "browser",
+            "persistent_fs",
+            "checkpoints"
+          ],
+          "isolation": "VM",
+          "vcpu": "Not published",
+          "ram": "4 GB default",
+          "disk": "Not published",
+          "gpu": "Not published",
+          "max_session": "Not published",
+          "max_session_minutes": null,
+          "concurrency": "5 concurrent",
+          "concurrency_cap": 5,
+          "idle_behavior": "Billed for active compute time only",
+          "verified": "2026-12-14"
+        }
+      ],
+      "verified": "2026-12-14",
+      "verified_method": "docs",
+      "capabilities": [
+        "compute",
+        "browser",
+        "persistent_fs",
+        "checkpoints"
+      ]
+    }
+  ]
+}

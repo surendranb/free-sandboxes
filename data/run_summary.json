@@ -1,0 +1,44 @@
+{
+  "run_id": "1780887be5e8",
+  "timestamp": "2026-12-14T17:32:15.381082+00:00",
+  "entry_point": "manual_route",
+  "model_cascade": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite",
+    "gemini-3.6-flash",
+    "gemini-2.5-flash"
+  ],
+  "audited": 1,
+  "active": 0,
+  "changed": 0,
+  "deprecated": 0,
+  "inconclusive": 1,
+  "discovered": 0,
+  "routes": {
+    "web": {
+      "audited": 1,
+      "active": 0,
+      "changed": 0,
+      "deprecated": 0,
+      "inconclusive": 1
+    }
+  },
+  "contradictions": [],
+  "results": [
+    {
+      "provider": "Koyeb",
+      "route": "web",
+      "acquisition_mode": "antigravity_chrome",
+      "ok": false,
+      "status": "inconclusive",
+      "is_free_active": null,
+      "summary": "web acquisition failed (AGENT_TIMEOUT): ",
+      "duration_s": 264.4,
+      "write_applied": false,
+      "review_required": false,
+      "review_reason": "",
+      "sandboxes_before": 0,
+      "sandboxes_after": 0
+    }
+  ]
+}
