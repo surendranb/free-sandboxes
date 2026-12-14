@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Automated verification suite for the programmatic free-* matrix & authoritative projections on freesandboxes.dev."""
+"""Automated verification suite for the programmatic free-* matrix & authoritative projections on freesandboxes.com."""
 
 from __future__ import annotations
 

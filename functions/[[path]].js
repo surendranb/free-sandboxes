@@ -18,7 +18,7 @@ function buildAssetHeaders(assetRes, baseHeaders = {}) {
 
 const FALLBACK_EXEC_GUIDANCE = {
   error: {
-    message: "FreeSandboxes.dev is an open verified catalog and directory of $0 cloud sandboxes, not a sandbox execution proxy. Fetch https://freesandboxes.dev/v1/sandboxes and connect directly to a verified provider SDK/endpoint.",
+    message: "FreeSandboxes.com is an open verified catalog and directory of $0 cloud sandboxes, not a sandbox execution proxy. Fetch https://freesandboxes.com/v1/sandboxes and connect directly to a verified provider SDK/endpoint.",
     type: "catalog_only_directory",
     code: "method_not_allowed",
     param: null,

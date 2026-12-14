@@ -1,4 +1,4 @@
-# FreeSandboxes.dev — Agent Operating Rules
+# FreeSandboxes.com — Agent Operating Rules
 
 ## Core Directive: Real-World Ground Truth Verification
 

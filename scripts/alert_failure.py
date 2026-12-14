@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""CI failure alert script for freesandboxes.dev."""
+"""CI failure alert script for freesandboxes.com."""
 
 from __future__ import annotations
 

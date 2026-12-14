@@ -190,7 +190,7 @@ def _build_reason_prompt(provider: Dict[str, Any], obs: Dict[str, Any], dec: Dic
         )
 
     return (
-        f"You are the catalog evaluation engine for FreeSandboxes.dev.\n"
+        f"You are the catalog evaluation engine for FreeSandboxes.com.\n"
         f"ACQUISITION ROUTE: {route.upper()} ({acq_mode})\n"
         f"{dec_hint}"
         f"PROVIDER: {pname}\n"

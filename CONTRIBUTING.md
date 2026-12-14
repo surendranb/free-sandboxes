@@ -1,6 +1,6 @@
-# Contributing to FreeSandboxes.dev
+# Contributing to FreeSandboxes.com
 
-FreeSandboxes.dev is an open, machine-verified directory of `$0` hosted cloud sandboxes (compute microVMs, containers, GPU sandboxes, and headless browser/computer-use sandboxes) that agents and developers can call with an API key or CLI login—no local setup or paid subscription required.
+FreeSandboxes.com is an open, machine-verified directory of `$0` hosted cloud sandboxes (compute microVMs, containers, GPU sandboxes, and headless browser/computer-use sandboxes) that agents and developers can call with an API key or CLI login—no local setup or paid subscription required.
 
 ## Rules
 

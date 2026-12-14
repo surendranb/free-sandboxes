@@ -2,7 +2,7 @@
   "title": "Free Sandboxes",
   "tagline": "Free hosted cloud sandboxes you can build and run agents with: grab an API key or CLI login and spin up microVMs, containers, GPUs, or headless browsers for $0. Self-hosted runtimes and pay-from-minute-one sandboxes are excluded.",
   "verified": "2026-12-14",
-  "website": "https://freesandboxes.dev",
+  "website": "https://freesandboxes.com",
   "repo": "https://github.com/surendranb/free-sandboxes",
   "columns": [
     "Provider",

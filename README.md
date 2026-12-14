@@ -34,10 +34,10 @@ Verified `2026-12-14` · `26` active providers · `36` active runtimes.
 | [Boat](https://boat.dev) | Time-limited trial | compute, persistent_fs, checkpoints | VM | 25 compute hours | 2 hours (trial) | 100 | Card required |
 
 ## Agent Endpoints
-- `https://freesandboxes.dev/v1/sandboxes` — Machine JSON list of active runtimes
-- `https://freesandboxes.dev/data/providers.json` — Raw verified catalog
-- `https://freesandboxes.dev/llms.txt` & `https://freesandboxes.dev/llms-full.txt` — LLM index & full corpus
-- `https://freesandboxes.dev/skill.md` — Agent skill
+- `https://freesandboxes.com/v1/sandboxes` — Machine JSON list of active runtimes
+- `https://freesandboxes.com/data/providers.json` — Raw verified catalog
+- `https://freesandboxes.com/llms.txt` & `https://freesandboxes.com/llms-full.txt` — LLM index & full corpus
+- `https://freesandboxes.com/skill.md` — Agent skill
 
 ## Local Build & Verification
 ```bash

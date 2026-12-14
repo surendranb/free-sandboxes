@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build static, agent-first FreeSandboxes.dev outputs from data/providers.json."""
+"""Build static, agent-first FreeSandboxes.com outputs from data/providers.json."""
 
 from __future__ import annotations
 
@@ -230,7 +230,7 @@ def build_og_image(dist: Path) -> None:
     fill_rect(0, h - 12, w, 12, ink)
     fill_rect(64, 68, w - 128, 330, ink)
 
-    draw_text(112, 122, "FREESANDBOXES.DEV", 9, white)
+    draw_text(112, 122, "FREESANDBOXES.COM", 9, white)
     draw_text(112, 226, "$0 CLOUD SANDBOXES FOR AGENTS + DEVS", 4, (220, 220, 220, 255))
     draw_text(112, 290, "COMPUTE MICROVMS · BROWSERS · GPUS", 3, (180, 180, 180, 255))
 
@@ -452,7 +452,7 @@ def footer_nav(verified: str, include_newsletter: bool = True) -> str:
       <a href="/skill.md">/skill.md</a> ·
       <a href="/feed.xml">/feed.xml</a>{news_link}
     </div>
-    <p class="fmeta">FreeSandboxes.dev is an open machine-verified directory — never an execution proxy. Built for agents first.</p>
+    <p class="fmeta">FreeSandboxes.com is an open machine-verified directory — never an execution proxy. Built for agents first.</p>
   </div>
 </footer>"""
 
@@ -602,8 +602,8 @@ def build_html() -> str:
 <div id="about">
   <div class="modal">
     <button class="close" type="button">Close</button>
-    <h2>About FreeSandboxes.dev</h2>
-    <p>FreeSandboxes.dev tracks hosted cloud sandbox APIs with real $0 free tiers (recurring monthly allowances, one-time starter credits, and time-limited trials). Self-hosted runtimes and pay-from-minute-one sandboxes are excluded.</p>
+    <h2>About FreeSandboxes.com</h2>
+    <p>FreeSandboxes.com tracks hosted cloud sandbox APIs with real $0 free tiers (recurring monthly allowances, one-time starter credits, and time-limited trials). Self-hosted runtimes and pay-from-minute-one sandboxes are excluded.</p>
     <ul>
       <li><strong>3-Route Verification:</strong> Open JSON feeds -&gt; official <code>llms.txt</code>/<code>.md</code> docs (via <code>gemini-3.5-flash-lite</code>) -&gt; Antigravity Cloud Client remote Chrome (<code>antigravity-preview-09-2026</code>).</li>
       <li><strong>Agent-First Surfaces:</strong> Send <code>Accept: text/markdown</code> to any route or fetch <code>/v1/sandboxes</code>, <code>/data/providers.json</code>, <code>/llms.txt</code>, or <code>/skill.md</code>.</li>
@@ -659,7 +659,7 @@ def build_index_md() -> str:
 
 def build_provider_page(p: dict) -> str:
     ps = slug(p["name"])
-    title = f"{p['name']} Free Tier — FreeSandboxes.dev"
+    title = f"{p['name']} Free Tier — FreeSandboxes.com"
     sboxes = p.get("sandboxes", [])
     headline = sboxes[0]["allowance"] if sboxes else p.get("free_type", "$0 tier")
     desc = f"{p['name']} free cloud sandbox specs: {p['free_type']}, {headline}, {card_label(p)}. Verified {p.get('verified', VERIFIED_MAX)}."
@@ -758,7 +758,7 @@ def _slice_snippet(cfg: dict, matched: list[tuple[dict, dict]]) -> str:
     first_prov = matched[0][0]["name"] if matched else "Freestyle"
     if cfg.get("snippet_kind") == "browser":
         return (
-            f"# Query active browser sandboxes from FreeSandboxes.dev (verified {VERIFIED_MAX})\n"
+            f"# Query active browser sandboxes from FreeSandboxes.com (verified {VERIFIED_MAX})\n"
             f"curl -s {WEBSITE}/v1/sandboxes | jq '.data[] | select(.free_tier.capabilities | index(\"browser\")) | {{provider: .free_tier.provider, allowance: .free_tier.allowance, card: .free_tier.card_required}}'\n"
         )
     return (
@@ -1028,7 +1028,7 @@ def build_v1_endpoints(dist: Path) -> None:
 
     exec_notice = {
         "error": {
-            "message": f"FreeSandboxes.dev is an open verified directory of $0 cloud sandboxes, not an execution proxy. Fetch {WEBSITE}/v1/sandboxes and connect directly to a verified provider SDK.",
+            "message": f"FreeSandboxes.com is an open verified directory of $0 cloud sandboxes, not an execution proxy. Fetch {WEBSITE}/v1/sandboxes and connect directly to a verified provider SDK.",
             "type": "catalog_only_directory",
             "param": None,
             "code": "method_not_allowed",
@@ -1253,9 +1253,9 @@ def main() -> None:
     (DIST / "llms.txt").write_text(build_llms())
     (DIST / "llms-full.txt").write_text(build_llms_full())
     (DIST / "404.html").write_text(
-        "<!doctype html><meta charset='utf-8'><title>Not Found — FreeSandboxes.dev</title>"
+        "<!doctype html><meta charset='utf-8'><title>Not Found — FreeSandboxes.com</title>"
         "<link rel='stylesheet' href='/style.css'><div class='wrap'><h1>404 Not Found</h1>"
-        "<p>Return to <a href='/'>FreeSandboxes.dev</a> or fetch <a href='/v1/sandboxes'>/v1/sandboxes</a>.</p></div>"
+        "<p>Return to <a href='/'>FreeSandboxes.com</a> or fetch <a href='/v1/sandboxes'>/v1/sandboxes</a>.</p></div>"
     )
 
     (DIST / "data" / "providers.json").write_text(json.dumps(DATA, indent=2, ensure_ascii=False) + "\n")

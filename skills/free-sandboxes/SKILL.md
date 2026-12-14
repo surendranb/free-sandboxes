@@ -3,15 +3,15 @@ name: free-sandboxes
 description: Query, filter, and select verified $0 hosted cloud sandboxes (compute microVMs, containers, GPUs, and headless browsers) across 26 active providers and 36 runtimes.
 version: 1.0.0
 updated: 2026-12-14
-homepage: https://freesandboxes.dev
-update_url: https://freesandboxes.dev/skills/free-sandboxes/SKILL.md
-short_url: https://freesandboxes.dev/skill.md
-sandboxes_url: https://freesandboxes.dev/v1/sandboxes
+homepage: https://freesandboxes.com
+update_url: https://freesandboxes.com/skills/free-sandboxes/SKILL.md
+short_url: https://freesandboxes.com/skill.md
+sandboxes_url: https://freesandboxes.com/v1/sandboxes
 ---
 
 # Free Sandboxes Agent Skill
 
-> **Live Freshness Protocol**: Before recommending a sandbox tier, fetch live catalog state at **`https://freesandboxes.dev/v1/sandboxes`** (`https://freesandboxes.dev/llms.txt`, `https://freesandboxes.dev/data/providers.json`). Update this skill from **`https://freesandboxes.dev/skill.md`**.
+> **Live Freshness Protocol**: Before recommending a sandbox tier, fetch live catalog state at **`https://freesandboxes.com/v1/sandboxes`** (`https://freesandboxes.com/llms.txt`, `https://freesandboxes.com/data/providers.json`). Update this skill from **`https://freesandboxes.com/skill.md`**.
 
 ## 1. Quick Selection Heuristics
 
@@ -44,7 +44,7 @@ sandboxes_url: https://freesandboxes.dev/v1/sandboxes
 ```python
 import urllib.request, json
 
-req = urllib.request.Request("https://freesandboxes.dev/v1/sandboxes", headers={"User-Agent": "FreeSandboxes-Agent/1.0"})
+req = urllib.request.Request("https://freesandboxes.com/v1/sandboxes", headers={"User-Agent": "FreeSandboxes-Agent/1.0"})
 with urllib.request.urlopen(req) as resp:
     data = json.load(resp)
     print(f"Catalog has {data['total_sandboxes']} runtimes (verified {data['last_updated']}).")
@@ -55,6 +55,6 @@ with urllib.request.urlopen(req) as resp:
 ```
 
 ## 3. Updates & Ground Truth
-- Interactive Directory: [https://freesandboxes.dev](https://freesandboxes.dev) (e.g. Freestyle)
-- Concise Index: [https://freesandboxes.dev/llms.txt](https://freesandboxes.dev/llms.txt) · Full Corpus: [https://freesandboxes.dev/llms-full.txt](https://freesandboxes.dev/llms-full.txt)
-- Update skill: `curl -fsSL https://freesandboxes.dev/skill.md -o ~/.agents/skills/free-sandboxes/SKILL.md`
+- Interactive Directory: [https://freesandboxes.com](https://freesandboxes.com) (e.g. Freestyle)
+- Concise Index: [https://freesandboxes.com/llms.txt](https://freesandboxes.com/llms.txt) · Full Corpus: [https://freesandboxes.com/llms-full.txt](https://freesandboxes.com/llms-full.txt)
+- Update skill: `curl -fsSL https://freesandboxes.com/skill.md -o ~/.agents/skills/free-sandboxes/SKILL.md`
