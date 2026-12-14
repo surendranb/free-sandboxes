@@ -1,4 +1,4 @@
-"""FreeSandboxes CLI Runner: Unified 3-route entry point for verification, discovery, and rebuild."""
+"""FreeSandboxes 3-Stage CLI Runner: Discover -> Evaluate -> Publish."""
 
 from __future__ import annotations
 
@@ -13,11 +13,11 @@ import time
 import uuid
 
 from core.catalog_schema import enrich_catalog_types
+from core.discover import discover_candidates
+from core.evaluate import audit_catalog_quality, evaluate_all
 from core.model import MODEL_CASCADE, get_api_key
-from core.scout import scout_frontier
 from core.slack import notify_job_completed, notify_job_failed, notify_job_started
 from core.telemetry import tracer
-from core.verifier import audit_catalog_quality, verify_catalog
 
 ROOT = Path(__file__).resolve().parent.parent
 PROVIDERS_PATH = ROOT / "data" / "providers.json"
@@ -38,9 +38,9 @@ def save_json_atomic(path: Path, data: object) -> None:
     tmp.replace(path)
 
 
-def build_and_verify_site() -> None:
-    """Rebuild static site outputs and verify all programmatic /free-*/ routes."""
-    print("\n--- Phase 3: Rebuilding Website & Verifying Programmatic Matrix ---")
+def publish_and_verify_site() -> None:
+    """Stage 3: Deterministic build + matrix/schema contract gates."""
+    print("\n--- Stage 3: Publish (build.py + verify_matrix.py) ---")
     subprocess.run([sys.executable, str(ROOT / "build.py")], cwd=ROOT, check=True)
     subprocess.run([sys.executable, str(ROOT / "scripts" / "verify_matrix.py")], cwd=ROOT, check=True)
 
@@ -56,30 +56,32 @@ def _summarize_routes(results: list[dict]) -> dict:
     return routes
 
 
-def main():
-    parser = argparse.ArgumentParser(description="FreeSandboxes 3-Route Autonomous Engine")
-    parser.add_argument("--verify", action="store_true", help="Run catalog verification across Route 1/2/3")
-    parser.add_argument("--scout", action="store_true", help="Run candidate queue audit")
-    parser.add_argument("--all", action="store_true", help="Run both scout and catalog verification")
-    parser.add_argument("--route", choices=["feed", "api", "web"], default=None, help="Restrict verification to one route")
-    parser.add_argument("--provider", type=str, default=None, help="Verify only providers matching substring")
-    parser.add_argument("--apply", action="store_true", help="Persist catalog updates, run_summary.json, and rebuild site")
-    parser.add_argument("--skip-rebuild", action="store_true", help="Skip running build.py + verify_matrix.py after --apply")
-    parser.add_argument("--no-slack", action="store_true", help="Suppress Slack alerts (dry runs already skip Slack)")
-    parser.add_argument("--limit", type=int, default=None, help="Limit number of catalog providers to verify")
-    parser.add_argument("--force-all", action="store_true", help="Force verification even if already verified today")
-    parser.add_argument("--workers", type=int, default=6, help="Worker pool size (machine docs parallel; Chrome bounded)")
+def main() -> None:
+    parser = argparse.ArgumentParser(description="FreeSandboxes 3-Stage Engine (Discover -> Evaluate -> Publish)")
+    parser.add_argument("--discover", action="store_true", help="Stage 1: Discover new sandbox companies into candidates.json")
+    parser.add_argument("--evaluate", action="store_true", help="Stage 2: Evaluate pending candidates + existing providers")
+    parser.add_argument("--publish", action="store_true", help="Stage 3: Rebuild static/agent site and run matrix verification")
+    parser.add_argument("--all", action="store_true", help="Run all 3 stages: Discover -> Evaluate -> Publish")
+    parser.add_argument("--route", choices=["feed", "api", "web"], default=None)
+    parser.add_argument("--provider", type=str, default=None, help="Evaluate only providers matching substring")
+    parser.add_argument("--apply", action="store_true", help="Persist updates to candidates.json / providers.json / run_summary.json")
+    parser.add_argument("--skip-rebuild", action="store_true", help="Skip Stage 3 rebuild inside --all")
+    parser.add_argument("--no-slack", action="store_true", help="Suppress Slack alerts")
+    parser.add_argument("--limit", type=int, default=None)
+    parser.add_argument("--force-all", action="store_true", help="Force re-evaluation even if verified today")
+    parser.add_argument("--workers", type=int, default=6)
     args = parser.parse_args()
 
-    if not (args.verify or args.scout or args.all or args.route or args.provider):
+    if not (args.discover or args.evaluate or args.publish or args.all or args.route or args.provider):
         parser.print_help()
         sys.exit(1)
 
-    run_verify = bool(args.verify or args.all or args.route or args.provider)
-    run_scout = bool(args.scout or args.all)
+    run_discover = bool(args.discover or args.all)
+    run_evaluate = bool(args.evaluate or args.all or args.route or args.provider)
+    run_publish = bool(args.publish or (args.all and args.apply and not args.skip_rebuild))
 
     key = get_api_key()
-    if not key:
+    if (run_discover or run_evaluate) and not key:
         print("Error: Missing GEMINI_API_KEY or GOOGLE_API_KEY", file=sys.stderr)
         if args.apply and not args.no_slack:
             notify_job_failed("Missing GEMINI_API_KEY or GOOGLE_API_KEY", stage="Initialization")
@@ -95,7 +97,7 @@ def main():
     catalog = load_catalog()
     initial_prov_count = len(catalog.get("providers", []))
     flags = " ".join(sys.argv[1:])
-    print(f"=== FreeSandboxes 3-Route Engine (run_id={run_id}, entry={entry_point}, catalog={initial_prov_count} providers) ===")
+    print(f"=== FreeSandboxes 3-Stage Engine (run_id={run_id}, entry={entry_point}, catalog={initial_prov_count} providers) ===")
 
     send_slack = bool(args.apply and not args.no_slack and not args.provider and not args.route)
     if send_slack:
@@ -103,25 +105,20 @@ def main():
 
     results = []
     discovered = []
+    promoted = []
     contradictions = []
 
     try:
-        if run_scout:
-            print("\n--- Phase 1: Candidate Frontier Scout ---")
-            t_s0 = time.time()
-            discovered = scout_frontier(catalog, apply_updates=args.apply, key=key)
-            tracer.log_span(
-                trace_id,
-                "scout.frontier",
-                t_s0,
-                time.time(),
-                attributes={"discovered_count": len(discovered)},
-            )
-            print(f"Candidate Scout: {len(discovered)} candidates evaluated.")
+        if run_discover:
+            print("\n--- Stage 1: Discover (HN / GitHub / llms.txt Cross-Links + Decision Triage) ---")
+            t_d0 = time.time()
+            discovered = discover_candidates(catalog, apply_updates=args.apply, key=key)
+            tracer.log_span(trace_id, "stage1.discover", t_d0, time.time(), attributes={"discovered_count": len(discovered)})
+            print(f"Discovered {len(discovered)} unseen candidate(s).")
 
-        if run_verify:
-            print("\n--- Phase 2: 3-Route Catalog Verification ---")
-            results = verify_catalog(
+        if run_evaluate:
+            print("\n--- Stage 2: Evaluate (Unified New + Existing Pipeline) ---")
+            results, promoted = evaluate_all(
                 catalog,
                 route_filter=args.route,
                 provider_filter=args.provider,
@@ -149,7 +146,7 @@ def main():
             for q in quality_issues[:15]:
                 print(f"  - {q}")
 
-        if args.apply:
+        if args.apply and (run_evaluate or run_discover):
             active_dates = [
                 p.get("verified", "")
                 for p in catalog.get("providers", [])
@@ -158,25 +155,27 @@ def main():
             catalog["verified"] = max(active_dates) if active_dates else date.today().isoformat()
             save_json_atomic(PROVIDERS_PATH, catalog)
 
-            summary = {
-                "run_id": run_id,
-                "timestamp": datetime.now(timezone.utc).isoformat(),
-                "entry_point": entry_point,
-                "model_cascade": MODEL_CASCADE,
-                "audited": len(results),
-                "active": active_c,
-                "changed": changed_c,
-                "deprecated": dep_c,
-                "inconclusive": inc_c,
-                "discovered": len(discovered),
-                "routes": _summarize_routes(results),
-                "contradictions": contradictions,
-                "results": results,
-            }
-            save_json_atomic(SUMMARY_PATH, summary)
+            if run_evaluate:
+                summary = {
+                    "run_id": run_id,
+                    "timestamp": datetime.now(timezone.utc).isoformat(),
+                    "entry_point": entry_point,
+                    "model_cascade": MODEL_CASCADE,
+                    "audited": len(results),
+                    "active": active_c,
+                    "changed": changed_c,
+                    "deprecated": dep_c,
+                    "inconclusive": inc_c,
+                    "discovered": len(discovered),
+                    "promoted": len(promoted),
+                    "routes": _summarize_routes(results),
+                    "contradictions": contradictions,
+                    "results": results,
+                }
+                save_json_atomic(SUMMARY_PATH, summary)
 
-            if not args.skip_rebuild and (ROOT / "build.py").exists():
-                build_and_verify_site()
+        if run_publish:
+            publish_and_verify_site()
 
         duration = round(time.time() - t0, 2)
         tracer.log_span(
@@ -186,6 +185,8 @@ def main():
             time.time(),
             attributes={
                 "audited": len(results),
+                "discovered": len(discovered),
+                "promoted": len(promoted),
                 "active": active_c,
                 "changed": changed_c,
                 "deprecated": dep_c,
@@ -195,7 +196,7 @@ def main():
         )
         tracer.flush()
 
-        print(f"\n=== Completed in {duration}s (active={active_c}, changed={changed_c}, deprecated={dep_c}, inconclusive={inc_c}) ===")
+        print(f"\n=== Completed in {duration}s (discovered={len(discovered)}, promoted={len(promoted)}, active={active_c}, changed={changed_c}, deprecated={dep_c}, inconclusive={inc_c}) ===")
         if send_slack:
             notify_job_completed(
                 duration_s=duration,

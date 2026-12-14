@@ -12,6 +12,12 @@ CANONICAL_FREE_TYPES = (
     "Promo free (limited time)",
 )
 
+PROVIDER_KINDS = (
+    "turnkey_sandbox",
+    "hyperscaler",
+    "cloud_vps",
+)
+
 SANDBOX_CAPABILITIES = (
     "compute",
     "browser",
@@ -21,10 +27,20 @@ SANDBOX_CAPABILITIES = (
     "checkpoints",
 )
 
+AGENT_PRIMITIVES = (
+    "code_exec",
+    "shell",
+    "filesystem",
+    "browser_cdp",
+    "computer_use",
+    "mcp_server",
+)
+
 ISOLATION_TYPES = (
     "Firecracker",
     "KVM",
     "gVisor",
+    "V8 Isolate",
     "Container",
     "Managed Browser",
     "VM",
@@ -39,6 +55,7 @@ _FREE_TYPE_ALIASES = {
     "recurring monthly free": "Monthly free",
     "$0/mo forever": "Monthly free",
     "free forever": "Monthly free",
+    "always free": "Monthly free",
     "trial credits": "Trial credits",
     "one-time trial credits": "Trial credits",
     "trial credit": "Trial credits",
@@ -56,7 +73,7 @@ _NO_CARD_RE = re.compile(
     re.I,
 )
 _CARD_REQ_RE = re.compile(
-    r"(?<!no )(?<!no-)(?<!without )(?<!without a )\b(?:credit card required|card required|payment method required|verified payment method|pre-auth hold)\b",
+    r"(?<!no )(?<!no-)(?<!without )(?<!without a )\b(?:credit card required|card required|payment method required|verified payment method|pre-auth hold|billing account)\b",
     re.I,
 )
 
@@ -76,18 +93,31 @@ def normalize_free_type(raw: Any, allowance: str = "", notes: str = "") -> str:
         return "Time-limited trial"
     if "credit" in lower or "one-time" in lower:
         return "Trial credits"
-    if "month" in lower or "/mo" in combined or "forever" in combined or "recurring" in combined:
+    if "month" in lower or "/mo" in combined or "forever" in combined or "always free" in combined or "recurring" in combined:
         return "Monthly free"
     if "trial" in lower:
         return "Time-limited trial" if re.search(r"\b\d+[- ]?day\b", combined) else "Trial credits"
     return "Monthly free"
 
 
+def normalize_provider_kind(raw: Any, provider_name: str = "") -> str:
+    s = str(raw or "").strip().lower()
+    if s in PROVIDER_KINDS:
+        return s
+    pname = provider_name.lower()
+    if any(k in pname for k in ("google cloud", "aws", "amazon", "azure", "microsoft", "oracle", "cloudflare")):
+        return "hyperscaler"
+    if any(k in pname for k in ("digitalocean", "linode", "akamai", "vultr", "koyeb", "hetzner")):
+        return "cloud_vps"
+    return "turnkey_sandbox"
+
+
 def normalize_isolation(raw: Any) -> str:
-    """Normalize runtime isolation strings into ISOLATION_TYPES."""
     s = str(raw or "").strip().lower()
     if not s:
         return "Unknown"
+    if "v8" in s or "isolate" in s:
+        return "V8 Isolate"
     if "firecracker" in s:
         return "Firecracker"
     if "gvisor" in s:
@@ -104,7 +134,6 @@ def normalize_isolation(raw: Any) -> str:
 
 
 def parse_duration_minutes(val: Any) -> Optional[int]:
-    """Parse max session durations (e.g. '45m', '2h', '24 hours') into integer minutes."""
     if isinstance(val, (int, float)) and not isinstance(val, bool):
         return int(val) if int(val) > 0 else None
     raw = str(val or "").strip()
@@ -125,19 +154,7 @@ def parse_duration_minutes(val: Any) -> Optional[int]:
     return int(round(num))
 
 
-def format_duration_short(minutes: Optional[int]) -> str:
-    """Format integer minutes into compact display text (e.g. 45m, 2h, 24h)."""
-    if not minutes or minutes <= 0:
-        return ""
-    if minutes % 1440 == 0 and minutes >= 1440:
-        return f"{minutes // 1440}d"
-    if minutes % 60 == 0 and minutes >= 60:
-        return f"{minutes // 60}h"
-    return f"{minutes}m"
-
-
 def parse_concurrency_cap(val: Any) -> Optional[int]:
-    """Extract numeric concurrency cap from strings like '10 concurrent boxes'."""
     if isinstance(val, (int, float)) and not isinstance(val, bool):
         return int(val) if int(val) > 0 else None
     raw = str(val or "").strip()
@@ -154,7 +171,6 @@ def parse_concurrency_cap(val: Any) -> Optional[int]:
 
 
 def infer_card_required(provider: Dict[str, Any], prefer_existing: bool = True) -> bool:
-    """Resolve card_required strictly without losing negative clauses."""
     if prefer_existing and isinstance(provider.get("card_required"), bool):
         return provider["card_required"]
     cost_blob = " ".join(
@@ -173,7 +189,6 @@ def infer_card_required(provider: Dict[str, Any], prefer_existing: bool = True) 
 
 
 def infer_sandbox_capabilities(provider: Dict[str, Any], sandbox: Dict[str, Any]) -> List[str]:
-    """Derive sorted canonical capability tags for a sandbox entry."""
     raw_caps = sandbox.get("capabilities") or provider.get("capabilities") or []
     caps = {str(c).strip().lower() for c in raw_caps if str(c).strip().lower() in SANDBOX_CAPABILITIES}
 
@@ -197,11 +212,11 @@ def infer_sandbox_capabilities(provider: Dict[str, Any], sandbox: Dict[str, Any]
             caps.add("gpu")
     if "macos" in blob or "darwin" in blob or "apple silicon" in blob:
         caps.add("macos")
-    if any(k in blob for k in ("persistent", "volume", "standby", "snapshot", "checkpoint")):
+    if any(k in blob for k in ("persistent", "volume", "standby", "snapshot", "checkpoint", "ampere", "droplet", "linode")):
         caps.add("persistent_fs")
     if any(k in blob for k in ("checkpoint", "snapshot", "standby", "memory freeze", "hibernate")):
         caps.add("checkpoints")
-    if any(k in blob for k in ("microvm", "firecracker", "kvm", "gvisor", "container", "vcpu", "python", "node", "bash", "code execution", "devbox")):
+    if any(k in blob for k in ("microvm", "firecracker", "kvm", "gvisor", "v8 isolate", "container", "vcpu", "ocpu", "vm", "droplet", "lambda", "cloud run", "worker")):
         caps.add("compute")
     if not caps:
         caps.add("compute")
@@ -210,9 +225,34 @@ def infer_sandbox_capabilities(provider: Dict[str, Any], sandbox: Dict[str, Any]
     return sorted(caps, key=lambda c: order.get(c, 999))
 
 
+def infer_agent_primitives(provider: Dict[str, Any]) -> List[str]:
+    explicit = {
+        str(x).strip().lower()
+        for x in (provider.get("agent_primitives") or [])
+        if str(x).strip().lower() in AGENT_PRIMITIVES
+    }
+    caps = set(provider.get("capabilities") or [])
+    blob = f"{provider.get('name', '')} {provider.get('notes', '')} {provider.get('mcp_url', '')}".lower()
+    if "compute" in caps:
+        explicit.add("code_exec")
+        if provider.get("provider_kind") in ("turnkey_sandbox", "cloud_vps") or "vm" in blob or "container" in blob:
+            explicit.add("shell")
+    if "persistent_fs" in caps:
+        explicit.add("filesystem")
+    if "browser" in caps:
+        explicit.add("browser_cdp")
+    if any(k in blob for k in ("computer use", "computer-use", "headful", "desktop", "computer controls")):
+        explicit.add("computer_use")
+    if provider.get("mcp_url") or "mcp" in blob:
+        explicit.add("mcp_server")
+    order = {c: idx for idx, c in enumerate(AGENT_PRIMITIVES)}
+    return sorted(explicit or {"code_exec"}, key=lambda c: order.get(c, 999))
+
+
 def enrich_catalog_types(catalog_data: Dict[str, Any]) -> Dict[str, Any]:
     """Backfill canonical typed fields across every provider and sandbox runtime in-place."""
     for p in catalog_data.get("providers", []):
+        p["provider_kind"] = normalize_provider_kind(p.get("provider_kind"), p.get("name", ""))
         sboxes = p.get("sandboxes", [])
         sample_cost = " ".join(
             f"{s.get('cost', '')} {s.get('allowance', '')}" for s in sboxes[:2] if isinstance(s, dict)
@@ -239,4 +279,5 @@ def enrich_catalog_types(catalog_data: Dict[str, Any]) -> Dict[str, Any]:
             s["concurrency_cap"] = parse_concurrency_cap(s.get("concurrency_cap") or s.get("concurrency"))
         order = {c: idx for idx, c in enumerate(SANDBOX_CAPABILITIES)}
         p["capabilities"] = sorted(prov_caps or {"compute"}, key=lambda c: order.get(c, 999))
+        p["agent_primitives"] = infer_agent_primitives(p)
     return catalog_data

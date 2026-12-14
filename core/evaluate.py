@@ -1,26 +1,41 @@
-"""Catalog Verifier: Reason over 3-route observations using gemini-3.5-flash-lite with strict Write Gate."""
+"""Stage 2 — EVALUATE: Unified evaluation for both new candidates and existing providers.
+
+Flow per entity:
+  1. Acquire (Feed -> llms.txt/.md -> Antigravity Cloud Client)
+  2. Unchanged docs_sha256 fast-path (existing active providers only)
+  3. Decide via Gemini Decisions API (gemini-decision-1, zero output tokens)
+     -> Escalates ambiguous docs to Antigravity Cloud Client (antigravity-preview-09-2026)
+  4. Extract structured specs via gemini-3.5-flash-lite cascade
+  5. Apply Write Gate (candidate promotion/rejection; 2-strike deprecation corroboration; shrink guard)
+"""
 
 from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import date
 import json
+from pathlib import Path
 import threading
 import time
 from typing import Any, Dict, List, Optional
 
 from core.catalog_schema import (
+    AGENT_PRIMITIVES,
     CANONICAL_FREE_TYPES,
     ISOLATION_TYPES,
+    PROVIDER_KINDS,
     PROVIDER_STATUSES,
     SANDBOX_CAPABILITIES,
+    infer_agent_primitives,
     infer_card_required,
     infer_sandbox_capabilities,
     normalize_free_type,
     normalize_isolation,
+    normalize_provider_kind,
     parse_concurrency_cap,
     parse_duration_minutes,
 )
+from core.decision import parse_choice_top, parse_noul_prob, query_decisions
 from core.intake import (
     acquire_observation,
     fetch_web_route_antigravity,
@@ -42,6 +57,12 @@ VERIFIER_SCHEMA = {
         "is_free_active": {"type": "BOOLEAN"},
         "payment_method_required": {"type": "BOOLEAN"},
         "free_type": {"type": "STRING", "enum": list(CANONICAL_FREE_TYPES)},
+        "provider_kind": {"type": "STRING", "enum": list(PROVIDER_KINDS)},
+        "agent_primitives": {
+            "type": "ARRAY",
+            "items": {"type": "STRING", "enum": list(AGENT_PRIMITIVES)},
+        },
+        "mcp_url": {"type": "STRING"},
         "sandboxes": {
             "type": "ARRAY",
             "items": {
@@ -74,7 +95,6 @@ VERIFIER_SCHEMA = {
 
 
 def validate_verification_output(data: dict) -> Optional[str]:
-    """Semantic validator for self-correction loop."""
     if not isinstance(data, dict):
         return "Output must be a JSON object"
     status = data.get("status")
@@ -93,47 +113,103 @@ def validate_verification_output(data: dict) -> Optional[str]:
             return f"free_type '{ft}' must be one of {sorted(ALLOWED_FREE_TYPES)}"
         data["free_type"] = norm_ft
     if status in ("active", "changed") and data.get("is_free_active") and not data["sandboxes"]:
-        return "Active/changed free sandbox provider must include at least 1 sandbox runtime in `sandboxes`"
+        return "Active/changed free sandbox provider must include at least 1 runtime in `sandboxes`"
     return None
 
 
-def _build_reason_prompt(provider: Dict[str, Any], obs: Dict[str, Any]) -> str:
+def run_decision_gate(provider: Dict[str, Any], obs: Dict[str, Any], key: Optional[str]) -> Dict[str, Any]:
+    """Run zero-output-token Gemini Decisions API triage over acquired docs_text."""
+    docs = (obs.get("docs_text") or "").strip()
+    if not key or not docs:
+        return {"available": False}
+    pname = provider.get("name", "Unknown")
+    questions = {
+        "has_pricing": {
+            "type": "noul",
+            "instructions": f"Does this text for {pname} contain concrete pricing, free tier quotas, credits, Always Free grants, or paywall terms?",
+        },
+        "is_cloud_env": {
+            "type": "noul",
+            "instructions": f"Does {pname} provide a hosted cloud execution environment (turnkey sandbox API, cloud browser, hyperscaler container/microVM/serverless compute, or cloud VPS) rather than local-only software?",
+        },
+        "is_free": {
+            "type": "noul",
+            "instructions": f"Can a user or AI agent run workloads on {pname} for $0 (via recurring monthly/Always Free grant, upfront free trial credits, or time-limited free window) WITHOUT paying from minute one?",
+        },
+        "card_req": {
+            "type": "noul",
+            "instructions": f"Does {pname} require a credit card, billing account, or pre-auth hold to activate or use its free tier/credits?",
+        },
+        "free_type": {
+            "type": "choice",
+            "instructions": f"Which free tier model best matches {pname}?",
+            "criteria": {
+                "Monthly free": "Recurring monthly $0 quota, credit, or Always Free monthly grant",
+                "Trial credits": "One-time upfront $ or compute credit without monthly renewal",
+                "Time-limited trial": "Fixed-day evaluation window (e.g. 30-day or 60-day trial)",
+                "Promo free (limited time)": "Temporary promotional $0 access",
+            },
+        },
+        "prov_kind": {
+            "type": "choice",
+            "instructions": f"What category best describes {pname}?",
+            "criteria": {
+                "turnkey_sandbox": "Dedicated sandbox SDK/API or managed cloud browser for agents",
+                "hyperscaler": "Major cloud platform (GCP, AWS, Azure, Cloudflare, Oracle Cloud)",
+                "cloud_vps": "Developer cloud VPS or microVM host (DigitalOcean, Linode, Vultr, Koyeb)",
+            },
+        },
+    }
+    resp = query_decisions(f"PROVIDER: {pname}\nURL: {provider.get('url', '')}\n\n{docs}", questions, key=key)
+    if not resp:
+        return {"available": False}
+    ft_choice, _ = parse_choice_top(resp, "free_type")
+    pk_choice, _ = parse_choice_top(resp, "prov_kind")
+    return {
+        "available": True,
+        "p_pricing": parse_noul_prob(resp, "has_pricing"),
+        "p_cloud": parse_noul_prob(resp, "is_cloud_env"),
+        "p_free": parse_noul_prob(resp, "is_free"),
+        "p_card": parse_noul_prob(resp, "card_req"),
+        "free_type": ft_choice,
+        "provider_kind": pk_choice,
+    }
+
+
+def _build_reason_prompt(provider: Dict[str, Any], obs: Dict[str, Any], dec: Dict[str, Any]) -> str:
     route = obs["route"]
     pname = provider.get("name", "Unknown")
     existing = provider.get("sandboxes", [])
     acq_mode = (obs.get("agent_meta") or {}).get("acquisition_mode", route)
+    dec_hint = ""
+    if dec.get("available"):
+        dec_hint = (
+            f"DECISION TRIAGE SIGNALS: p_pricing={dec.get('p_pricing')}, p_free={dec.get('p_free')}, "
+            f"p_card={dec.get('p_card')}, suggested_free_type={dec.get('free_type')}, "
+            f"suggested_kind={dec.get('provider_kind')}\n\n"
+        )
 
     return (
-        f"You are the catalog verification reasoning engine for FreeSandboxes.dev.\n"
-        f"ACQUISITION ROUTE: {route.upper()} ({acq_mode})\n\n"
+        f"You are the catalog evaluation engine for FreeSandboxes.dev.\n"
+        f"ACQUISITION ROUTE: {route.upper()} ({acq_mode})\n"
+        f"{dec_hint}"
         f"PROVIDER: {pname}\n"
         f"Current Catalog Entry:\n"
-        f"- free_type: {provider.get('free_type')}\n"
+        f"- provider_kind: {provider.get('provider_kind', 'turnkey_sandbox')}\n"
+        f"- free_type: {provider.get('free_type', 'Monthly free')}\n"
         f"- url: {provider.get('url')} | docs_url: {provider.get('docs_url')}\n"
-        f"- notes: {provider.get('notes', '')}\n"
         f"- existing_sandboxes ({len(existing)}): {json.dumps(existing, ensure_ascii=False)}\n\n"
         f"LATEST ACQUIRED TRUTH:\n"
         f"source_urls: {obs.get('source_urls', [])}\n"
-        f"payload:\n{json.dumps(obs.get('payload', {}), ensure_ascii=False)}\n\n"
         f"docs_text:\n{obs.get('docs_text', '')}\n\n"
         "Instructions:\n"
-        "1. Set `status`:\n"
-        "   - 'active': confirmed $0 free cloud sandbox tier active, matching current entry.\n"
-        "   - 'changed': confirmed $0 free tier active, with updated quotas/credits/card policy/specs (or populating an empty stub).\n"
-        "   - 'deprecated': explicitly requires a paid subscription to unlock sandboxes (e.g. $5/mo Workers Paid), bills compute from minute one with zero free allowance/credit, or discontinued.\n"
-        "   - 'inconclusive': machine docs lacked pricing/free-tier/quota confirmation (e.g. SDK docs only without pricing terms) so Route 3 Antigravity Chrome should verify the pricing page live.\n"
-        "2. Set `is_free_active` (true ONLY if a developer/agent can run hosted cloud sandboxes for $0 without paying first).\n"
-        "3. Set `payment_method_required` accurately (true if credit card, billing verification, or pre-auth hold is required even for free tier/credits; false if card-free).\n"
-        "4. Pick canonical `free_type`:\n"
-        "   - 'Monthly free' ($0/mo recurring allowance or forever free tier resetting monthly)\n"
-        "   - 'Trial credits' (one-time upfront $ or compute credit with no monthly renewal)\n"
-        "   - 'Time-limited trial' (fixed-day window like 14-day or 30-day trial)\n"
-        "   - 'Promo free (limited time)' (temporary launch promo)\n"
-        "5. Populate `sandboxes` with each distinct free sandbox runtime/tier offered (1-4 entries max per provider, e.g. 'Cloud Sandbox', 'GPU Sandbox', 'macOS Devbox', 'Browser Session').\n"
-        "   - `capabilities`: subset of ['compute', 'browser', 'gpu', 'macos', 'persistent_fs', 'checkpoints'] — compute and browser are non-exclusive feature tags.\n"
-        "   - `isolation`: one of ['Firecracker', 'KVM', 'gVisor', 'Container', 'Managed Browser', 'VM', 'Unknown'].\n"
-        "   - Keep metrics exact and concise (e.g. `allowance`: '200 vCPU-hrs/mo', `max_session`: '45m' or '24h', `concurrency`: '10 concurrent'). Use 'Not published' when omitted upstream; NEVER invent numbers.\n"
-        "6. Write a concise 1-2 sentence `summary` explaining what was verified and citing exact quotas/terms observed."
+        "1. Set `status`: 'active', 'changed', 'deprecated' (bills from minute 1 with zero free credit/allowance or requires paid subscription like $5/mo Workers Paid for Containers), or 'inconclusive'.\n"
+        "2. Set `is_free_active`: true ONLY if a developer/agent has a genuine $0 monthly/Always Free allowance, upfront trial credits, or time-limited trial (reject '$0 base + pay-as-you-go from minute 1' with zero credit).\n"
+        "3. Set `payment_method_required` accurately.\n"
+        "4. Set `provider_kind`: 'turnkey_sandbox' (E2B/Daytona/Modal/Kernel/etc.), 'hyperscaler' (GCP/AWS/Azure/Cloudflare/Oracle), or 'cloud_vps' (DigitalOcean/Linode/Vultr/Koyeb).\n"
+        "5. Set `agent_primitives` (subset of ['code_exec','shell','filesystem','browser_cdp','computer_use','mcp_server']) and `mcp_url` if a hosted MCP endpoint is documented.\n"
+        "6. Populate `sandboxes` (1-4 distinct $0/free runtimes ONLY — NEVER include paid-only tiers like '$5/mo Workers Paid' inside `sandboxes[]`; note paid add-ons in `notes`) with exact observed `allowance`, `capabilities`, `isolation`, `vcpu`, `ram`, `disk`, `gpu`, `max_session`, `concurrency`, `idle_behavior`. Use 'Not published' when omitted upstream; NEVER invent numbers.\n"
+        "7. Write a concise 1-2 sentence `summary` citing exact verified quotas."
     )
 
 
@@ -279,9 +355,7 @@ def apply_write_gate(
         )
         return outcome
 
-    final_sandboxes = merged_sandboxes if merged_sandboxes else [
-        {**s, "verified": today} for s in old_sandboxes
-    ]
+    final_sandboxes = merged_sandboxes if merged_sandboxes else [{**s, "verified": today} for s in old_sandboxes]
     if not final_sandboxes:
         outcome["review_required"] = True
         outcome["review_reason"] = "Verdict yielded 0 sandboxes while claiming free tier active; blocked."
@@ -293,6 +367,8 @@ def apply_write_gate(
 
     provider["sandboxes"] = final_sandboxes
     provider["verified"] = today
+    if obs.get("docs_sha256"):
+        provider["docs_sha256"] = obs["docs_sha256"]
     acq_mode = (obs.get("agent_meta") or {}).get("acquisition_mode") or route
     provider["verified_method"] = "live-probe" if acq_mode in ("feed", "api") else "docs"
     provider["failure_streak"] = 0
@@ -300,11 +376,24 @@ def apply_write_gate(
     provider.pop("dead", None)
     provider.pop("status_reason", None)
 
+    if verdict.get("provider_kind"):
+        provider["provider_kind"] = normalize_provider_kind(verdict["provider_kind"], provider.get("name", ""))
+    if verdict.get("mcp_url") and str(verdict["mcp_url"]).startswith("http"):
+        provider["mcp_url"] = str(verdict["mcp_url"]).strip()
+
     prov_caps: set[str] = set()
     for s in final_sandboxes:
         prov_caps.update(s.get("capabilities") or [])
     order = {c: idx for idx, c in enumerate(SANDBOX_CAPABILITIES)}
     provider["capabilities"] = sorted(prov_caps or {"compute"}, key=lambda c: order.get(c, 999))
+
+    if verdict.get("agent_primitives"):
+        provider["agent_primitives"] = sorted(
+            set(verdict["agent_primitives"]) | set(infer_agent_primitives(provider)),
+            key=lambda c: AGENT_PRIMITIVES.index(c) if c in AGENT_PRIMITIVES else 999,
+        )
+    else:
+        provider["agent_primitives"] = infer_agent_primitives(provider)
 
     if verdict.get("free_type"):
         provider["free_type"] = normalize_free_type(
@@ -323,14 +412,15 @@ def apply_write_gate(
     return outcome
 
 
-def verify_provider(
+def evaluate_entity(
     provider: Dict[str, Any],
     key: Optional[str] = None,
     apply_updates: bool = False,
     today: Optional[str] = None,
     trace_id: Optional[str] = None,
+    is_new_candidate: bool = False,
 ) -> Dict[str, Any]:
-    """Acquire observation, reason with gemini-3.5-flash-lite, escalate inconclusive docs to Antigravity Chrome, apply Write Gate."""
+    """Unified Stage 2 pipeline: Acquire -> Unchanged-Hash Skip -> Decide (gemini-decision-1) -> Extract -> Write Gate."""
     today = today or date.today().isoformat()
     pname = provider.get("name", "Unknown")
     route = resolve_route(provider)
@@ -339,8 +429,39 @@ def verify_provider(
     obs = acquire_observation(provider, gemini_key=key)
     acq_mode = (obs.get("agent_meta") or {}).get("acquisition_mode") or obs.get("route", route)
 
-    def _reason(cur_obs: Dict[str, Any]) -> Dict[str, Any]:
-        prompt = _build_reason_prompt(provider, cur_obs)
+    # Fast-path for unchanged active existing providers
+    if (
+        not is_new_candidate
+        and obs.get("ok")
+        and obs.get("docs_sha256")
+        and obs["docs_sha256"] == provider.get("docs_sha256")
+        and provider.get("sandboxes")
+        and provider.get("status") == "active"
+    ):
+        if apply_updates:
+            provider["verified"] = today
+            for s in provider["sandboxes"]:
+                s["verified"] = today
+        return {
+            "provider": pname,
+            "route": route,
+            "acquisition_mode": f"{acq_mode}:hash_match",
+            "ok": True,
+            "status": "active",
+            "is_free_active": True,
+            "summary": "Live docs hash unchanged; verified active with zero generative calls.",
+            "duration_s": round(time.time() - t0, 2),
+            "write_applied": bool(apply_updates),
+            "review_required": False,
+            "review_reason": "",
+            "sandboxes_before": len(provider["sandboxes"]),
+            "sandboxes_after": len(provider["sandboxes"]),
+        }
+
+    dec: Dict[str, Any] = {"available": False}
+
+    def _reason(cur_obs: Dict[str, Any], cur_dec: Dict[str, Any]) -> Dict[str, Any]:
+        prompt = _build_reason_prompt(provider, cur_obs, cur_dec)
         return call_with_self_correction(
             prompt,
             VERIFIER_SCHEMA,
@@ -356,26 +477,61 @@ def verify_provider(
             "summary": f"{route} acquisition failed ({obs.get('error_code')}): {obs.get('docs_text', '')[:160]}",
         }
     else:
-        verdict = _reason(obs)
-        # Escalate llms.txt/.md -> Antigravity Chrome ONLY when docs were genuinely inconclusive, NEVER on Gemini API outages
-        if (
+        dec = run_decision_gate(provider, obs, key=key)
+        p_pricing = dec.get("p_pricing")
+        p_free = dec.get("p_free")
+        p_cloud = dec.get("p_cloud")
+
+        # Escalate to Antigravity Cloud Client if Decisions API detects missing pricing or uncertain eligibility
+        need_chrome = (
             acq_mode == "llms_md"
-            and verdict.get("status") == "inconclusive"
-            and not verdict.get("_model_failed")
+            and dec.get("available")
             and key
-        ):
+            and (
+                (p_pricing is not None and p_pricing < 0.65)
+                or (p_free is not None and 0.25 < p_free < 0.80)
+            )
+        )
+        if need_chrome:
             chrome_obs = fetch_web_route_antigravity(provider, gemini_key=key)
-            acq_mode = "llms_then_chrome"
-            obs = chrome_obs
             if chrome_obs.get("ok"):
-                verdict = _reason(chrome_obs)
-            else:
-                verdict = {
-                    "status": "inconclusive",
-                    "is_free_active": None,
-                    "sandboxes": [],
-                    "summary": f"llms.txt inconclusive & Chrome fallback failed ({chrome_obs.get('error_code')})",
-                }
+                acq_mode = "llms_then_chrome"
+                obs = chrome_obs
+                dec = run_decision_gate(provider, obs, key=key)
+                p_free = dec.get("p_free")
+                p_cloud = dec.get("p_cloud")
+
+        # High-confidence non-free rejection from Decisions API saves generative extraction
+        if dec.get("available") and ((p_cloud is not None and p_cloud <= 0.25) or (p_free is not None and p_free <= 0.20)):
+            verdict = {
+                "status": "deprecated",
+                "is_free_active": False,
+                "payment_method_required": bool((dec.get("p_card") or 0) >= 0.5),
+                "sandboxes": [],
+                "summary": f"Decision gate rejected $0 free eligibility (p_free={p_free}, p_cloud={p_cloud}).",
+            }
+        else:
+            verdict = _reason(obs, dec)
+            # Fallback Chrome escalation if generative extractor still says inconclusive (never on API errors)
+            if (
+                acq_mode == "llms_md"
+                and verdict.get("status") == "inconclusive"
+                and not verdict.get("_model_failed")
+                and key
+            ):
+                chrome_obs = fetch_web_route_antigravity(provider, gemini_key=key)
+                acq_mode = "llms_then_chrome"
+                obs = chrome_obs
+                if chrome_obs.get("ok"):
+                    dec = run_decision_gate(provider, obs, key=key)
+                    verdict = _reason(chrome_obs, dec)
+                else:
+                    verdict = {
+                        "status": "inconclusive",
+                        "is_free_active": None,
+                        "sandboxes": [],
+                        "summary": f"llms.txt inconclusive & Chrome fallback failed ({chrome_obs.get('error_code')})",
+                    }
 
     gate = apply_write_gate(provider, obs, verdict, today=today, apply_updates=apply_updates)
     duration_s = round(time.time() - t0, 2)
@@ -384,19 +540,19 @@ def verify_provider(
         meta = obs.get("agent_meta") or {}
         tracer.log_span(
             trace_id,
-            f"verify.{route}",
+            f"evaluate.{route}",
             t0,
             time.time(),
             attributes={
                 "provider.name": pname,
+                "is_new_candidate": is_new_candidate,
                 "route": route,
                 "acquisition_mode": acq_mode,
+                "decision.p_free": dec.get("p_free"),
                 "http.status_class": classify_http_status(obs.get("http_status"), obs.get("error_code")),
                 "verdict.status": verdict.get("status", "inconclusive"),
                 "write_applied": gate["write_applied"],
-                "review_required": gate["review_required"],
                 "antigravity.steps": meta.get("steps"),
-                "antigravity.tokens": meta.get("total_tokens"),
             },
             status_code=1 if obs.get("ok") else 2,
             status_message=verdict.get("summary", "")[:200],
@@ -416,7 +572,6 @@ def verify_provider(
 
 
 def audit_catalog_quality(catalog_data: dict) -> List[str]:
-    """Validate structural invariants on data/providers.json."""
     issues: List[str] = []
     seen_names: set[str] = set()
     for p in catalog_data.get("providers", []):
@@ -426,6 +581,8 @@ def audit_catalog_quality(catalog_data: dict) -> List[str]:
         seen_names.add(pname)
         if p.get("free_type") not in CANONICAL_FREE_TYPES:
             issues.append(f"{pname}: non-canonical free_type '{p.get('free_type')}'")
+        if p.get("provider_kind") not in PROVIDER_KINDS:
+            issues.append(f"{pname}: invalid provider_kind '{p.get('provider_kind')}'")
         if not isinstance(p.get("card_required"), bool):
             issues.append(f"{pname}: missing boolean card_required")
         if p.get("status") not in PROVIDER_STATUSES:
@@ -443,7 +600,7 @@ def audit_catalog_quality(catalog_data: dict) -> List[str]:
     return issues
 
 
-def verify_catalog(
+def evaluate_all(
     catalog_data: dict,
     route_filter: Optional[str] = None,
     provider_filter: Optional[str] = None,
@@ -452,11 +609,16 @@ def verify_catalog(
     force_all: bool = False,
     workers: int = 6,
     trace_id: Optional[str] = None,
-) -> List[Dict[str, Any]]:
-    """Run parallel 3-route verification across eligible providers."""
+    candidates_path: Optional[Path] = None,
+    include_candidates: bool = True,
+) -> tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+    """Evaluate existing providers AND pending candidates through one unified Stage 2 pipeline."""
     today = date.today().isoformat()
     key = get_api_key()
-    candidates = []
+    root = Path(__file__).resolve().parent.parent
+    cpath = candidates_path or (root / "data" / "candidates.json")
+
+    existing_targets = []
     for p in catalog_data.get("providers", []):
         if p.get("dead") or p.get("status") == "deprecated":
             continue
@@ -466,28 +628,92 @@ def verify_catalog(
             continue
         if not force_all and not provider_filter and p.get("verified") == today and p.get("sandboxes"):
             continue
-        candidates.append(p)
+        existing_targets.append(p)
+
+    queue: List[dict] = []
+    pending_candidates: List[tuple[dict, dict]] = []
+    known_names = {p.get("name", "").lower() for p in catalog_data.get("providers", [])}
+    if include_candidates and cpath.exists() and not route_filter:
+        try:
+            loaded = json.loads(cpath.read_text(encoding="utf-8"))
+            if isinstance(loaded, list):
+                queue = loaded
+                for item in queue:
+                    if not isinstance(item, dict) or item.get("status") != "pending":
+                        continue
+                    nm = str(item.get("name") or "").strip()
+                    if not nm or nm.lower() in known_names:
+                        continue
+                    if provider_filter and provider_filter.lower() not in nm.lower():
+                        continue
+                    stub = {
+                        "name": nm,
+                        "url": item.get("url", ""),
+                        "docs_url": item.get("docs_url") or item.get("url", ""),
+                        "free_type": "Monthly free",
+                        "access_method": "api_key",
+                        "sdk_languages": ["rest"],
+                        "card_required": False,
+                        "status": "active",
+                        "failure_streak": 0,
+                        "notes": "",
+                        "sandboxes": [],
+                    }
+                    pending_candidates.append((item, stub))
+        except Exception:
+            queue = []
 
     if limit:
-        candidates = candidates[:limit]
+        existing_targets = existing_targets[:limit]
 
     results: List[Dict[str, Any]] = []
+    promoted: List[Dict[str, Any]] = []
     lock = threading.Lock()
 
-    def _run_one(prov: Dict[str, Any]) -> Dict[str, Any]:
-        res = verify_provider(prov, key=key, apply_updates=apply_updates, today=today, trace_id=trace_id)
+    def _run_existing(prov: Dict[str, Any]) -> Dict[str, Any]:
+        res = evaluate_entity(prov, key=key, apply_updates=apply_updates, today=today, trace_id=trace_id, is_new_candidate=False)
         with lock:
             print(
                 f"  [{res['route'].upper()}:{res['acquisition_mode']}] {res['provider']} -> "
-                f"{res['status'].upper()} ({res['sandboxes_before']}->{res['sandboxes_after']} sandboxes, {res['duration_s']}s)"
+                f"{res['status'].upper()} ({res['sandboxes_before']}->{res['sandboxes_after']} runtimes, {res['duration_s']}s)"
             )
             if res["review_required"]:
                 print(f"    [WRITE GATE] {res['review_reason']}")
         return res
 
-    with ThreadPoolExecutor(max_workers=max(1, min(workers, len(candidates) or 1))) as pool:
-        futs = [pool.submit(_run_one, p) for p in candidates]
+    def _run_candidate(pair: tuple[dict, dict]) -> Dict[str, Any]:
+        item, stub = pair
+        res = evaluate_entity(stub, key=key, apply_updates=True, today=today, trace_id=trace_id, is_new_candidate=True)
+        with lock:
+            if res.get("write_applied") and stub.get("sandboxes"):
+                item["status"] = "promoted"
+                item["evaluated_on"] = today
+                item["summary"] = res["summary"]
+                if apply_updates:
+                    catalog_data["providers"].append(stub)
+                promoted.append(stub)
+                print(f"  [CANDIDATE:PROMOTED] {stub['name']} -> {len(stub['sandboxes'])} runtimes ({res['duration_s']}s)")
+            elif res.get("is_free_active") is False or res.get("status") == "deprecated":
+                item["status"] = "rejected"
+                item["evaluated_on"] = today
+                item["summary"] = res["summary"]
+                print(f"  [CANDIDATE:REJECTED] {stub['name']} -> {res['summary'][:100]}")
+            else:
+                item["evaluated_on"] = today
+                item["summary"] = res["summary"]
+                print(f"  [CANDIDATE:PENDING] {stub['name']} -> {res['status']}")
+        return res
+
+    all_tasks = len(existing_targets) + len(pending_candidates)
+    with ThreadPoolExecutor(max_workers=max(1, min(workers, all_tasks or 1))) as pool:
+        futs = [pool.submit(_run_existing, p) for p in existing_targets]
+        futs += [pool.submit(_run_candidate, pair) for pair in pending_candidates]
         for f in as_completed(futs):
             results.append(f.result())
 
-    return results
+    if apply_updates and queue:
+        tmp = cpath.with_suffix(".json.tmp")
+        tmp.write_text(json.dumps(queue, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        tmp.replace(cpath)
+
+    return results, promoted

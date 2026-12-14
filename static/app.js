@@ -25,7 +25,9 @@ const tools = {
       type: "object",
       properties: {
         query: { type: "string", description: "Search keyword across provider or sandbox name" },
+        provider_kind: { type: "string", description: "Filter by kind: turnkey_sandbox, hyperscaler, or cloud_vps" },
         capability: { type: "string", description: "Filter by capability (compute, browser, gpu, macos, persistent_fs, checkpoints)" },
+        agent_primitive: { type: "string", description: "Filter by agent primitive (code_exec, shell, filesystem, browser_cdp, computer_use, mcp_server)" },
         free_type: { type: "string", description: "Filter by free tier type ('Monthly free', 'Trial credits', 'Time-limited trial', 'Promo free (limited time)')" },
         no_card_only: { type: "boolean", description: "If true, exclude providers requiring a credit card" },
         min_session_minutes: { type: "number", description: "Minimum session length in minutes" }
@@ -34,24 +36,31 @@ const tools = {
     execute: async (params = {}) => {
       trackMcpCall("search_sandboxes", params);
       const q = (params.query || "").toLowerCase();
+      const pk = (params.provider_kind || "").toLowerCase();
       const cap = (params.capability || "").toLowerCase();
+      const ap = (params.agent_primitive || "").toLowerCase();
       const ft = (params.free_type || "").toLowerCase();
       const noCard = Boolean(params.no_card_only);
       const minMins = Number(params.min_session_minutes || 0);
       const out = [];
       for (const p of DATA.providers) {
         if (noCard && p.card_required) continue;
+        if (pk && (p.provider_kind || "").toLowerCase() !== pk) continue;
         if (ft && !p.free_type.toLowerCase().includes(ft)) continue;
+        if (ap && !(p.agent_primitives || []).map(x => x.toLowerCase()).includes(ap)) continue;
         for (const s of p.sandboxes || []) {
           const caps = (s.capabilities || []).map(c => c.toLowerCase());
           if (cap && !caps.includes(cap)) continue;
           if (minMins > 0 && (!s.max_session_minutes || s.max_session_minutes < minMins)) continue;
-          const hay = `${p.name} ${s.name} ${s.allowance} ${s.isolation} ${caps.join(" ")}`.toLowerCase();
+          const hay = `${p.name} ${p.provider_kind || ""} ${s.name} ${s.allowance} ${s.isolation} ${caps.join(" ")}`.toLowerCase();
           if (q && !hay.includes(q)) continue;
           out.push({
             provider: p.name,
+            provider_kind: p.provider_kind || "turnkey_sandbox",
             free_type: p.free_type,
             card_required: p.card_required,
+            agent_primitives: p.agent_primitives || [],
+            mcp_url: p.mcp_url || "",
             sandbox: s.name,
             allowance: s.allowance,
             capabilities: s.capabilities,
@@ -172,12 +181,16 @@ function render(app) {
 
   const chips = [
     ["all", "All"],
-    ["monthly", "Monthly free"],
-    ["credits", "Trial credits"],
+    ["turnkey_sandbox", "Turnkey"],
+    ["hyperscaler", "Hyperscalers"],
+    ["cloud_vps", "Cloud VPS"],
     ["nocard", "No card"],
+    ["monthly", "Monthly free"],
+    ["credits", "Trials"],
     ["compute", "Compute"],
     ["browser", "Browser"],
     ["gpu", "GPU"],
+    ["mcp", "MCP"],
   ];
 
   sidebar.innerHTML = `<input id="filter" type="text" placeholder="Filter provider or runtime…" autocomplete="off">
@@ -188,9 +201,11 @@ function render(app) {
 
   function matchesChip(p) {
     if (chip === "all") return true;
+    if (chip === "turnkey_sandbox" || chip === "hyperscaler" || chip === "cloud_vps") return p.provider_kind === chip;
     if (chip === "monthly") return p.free_type === "Monthly free";
     if (chip === "credits") return p.free_type === "Trial credits" || p.free_type === "Time-limited trial";
     if (chip === "nocard") return !p.card_required;
+    if (chip === "mcp") return (p.agent_primitives || []).includes("mcp_server");
     return (p.capabilities || []).includes(chip);
   }
 
@@ -221,16 +236,20 @@ function render(app) {
       advisory = `<div class="advisory-warn">Stale verification (${esc(p.verified)}): unconfirmed in recent runs.</div>`;
     }
     const cardChip = p.card_required ? `<span class="badge-card">Card required</span>` : `<span class="amchip">No card</span>`;
+    const kindLabels = { turnkey_sandbox: "Turnkey", hyperscaler: "Hyperscaler", cloud_vps: "Cloud VPS" };
+    const kindChip = `<span class="amchip">${esc(kindLabels[p.provider_kind] || "Turnkey")}</span>`;
     const capChips = (p.capabilities || []).map(c => `<span class="amchip">${esc(c)}</span>`).join("");
+    const mcpLine = p.mcp_url ? `<div class="pnotes"><strong>MCP:</strong> <code>${esc(p.mcp_url)}</code></div>` : "";
     const methodLabel = p.verified_method === "live-probe" ? "verified via live feed/API" : "verified via llms.txt / Antigravity Chrome";
     const sboxes = p.sandboxes || [];
     panel.innerHTML = `<div class="panel-head">
       <div class="provider-title-row">
         <h2 style="display:inline;margin:0;">${esc(p.name)}</h2>
-        <span class="ftype">${esc(p.free_type)}</span><span class="amchip">${esc(AM[p.access_method] || p.access_method)}</span>${cardChip}${capChips}
+        <span class="ftype">${esc(p.free_type)}</span>${kindChip}<span class="amchip">${esc(AM[p.access_method] || p.access_method)}</span>${cardChip}${capChips}
       </div>
       <a class="purl" href="${esc(p.url)}" target="_blank" rel="noopener" style="display:inline-block;margin-top:4px;">${esc(p.url)}</a>
       <div class="pnotes">${esc(p.notes)}</div>
+      ${mcpLine}
       ${advisory}
     </div>
     <div class="table-wrap"><table><thead><tr>

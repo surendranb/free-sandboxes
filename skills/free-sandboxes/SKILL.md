@@ -1,6 +1,6 @@
 ---
 name: free-sandboxes
-description: Query, filter, and select verified $0 hosted cloud sandboxes (compute microVMs, containers, GPUs, and headless browsers) across 18 active providers and 25 runtimes.
+description: Query, filter, and select verified $0 hosted cloud sandboxes (compute microVMs, containers, GPUs, and headless browsers) across 26 active providers and 36 runtimes.
 version: 1.0.0
 updated: 2026-12-14
 homepage: https://freesandboxes.dev
@@ -36,8 +36,8 @@ sandboxes_url: https://freesandboxes.dev/v1/sandboxes
 - **Browserless**: Monthly free (No card) — `Cloud Browser Session` · 1,000 units/mo · Isolation: Managed Browser · Docs: https://docs.browserless.io
 
 ### D. Credit Card Policy
-- **No credit card required:** Freestyle, Upstash Box, Tensorlake, Vercel Sandbox, Railway Sandboxes, Daytona, Blaxel, E2B, Namespace, Fly.io Sprites, Steel, Browserbase, Anchor Browser, Browserless, Kernel
-- **Card / billing setup required:** Modal Sandboxes, Google Cloud Run, Koyeb
+- **No credit card required:** Freestyle, Upstash Box, Tensorlake, Vercel Sandbox, Railway Sandboxes, Daytona, Blaxel, E2B, Fly.io Sprites, Steel, Browserbase, Anchor Browser, Browserless, Kernel, Cloudflare Workers, Droneship
+- **Card / billing setup required:** Modal Sandboxes, Google Cloud, Koyeb, AWS, Microsoft Azure, Oracle Cloud (OCI), DigitalOcean, Linode (Akamai), Vultr, Boat
 
 ## 2. Live Verification Step
 

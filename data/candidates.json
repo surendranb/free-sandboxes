@@ -54,21 +54,145 @@
     "summary": "Hyperbrowser bills all sandbox, browser session, and agent usage purely on a prepaid credit basis ($0.001 per credit) or subscription plan, with no recurring monthly free tier or trial credits offered for sandboxes."
   },
   {
-    "name": "Azure Container Apps Dynamic Sessions",
-    "url": "https://azure.microsoft.com/en-us/pricing/details/container-apps/",
-    "docs_url": "https://learn.microsoft.com/en-us/azure/container-apps/sessions",
+    "name": "Namespace",
+    "url": "https://namespace.so/pricing",
+    "docs_url": "https://namespace.so/docs",
     "status": "rejected",
     "evaluated_on": "2026-12-14",
-    "free_type": "None",
-    "summary": "Azure Container Apps dynamic sessions require an active billed Azure subscription and lack a dedicated permanent free sandbox tier outside general new-account Azure trial credits."
+    "summary": "Developer plan is $0 base Pay-As-You-Go ($0.001-$0.004/min) with no included free usage per billing-and-limits.md."
   },
   {
-    "name": "AWS Bedrock AgentCore",
-    "url": "https://aws.amazon.com/bedrock/pricing/",
-    "docs_url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html",
+    "name": "cloud-worker",
+    "url": "https://cloudworker.shreyasbuilds.dev/",
+    "docs_url": "https://cloudworker.shreyasbuilds.dev/",
+    "source": "github_search",
+    "discovered_on": "2026-12-14",
+    "status": "pending"
+  },
+  {
+    "name": "codewire",
+    "url": "https://codewire.sh",
+    "docs_url": "https://codewire.sh",
+    "source": "github_search",
+    "discovered_on": "2026-12-14",
     "status": "rejected",
     "evaluated_on": "2026-12-14",
-    "free_type": "None",
-    "summary": "Amazon Bedrock AgentCore Runtime uses consumption-based billing requiring a Paid AWS account plan rather than a dedicated free sandbox tier."
+    "summary": "Codewire offers per-second billing against prepaid compute credits or one-time purchases (€5–€1,000) with no ongoing free tier or trial credits included."
+  },
+  {
+    "name": "eva",
+    "url": "https://eva.vedantb.com",
+    "docs_url": "https://eva.vedantb.com",
+    "source": "github_search",
+    "discovered_on": "2026-12-14",
+    "status": "pending"
+  },
+  {
+    "name": "tapetum",
+    "url": "https://tapetum.dev",
+    "docs_url": "https://tapetum.dev",
+    "source": "github_search",
+    "discovered_on": "2026-12-14",
+    "status": "pending"
+  },
+  {
+    "name": "Boat",
+    "url": "https://boat.dev",
+    "docs_url": "https://boat.dev",
+    "source": "llms_cross_link",
+    "discovered_on": "2026-12-14",
+    "status": "promoted",
+    "evaluated_on": "2026-12-14",
+    "summary": "Boat offers full Linux VMs for agents with a 7-day free trial providing 25 compute hours (requires a credit card). Paid plans start at $20/month which includes matching VM time."
+  },
+  {
+    "name": "InstaBox",
+    "url": "https://instabox.dev",
+    "docs_url": "https://instabox.dev",
+    "source": "llms_cross_link",
+    "discovered_on": "2026-12-14",
+    "status": "pending"
+  },
+  {
+    "name": "Tenki",
+    "url": "https://tenki.dev",
+    "docs_url": "https://tenki.dev",
+    "source": "llms_cross_link",
+    "discovered_on": "2026-12-14",
+    "status": "pending"
+  },
+  {
+    "name": "CreateOS",
+    "url": "https://createos.dev",
+    "docs_url": "https://createos.dev",
+    "source": "llms_cross_link",
+    "discovered_on": "2026-12-14",
+    "status": "pending"
+  },
+  {
+    "name": "Tilde",
+    "url": "https://trytilde.ai",
+    "docs_url": "https://trytilde.ai",
+    "source": "hn_algolia",
+    "discovered_on": "2026-12-14",
+    "status": "pending"
+  },
+  {
+    "name": "Padar.ai",
+    "url": "https://www.padar.ai/",
+    "docs_url": "https://www.padar.ai/",
+    "source": "hn_algolia",
+    "discovered_on": "2026-12-14",
+    "status": "pending"
+  },
+  {
+    "name": "I built a shared drive that runs web apps",
+    "url": "https://www.usefolio.ai",
+    "docs_url": "https://www.usefolio.ai",
+    "source": "hn_algolia",
+    "discovered_on": "2026-12-14",
+    "status": "pending"
+  },
+  {
+    "name": "Offstage",
+    "url": "https://offstage.cloud/",
+    "docs_url": "https://offstage.cloud/",
+    "source": "hn_algolia",
+    "discovered_on": "2026-12-14",
+    "status": "pending"
+  },
+  {
+    "name": "Droneship",
+    "url": "https://droneship.run/",
+    "docs_url": "https://droneship.run/",
+    "source": "hn_algolia",
+    "discovered_on": "2026-12-14",
+    "status": "promoted",
+    "evaluated_on": "2026-12-14",
+    "summary": "Droneship provides cloud sandboxes for coding agents with a free tier during early access offering up to 30 sandbox hours a month and up to 5 concurrent sandboxes."
+  },
+  {
+    "name": "BugDojo",
+    "url": "https://thebugdojo.com",
+    "docs_url": "https://thebugdojo.com",
+    "source": "hn_algolia",
+    "discovered_on": "2026-12-14",
+    "status": "pending"
+  },
+  {
+    "name": "Nico",
+    "url": "https://nico.app/",
+    "docs_url": "https://nico.app/",
+    "source": "hn_algolia",
+    "discovered_on": "2026-12-14",
+    "status": "pending"
+  },
+  {
+    "name": "Momentic (YC W24)",
+    "url": "https://momentic.ai/",
+    "docs_url": "https://momentic.ai/",
+    "source": "hn_algolia",
+    "discovered_on": "2026-12-14",
+    "status": "pending"
   }
 ]

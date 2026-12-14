@@ -13,12 +13,13 @@ import struct
 import zlib
 
 from core.catalog_schema import (
+    AGENT_PRIMITIVES,
     CANONICAL_FREE_TYPES,
     ISOLATION_TYPES,
+    PROVIDER_KINDS,
     PROVIDER_STATUSES,
     SANDBOX_CAPABILITIES,
     enrich_catalog_types,
-    format_duration_short,
 )
 
 ROOT = Path(__file__).resolve().parent
@@ -362,6 +363,38 @@ FREE_PAGES_CONFIG = {
         "filter_sb": lambda p, s: True,
         "snippet_kind": "compute",
     },
+    "free-turnkey-sandboxes": {
+        "h1": "Free Turnkey Agent Sandboxes",
+        "title": "Free Turnkey Agent Sandboxes — One-Call $0 MicroVM & Browser SDKs",
+        "meta_desc": "Dedicated $0 cloud sandbox APIs for AI agents (E2B, Daytona, Modal, Freestyle, Upstash Box, Kernel, Steel, Browserbase).",
+        "filter_prov": lambda p: provider_is_active(p) and p.get("provider_kind") == "turnkey_sandbox",
+        "filter_sb": lambda p, s: True,
+        "snippet_kind": "compute",
+    },
+    "free-hyperscaler-sandboxes": {
+        "h1": "Free Hyperscaler Cloud Sandboxes",
+        "title": "Free Hyperscaler Sandboxes — Google Cloud, AWS, Azure, Cloudflare & OCI",
+        "meta_desc": "Always Free tiers and starter credits from Google Cloud, AWS, Microsoft Azure, Cloudflare Workers, and Oracle Cloud for running agent workloads.",
+        "filter_prov": lambda p: provider_is_active(p) and p.get("provider_kind") == "hyperscaler",
+        "filter_sb": lambda p, s: True,
+        "snippet_kind": "compute",
+    },
+    "free-vps-trial-sandboxes": {
+        "h1": "Free Cloud VPS & MicroVM Trials",
+        "title": "Free Cloud VPS Trials — DigitalOcean, Linode, Vultr & Koyeb",
+        "meta_desc": "Free cloud VMs and 30–60 day trial credits ($100–$300) across DigitalOcean, Linode (Akamai), Vultr, and Koyeb.",
+        "filter_prov": lambda p: provider_is_active(p) and p.get("provider_kind") == "cloud_vps",
+        "filter_sb": lambda p, s: True,
+        "snippet_kind": "compute",
+    },
+    "free-mcp-sandboxes": {
+        "h1": "Free MCP-Ready Cloud Sandboxes",
+        "title": "Free MCP-Ready Sandboxes — $0 Cloud Sandboxes With Hosted MCP Servers",
+        "meta_desc": "Free hosted cloud sandboxes that expose an official Model Context Protocol (MCP) server for AI coding agents.",
+        "filter_prov": lambda p: provider_is_active(p) and "mcp_server" in (p.get("agent_primitives") or []),
+        "filter_sb": lambda p, s: True,
+        "snippet_kind": "browser",
+    },
 }
 
 
@@ -383,9 +416,9 @@ def _match_slice(cfg: dict) -> list[tuple[dict, dict]]:
 def footer_nav(verified: str, include_newsletter: bool = True) -> str:
     act = active_providers()
     slice_links = {s: cfg["h1"] for s, cfg in FREE_PAGES_CONFIG.items()}
-    col1 = ["free-cloud-sandboxes", "free-no-card-sandboxes", "free-monthly-sandboxes", "free-trial-credit-sandboxes"]
-    col2 = ["free-compute-sandboxes", "free-browser-sandboxes", "free-gpu-sandboxes", "free-persistent-sandboxes"]
-    col3 = ["free-microvm-sandboxes", "free-python-sandboxes", "free-typescript-sandboxes", "free-ai-agent-sandboxes"]
+    col1 = ["free-cloud-sandboxes", "free-turnkey-sandboxes", "free-hyperscaler-sandboxes", "free-vps-trial-sandboxes", "free-no-card-sandboxes", "free-monthly-sandboxes"]
+    col2 = ["free-compute-sandboxes", "free-browser-sandboxes", "free-gpu-sandboxes", "free-persistent-sandboxes", "free-trial-credit-sandboxes"]
+    col3 = ["free-microvm-sandboxes", "free-mcp-sandboxes", "free-python-sandboxes", "free-typescript-sandboxes", "free-ai-agent-sandboxes"]
 
     def _li(items):
         return "\n".join(f'<li><a href="/{k}/">{esc(slice_links[k])}</a></li>' for k in items if k in slice_links)
@@ -840,7 +873,8 @@ def build_llms() -> str:
         allowance = p["sandboxes"][0]["allowance"] if p.get("sandboxes") else p["free_type"]
         lines.append(
             f"- [{p['name']}]({WEBSITE}/providers/{slug(p['name'])}/index.md): "
-            f"{p['free_type']} | {card_label(p)} | caps={','.join(p.get('capabilities', []))} | {allowance} ({s_names})"
+            f"{p.get('provider_kind', 'turnkey_sandbox')} | {p['free_type']} | {card_label(p)} | "
+            f"caps={','.join(p.get('capabilities', []))} | primitives={','.join(p.get('agent_primitives', []))} | {allowance} ({s_names})"
         )
     lines += ["", "## Slices"]
     for s, cfg in sorted(FREE_PAGES_CONFIG.items()):
@@ -873,11 +907,12 @@ def build_schema() -> dict:
                 "type": "array",
                 "items": {
                     "type": "object",
-                    "required": ["name", "url", "free_type", "card_required", "status", "capabilities", "sandboxes"],
+                    "required": ["name", "url", "provider_kind", "free_type", "card_required", "status", "capabilities", "agent_primitives", "sandboxes"],
                     "properties": {
                         "name": {"type": "string"},
                         "url": {"type": "string"},
                         "docs_url": {"type": "string"},
+                        "provider_kind": {"type": "string", "enum": list(PROVIDER_KINDS)},
                         "free_type": {"type": "string", "enum": list(CANONICAL_FREE_TYPES)},
                         "card_required": {"type": "boolean"},
                         "status": {"type": "string", "enum": list(PROVIDER_STATUSES)},
@@ -885,6 +920,10 @@ def build_schema() -> dict:
                         "capabilities": {
                             "type": "array",
                             "items": {"type": "string", "enum": list(SANDBOX_CAPABILITIES)},
+                        },
+                        "agent_primitives": {
+                            "type": "array",
+                            "items": {"type": "string", "enum": list(AGENT_PRIMITIVES)},
                         },
                         "sandboxes": {
                             "type": "array",
@@ -931,10 +970,13 @@ def build_v1_endpoints(dist: Path) -> None:
                 "owned_by": p["name"],
                 "free_tier": {
                     "provider": p["name"],
+                    "provider_kind": p.get("provider_kind", "turnkey_sandbox"),
                     "provider_url": p["url"],
                     "docs_url": p.get("docs_url") or p["url"],
                     "access_method": p.get("access_method", "api_key"),
                     "sdk_languages": p.get("sdk_languages", []),
+                    "agent_primitives": p.get("agent_primitives", []),
+                    "mcp_url": p.get("mcp_url") or "",
                     "free_type": p["free_type"],
                     "card_required": p.get("card_required", False),
                     "status": p.get("status", "active"),

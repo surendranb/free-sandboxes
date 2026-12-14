@@ -60,6 +60,12 @@
         "compute",
         "persistent_fs",
         "checkpoints"
+      ],
+      "provider_kind": "turnkey_sandbox",
+      "agent_primitives": [
+        "code_exec",
+        "shell",
+        "filesystem"
       ]
     },
     {
@@ -130,6 +136,12 @@
         "gpu",
         "persistent_fs",
         "checkpoints"
+      ],
+      "provider_kind": "turnkey_sandbox",
+      "agent_primitives": [
+        "code_exec",
+        "shell",
+        "filesystem"
       ]
     },
     {
@@ -176,6 +188,13 @@
         "compute",
         "browser",
         "persistent_fs"
+      ],
+      "provider_kind": "turnkey_sandbox",
+      "agent_primitives": [
+        "code_exec",
+        "shell",
+        "filesystem",
+        "browser_cdp"
       ]
     },
     {
@@ -221,6 +240,12 @@
         "compute",
         "persistent_fs",
         "checkpoints"
+      ],
+      "provider_kind": "turnkey_sandbox",
+      "agent_primitives": [
+        "code_exec",
+        "shell",
+        "filesystem"
       ]
     },
     {
@@ -266,6 +291,12 @@
         "compute",
         "persistent_fs",
         "checkpoints"
+      ],
+      "provider_kind": "turnkey_sandbox",
+      "agent_primitives": [
+        "code_exec",
+        "shell",
+        "filesystem"
       ]
     },
     {
@@ -311,12 +342,18 @@
         "compute",
         "persistent_fs",
         "checkpoints"
+      ],
+      "provider_kind": "turnkey_sandbox",
+      "agent_primitives": [
+        "code_exec",
+        "shell",
+        "filesystem"
       ]
     },
     {
-      "name": "Google Cloud Run",
-      "url": "https://cloud.google.com/run/pricing",
-      "docs_url": "https://cloud.google.com/run/pricing",
+      "name": "Google Cloud",
+      "url": "https://cloud.google.com/free",
+      "docs_url": "https://cloud.google.com/free/docs/free-cloud-features",
       "free_type": "Monthly free",
       "access_method": "cli",
       "sdk_languages": [
@@ -328,7 +365,7 @@
       "card_required": true,
       "status": "active",
       "failure_streak": 0,
-      "notes": "Serverless gVisor containers & jobs with monthly Always Free CPU/RAM/request grants aggregated by GCP billing account (billing account / card required).",
+      "notes": "GCP Always Free tier (Cloud Run + 1 e2-micro VM in us-west1/us-central1/us-east1) plus $300 90-day trial credit for new billing accounts.",
       "sandboxes": [
         {
           "name": "Cloud Run Service (Request-based)",
@@ -367,13 +404,40 @@
           "concurrency_cap": null,
           "idle_behavior": "Not published",
           "verified": "2026-12-14"
+        },
+        {
+          "name": "Compute Engine e2-micro",
+          "cost": "$0 Always Free",
+          "allowance": "1 e2-micro VM/mo + 30 GB Standard PD (US regions) + $300 90-day trial",
+          "capabilities": [
+            "compute",
+            "persistent_fs"
+          ],
+          "isolation": "KVM",
+          "vcpu": "2 vCPU (0.25 baseline, burstable)",
+          "ram": "1 GB",
+          "disk": "30 GB Standard PD",
+          "gpu": "None",
+          "max_session": "Always-on (monthly hours)",
+          "max_session_minutes": null,
+          "concurrency": "1 continuous instance",
+          "concurrency_cap": 1,
+          "idle_behavior": "Persistent VM",
+          "verified": "2026-12-14"
         }
       ],
       "capabilities": [
-        "compute"
+        "compute",
+        "persistent_fs"
       ],
       "verified": "2026-12-14",
-      "verified_method": "docs"
+      "verified_method": "docs",
+      "provider_kind": "hyperscaler",
+      "agent_primitives": [
+        "code_exec",
+        "shell",
+        "filesystem"
+      ]
     },
     {
       "name": "Koyeb",
@@ -416,7 +480,12 @@
         "compute"
       ],
       "verified": "2026-12-14",
-      "verified_method": "docs"
+      "verified_method": "docs",
+      "provider_kind": "cloud_vps",
+      "agent_primitives": [
+        "code_exec",
+        "shell"
+      ]
     },
     {
       "name": "Daytona",
@@ -527,6 +596,12 @@
         "gpu",
         "persistent_fs",
         "checkpoints"
+      ],
+      "provider_kind": "turnkey_sandbox",
+      "agent_primitives": [
+        "code_exec",
+        "shell",
+        "filesystem"
       ]
     },
     {
@@ -573,6 +648,12 @@
         "compute",
         "persistent_fs",
         "checkpoints"
+      ],
+      "provider_kind": "turnkey_sandbox",
+      "agent_primitives": [
+        "code_exec",
+        "shell",
+        "filesystem"
       ]
     },
     {
@@ -619,51 +700,12 @@
         "compute",
         "persistent_fs",
         "checkpoints"
-      ]
-    },
-    {
-      "name": "Namespace",
-      "url": "https://namespace.so/pricing",
-      "docs_url": "https://namespace.so/docs",
-      "free_type": "Monthly free",
-      "access_method": "cli",
-      "sdk_languages": [
-        "cli",
-        "rest"
       ],
-      "card_required": false,
-      "status": "active",
-      "failure_streak": 0,
-      "notes": "Developer plan provides pay-as-you-go access with $0 minimum and includes Linux and macOS instances.",
-      "sandboxes": [
-        {
-          "name": "Devbox",
-          "cost": "Pay as you go ($0 base)",
-          "allowance": "Pay-as-you-go developer tier",
-          "capabilities": [
-            "compute",
-            "macos",
-            "persistent_fs"
-          ],
-          "isolation": "VM",
-          "vcpu": "Up to 32 vCPU",
-          "ram": "8 GB to 64 GB",
-          "disk": "Configurable persistent volume",
-          "gpu": "None",
-          "max_session": "3 hours",
-          "max_session_minutes": 180,
-          "concurrency": "32 vCPU Linux, 12 vCPU macOS",
-          "concurrency_cap": 32,
-          "idle_behavior": "Not published",
-          "verified": "2026-12-14"
-        }
-      ],
-      "verified": "2026-12-14",
-      "verified_method": "docs",
-      "capabilities": [
-        "compute",
-        "macos",
-        "persistent_fs"
+      "provider_kind": "turnkey_sandbox",
+      "agent_primitives": [
+        "code_exec",
+        "shell",
+        "filesystem"
       ]
     },
     {
@@ -710,6 +752,12 @@
         "compute",
         "persistent_fs",
         "checkpoints"
+      ],
+      "provider_kind": "turnkey_sandbox",
+      "agent_primitives": [
+        "code_exec",
+        "shell",
+        "filesystem"
       ]
     },
     {
@@ -756,6 +804,13 @@
         "compute",
         "browser",
         "persistent_fs"
+      ],
+      "provider_kind": "turnkey_sandbox",
+      "agent_primitives": [
+        "code_exec",
+        "shell",
+        "filesystem",
+        "browser_cdp"
       ]
     },
     {
@@ -800,6 +855,12 @@
       "capabilities": [
         "compute",
         "browser"
+      ],
+      "provider_kind": "turnkey_sandbox",
+      "agent_primitives": [
+        "code_exec",
+        "shell",
+        "browser_cdp"
       ]
     },
     {
@@ -844,6 +905,14 @@
       "capabilities": [
         "compute",
         "browser"
+      ],
+      "mcp_url": "https://api.anchorbrowser.io/v1/mcp",
+      "provider_kind": "turnkey_sandbox",
+      "agent_primitives": [
+        "code_exec",
+        "shell",
+        "browser_cdp",
+        "mcp_server"
       ]
     },
     {
@@ -886,6 +955,10 @@
       "verified_method": "docs",
       "capabilities": [
         "browser"
+      ],
+      "provider_kind": "turnkey_sandbox",
+      "agent_primitives": [
+        "browser_cdp"
       ]
     },
     {
@@ -979,6 +1052,524 @@
         "browser",
         "persistent_fs",
         "checkpoints"
+      ],
+      "provider_kind": "turnkey_sandbox",
+      "agent_primitives": [
+        "code_exec",
+        "shell",
+        "filesystem",
+        "browser_cdp",
+        "computer_use"
+      ]
+    },
+    {
+      "name": "AWS",
+      "url": "https://aws.amazon.com/free/",
+      "docs_url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/",
+      "provider_kind": "hyperscaler",
+      "free_type": "Monthly free",
+      "access_method": "cli",
+      "sdk_languages": [
+        "python",
+        "typescript",
+        "cli",
+        "rest"
+      ],
+      "card_required": true,
+      "status": "active",
+      "failure_streak": 0,
+      "verified": "2026-12-14",
+      "verified_method": "docs",
+      "notes": "AWS Always Free (Lambda 1M req + 400k GB-sec/mo), 12-mo EC2 t2/t3.micro (750 hrs/mo), plus up to $200 new-account credits covering Bedrock AgentCore microVMs.",
+      "sandboxes": [
+        {
+          "name": "AWS Lambda (Always Free)",
+          "cost": "$0 Always Free",
+          "allowance": "1M requests + 400,000 GB-sec/mo forever",
+          "capabilities": [
+            "compute"
+          ],
+          "isolation": "Firecracker",
+          "vcpu": "Scales with memory",
+          "ram": "128 MB - 10 GB",
+          "disk": "512 MB - 10 GB /tmp",
+          "gpu": "None",
+          "max_session": "15 min",
+          "max_session_minutes": 15,
+          "concurrency": "1000",
+          "concurrency_cap": 1000,
+          "idle_behavior": "Scale to zero per invocation",
+          "verified": "2026-12-14"
+        },
+        {
+          "name": "EC2 Micro & Bedrock AgentCore ($200 Credit)",
+          "cost": "$0 via trial / 12-mo free tier",
+          "allowance": "750 hrs/mo t2/t3.micro (12 mo) + up to $200 new-account credits",
+          "capabilities": [
+            "compute",
+            "browser",
+            "persistent_fs"
+          ],
+          "isolation": "Firecracker",
+          "vcpu": "Up to 2 vCPU (micro)",
+          "ram": "1 GiB (micro)",
+          "disk": "30 GB EBS (12 mo)",
+          "gpu": "Not on free tier",
+          "max_session": "Continuous / 8 hrs AgentCore",
+          "max_session_minutes": 480,
+          "concurrency": "Account quota",
+          "concurrency_cap": null,
+          "idle_behavior": "Stop/scale per service",
+          "verified": "2026-12-14"
+        }
+      ],
+      "capabilities": [
+        "compute",
+        "browser",
+        "persistent_fs"
+      ],
+      "agent_primitives": [
+        "code_exec",
+        "shell",
+        "filesystem",
+        "browser_cdp"
+      ]
+    },
+    {
+      "name": "Microsoft Azure",
+      "url": "https://azure.microsoft.com/en-us/free/",
+      "docs_url": "https://learn.microsoft.com/en-us/azure/container-apps/sessions",
+      "provider_kind": "hyperscaler",
+      "free_type": "Monthly free",
+      "access_method": "cli",
+      "sdk_languages": [
+        "python",
+        "typescript",
+        "cli",
+        "rest"
+      ],
+      "card_required": true,
+      "status": "active",
+      "failure_streak": 0,
+      "verified": "2026-12-14",
+      "verified_method": "docs",
+      "notes": "Azure Container Apps includes an Always Free monthly grant (180k vCPU-sec + 360k GiB-sec + 2M requests/mo) plus $200 30-day starter credit usable on Hyper-V Dynamic Sessions.",
+      "sandboxes": [
+        {
+          "name": "Azure Container Apps (Always Free)",
+          "cost": "$0 Always Free",
+          "allowance": "180,000 vCPU-sec + 360,000 GiB-sec + 2M requests/mo",
+          "capabilities": [
+            "compute"
+          ],
+          "isolation": "Container",
+          "vcpu": "Consumption plan",
+          "ram": "Consumption plan",
+          "disk": "Ephemeral",
+          "gpu": "None",
+          "max_session": "Not published",
+          "max_session_minutes": null,
+          "concurrency": "Not published",
+          "concurrency_cap": null,
+          "idle_behavior": "Scale to zero",
+          "verified": "2026-12-14"
+        },
+        {
+          "name": "Azure Dynamic Sessions ($200 Credit)",
+          "cost": "$0 via $200 30-day credit",
+          "allowance": "$200 starter credit (30 days) for Hyper-V isolated sessions",
+          "capabilities": [
+            "compute"
+          ],
+          "isolation": "VM",
+          "vcpu": "Not published",
+          "ram": "Not published",
+          "disk": "Ephemeral",
+          "gpu": "None",
+          "max_session": "Not published",
+          "max_session_minutes": null,
+          "concurrency": "Pool-based",
+          "concurrency_cap": null,
+          "idle_behavior": "Session idle expiry",
+          "verified": "2026-12-14"
+        }
+      ],
+      "capabilities": [
+        "compute"
+      ],
+      "agent_primitives": [
+        "code_exec",
+        "shell"
+      ]
+    },
+    {
+      "name": "Cloudflare Workers",
+      "url": "https://developers.cloudflare.com/workers/platform/pricing/",
+      "docs_url": "https://developers.cloudflare.com/workers/platform/limits/",
+      "provider_kind": "hyperscaler",
+      "free_type": "Monthly free",
+      "access_method": "api_key",
+      "sdk_languages": [
+        "typescript",
+        "cli",
+        "rest"
+      ],
+      "card_required": false,
+      "status": "active",
+      "failure_streak": 0,
+      "verified": "2026-12-14",
+      "verified_method": "docs",
+      "notes": "Always Free V8 Isolate execution (100,000 requests/day, no credit card) plus free KV, D1, and Durable Objects SQLite. Note: full Linux Containers / Cloudflare Sandbox SDK requires the $5/mo Workers Paid plan.",
+      "sandboxes": [
+        {
+          "name": "Cloudflare Workers Free (V8 Isolates)",
+          "cost": "$0 Always Free",
+          "allowance": "100,000 requests/day + 10ms CPU/req",
+          "capabilities": [
+            "compute",
+            "persistent_fs"
+          ],
+          "isolation": "V8 Isolate",
+          "vcpu": "10ms CPU time/req (Free plan limit: 10 ms max per invocation, 128 MB RAM per isolate). Paid plan extends CPU time up to 5 minutes.",
+          "ram": "128 MB",
+          "disk": "Free D1/KV/DO SQLite",
+          "gpu": "None",
+          "max_session": "Per-request (10ms CPU)",
+          "max_session_minutes": null,
+          "concurrency": "Edge distributed",
+          "concurrency_cap": null,
+          "idle_behavior": "Instant isolate spin-down",
+          "verified": "2026-12-14"
+        }
+      ],
+      "capabilities": [
+        "compute",
+        "persistent_fs"
+      ],
+      "agent_primitives": [
+        "code_exec",
+        "shell",
+        "filesystem"
+      ],
+      "docs_sha256": "0e499a3b7cca9d5c"
+    },
+    {
+      "name": "Oracle Cloud (OCI)",
+      "url": "https://www.oracle.com/cloud/free/",
+      "docs_url": "https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm",
+      "provider_kind": "hyperscaler",
+      "free_type": "Monthly free",
+      "access_method": "cli",
+      "sdk_languages": [
+        "python",
+        "typescript",
+        "cli",
+        "rest"
+      ],
+      "card_required": true,
+      "status": "active",
+      "failure_streak": 0,
+      "verified": "2026-12-14",
+      "verified_method": "docs",
+      "notes": "Always Free Ampere A1 Arm compute (2 OCPUs + 12 GB RAM, halved from 4/24 in June 2026) plus 2 AMD e2.1.micro VMs forever. Card required for signup.",
+      "sandboxes": [
+        {
+          "name": "OCI Always Free Ampere A1 (Arm64)",
+          "cost": "$0 Always Free",
+          "allowance": "2 OCPUs + 12 GB RAM (1,500 OCPU-hrs + 9,000 GB-hrs/mo)",
+          "capabilities": [
+            "compute",
+            "persistent_fs"
+          ],
+          "isolation": "KVM",
+          "vcpu": "Up to 2 Arm OCPUs",
+          "ram": "Up to 12 GB",
+          "disk": "200 GB Block Volume total",
+          "gpu": "None",
+          "max_session": "Always-on",
+          "max_session_minutes": null,
+          "concurrency": "Up to 2 VMs",
+          "concurrency_cap": 2,
+          "idle_behavior": "Persistent VM (subject to OCI idle reclamation)",
+          "verified": "2026-12-14"
+        }
+      ],
+      "capabilities": [
+        "compute",
+        "persistent_fs"
+      ],
+      "agent_primitives": [
+        "code_exec",
+        "shell",
+        "filesystem"
+      ]
+    },
+    {
+      "name": "DigitalOcean",
+      "url": "https://www.digitalocean.com/pricing",
+      "docs_url": "https://docs.digitalocean.com/",
+      "provider_kind": "cloud_vps",
+      "free_type": "Time-limited trial",
+      "access_method": "api_key",
+      "sdk_languages": [
+        "python",
+        "typescript",
+        "cli",
+        "rest"
+      ],
+      "card_required": true,
+      "status": "active",
+      "failure_streak": 0,
+      "verified": "2026-12-14",
+      "verified_method": "docs",
+      "notes": "$200 promotional credit valid for 60 days for new accounts (valid credit card or PayPal required). Usable for Droplets, App Platform, and GPU Droplets.",
+      "sandboxes": [
+        {
+          "name": "Cloud Droplets ($200 60-day Trial)",
+          "cost": "$0 for 60 days",
+          "allowance": "$200 credit valid 60 days",
+          "capabilities": [
+            "compute",
+            "gpu",
+            "persistent_fs",
+            "checkpoints"
+          ],
+          "isolation": "KVM",
+          "vcpu": "Configurable",
+          "ram": "Configurable",
+          "disk": "SSD/NVMe Droplet",
+          "gpu": "GPU Droplets eligible",
+          "max_session": "60 days trial window",
+          "max_session_minutes": 86400,
+          "concurrency": "Account Droplet limit",
+          "concurrency_cap": null,
+          "idle_behavior": "Persistent until destroyed",
+          "verified": "2026-12-14"
+        }
+      ],
+      "capabilities": [
+        "compute",
+        "gpu",
+        "persistent_fs",
+        "checkpoints"
+      ],
+      "agent_primitives": [
+        "code_exec",
+        "shell",
+        "filesystem"
+      ]
+    },
+    {
+      "name": "Linode (Akamai)",
+      "url": "https://www.linode.com/pricing/",
+      "docs_url": "https://techdocs.akamai.com/cloud-computing/docs",
+      "provider_kind": "cloud_vps",
+      "free_type": "Time-limited trial",
+      "access_method": "api_key",
+      "sdk_languages": [
+        "python",
+        "typescript",
+        "cli",
+        "rest"
+      ],
+      "card_required": true,
+      "status": "active",
+      "failure_streak": 0,
+      "verified": "2026-12-14",
+      "verified_method": "docs",
+      "notes": "$100 promotional credit valid for 60 days for new accounts (credit card required during signup).",
+      "sandboxes": [
+        {
+          "name": "Akamai Cloud Linux VMs ($100 60-day Trial)",
+          "cost": "$0 for 60 days",
+          "allowance": "$100 credit valid 60 days",
+          "capabilities": [
+            "compute",
+            "gpu",
+            "persistent_fs",
+            "checkpoints"
+          ],
+          "isolation": "KVM",
+          "vcpu": "Configurable",
+          "ram": "Configurable",
+          "disk": "SSD storage",
+          "gpu": "GPU instances available",
+          "max_session": "60 days trial window",
+          "max_session_minutes": 86400,
+          "concurrency": "Account quota",
+          "concurrency_cap": null,
+          "idle_behavior": "Persistent until destroyed",
+          "verified": "2026-12-14"
+        }
+      ],
+      "capabilities": [
+        "compute",
+        "gpu",
+        "persistent_fs",
+        "checkpoints"
+      ],
+      "agent_primitives": [
+        "code_exec",
+        "shell",
+        "filesystem"
+      ]
+    },
+    {
+      "name": "Vultr",
+      "url": "https://www.vultr.com/pricing/",
+      "docs_url": "https://docs.vultr.com/",
+      "provider_kind": "cloud_vps",
+      "free_type": "Time-limited trial",
+      "access_method": "api_key",
+      "sdk_languages": [
+        "python",
+        "typescript",
+        "cli",
+        "rest"
+      ],
+      "card_required": true,
+      "status": "active",
+      "failure_streak": 0,
+      "verified": "2026-12-14",
+      "verified_method": "docs",
+      "notes": "$100-$300 promotional trial credits (30-day expiry via promo codes) for Cloud Compute and GPU instances. Valid card required (small temporary auth hold).",
+      "sandboxes": [
+        {
+          "name": "Vultr Cloud Compute ($300 30-day Promo)",
+          "cost": "$0 for 30 days",
+          "allowance": "$100-$300 credit valid 30 days",
+          "capabilities": [
+            "compute",
+            "gpu",
+            "persistent_fs",
+            "checkpoints"
+          ],
+          "isolation": "KVM",
+          "vcpu": "Configurable",
+          "ram": "Configurable",
+          "disk": "NVMe SSD",
+          "gpu": "Cloud GPU eligible",
+          "max_session": "30 days trial window",
+          "max_session_minutes": 43200,
+          "concurrency": "Account quota",
+          "concurrency_cap": null,
+          "idle_behavior": "Persistent until destroyed",
+          "verified": "2026-12-14"
+        }
+      ],
+      "capabilities": [
+        "compute",
+        "gpu",
+        "persistent_fs",
+        "checkpoints"
+      ],
+      "agent_primitives": [
+        "code_exec",
+        "shell",
+        "filesystem"
+      ]
+    },
+    {
+      "name": "Droneship",
+      "url": "https://droneship.run/",
+      "docs_url": "https://droneship.run/",
+      "free_type": "Monthly free",
+      "access_method": "api_key",
+      "sdk_languages": [
+        "rest"
+      ],
+      "card_required": false,
+      "status": "active",
+      "failure_streak": 0,
+      "notes": "",
+      "sandboxes": [
+        {
+          "name": "Droneship Sandbox",
+          "cost": "Free during early access",
+          "allowance": "30 sandbox hours a month",
+          "capabilities": [
+            "compute",
+            "persistent_fs"
+          ],
+          "isolation": "gVisor",
+          "vcpu": "Not published",
+          "ram": "Not published",
+          "disk": "Not published",
+          "gpu": "Not published",
+          "max_session": "8 hour cap",
+          "max_session_minutes": 480,
+          "concurrency": "up to 5 at once",
+          "concurrency_cap": 5,
+          "idle_behavior": "Stops after 30 minutes with nobody connected",
+          "verified": "2026-12-14"
+        }
+      ],
+      "verified": "2026-12-14",
+      "docs_sha256": "3cb17b278cd7038c",
+      "verified_method": "docs",
+      "provider_kind": "turnkey_sandbox",
+      "capabilities": [
+        "compute",
+        "persistent_fs"
+      ],
+      "agent_primitives": [
+        "code_exec",
+        "shell",
+        "filesystem",
+        "mcp_server"
+      ]
+    },
+    {
+      "name": "Boat",
+      "url": "https://boat.dev",
+      "docs_url": "https://boat.dev",
+      "free_type": "Time-limited trial",
+      "access_method": "api_key",
+      "sdk_languages": [
+        "rest"
+      ],
+      "card_required": true,
+      "status": "active",
+      "failure_streak": 0,
+      "notes": "Boat offers full Ubuntu machines with Docker, 60fps virtual desktop, and minute-level automatic disk snapshots. Pricing starts at a $20/month minimum which is fully returned as VM credit.",
+      "sandboxes": [
+        {
+          "name": "Boat 7-Day Trial",
+          "cost": "$0 (7-day trial with card, then plans from $20/month with included VM time)",
+          "allowance": "25 compute hours",
+          "capabilities": [
+            "compute",
+            "persistent_fs",
+            "checkpoints"
+          ],
+          "isolation": "VM",
+          "vcpu": "2 vCPU or 4 vCPU",
+          "ram": "4 GB or 8 GB",
+          "disk": "51 GB",
+          "gpu": "Not published",
+          "max_session": "2 hours (trial)",
+          "max_session_minutes": 120,
+          "concurrency": "100",
+          "concurrency_cap": 100,
+          "idle_behavior": "Auto-stop defaults to 1 hour, configurable up to 30 days",
+          "verified": "2026-12-14"
+        }
+      ],
+      "verified": "2026-12-14",
+      "docs_sha256": "c2aa25dca476da4b",
+      "verified_method": "docs",
+      "provider_kind": "turnkey_sandbox",
+      "capabilities": [
+        "compute",
+        "persistent_fs",
+        "checkpoints"
+      ],
+      "agent_primitives": [
+        "code_exec",
+        "shell",
+        "filesystem",
+        "browser_cdp",
+        "computer_use"
       ]
     }
   ]

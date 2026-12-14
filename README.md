@@ -2,7 +2,7 @@
 
 > Free hosted cloud sandboxes you can build and run agents with: grab an API key or CLI login and spin up microVMs, containers, GPUs, or headless browsers for $0. Self-hosted runtimes and pay-from-minute-one sandboxes are excluded.
 
-Verified `2026-12-14` · `18` active providers · `25` active runtimes.
+Verified `2026-12-14` · `26` active providers · `36` active runtimes.
 
 | Provider | Free type | Capabilities | Isolation | Headline allowance | Max session | Concurrency | Card? |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -12,18 +12,26 @@ Verified `2026-12-14` · `18` active providers · `25` active runtimes.
 | [Tensorlake](https://www.tensorlake.ai/pricing) | Monthly free | compute, persistent_fs, checkpoints | Firecracker | 1 concurrent sandbox, 2-hour max session | 2 hours | 1 | No card |
 | [Vercel Sandbox](https://vercel.com/pricing) | Monthly free | compute, persistent_fs, checkpoints | Firecracker | 5 hours/mo Active CPU, 420 GB-hrs/mo Provisioned Memory, 5,000 creations/mo, 20 GB/mo Data Transfer | 45 minutes | 10 | No card |
 | [Railway Sandboxes](https://railway.com/pricing) | Monthly free | compute, persistent_fs, checkpoints | VM | $5 monthly credit | Up to 5 min idle timeout | 10 running sandboxes per environment | No card |
-| [Google Cloud Run](https://cloud.google.com/run/pricing) | Monthly free | compute | gVisor | 180,000 vCPU-sec + 360,000 GiB-sec + 2M requests/mo | Not published | Not published | Card required |
+| [Google Cloud](https://cloud.google.com/free) | Monthly free | compute, persistent_fs | gVisor | 180,000 vCPU-sec + 360,000 GiB-sec + 2M requests/mo | Not published | Not published | Card required |
 | [Koyeb](https://www.koyeb.com/pricing) | Monthly free | compute | VM | 1 Free Eco VM ($0/hr, scale-to-zero) | Not published | 1 | Card required |
 | [Daytona](https://www.daytona.io/pricing) | Trial credits | compute, gpu, persistent_fs, checkpoints | Container | $200 in free compute | Not published | Not published | No card |
 | [Blaxel](https://blaxel.ai/pricing) | Trial credits | compute, persistent_fs, checkpoints | Firecracker | Up to $200 in free trial credits | Multiple days | 10 concurrent (Tier 0) | No card |
 | [E2B](https://e2b.dev/pricing) | Trial credits | compute, persistent_fs, checkpoints | Firecracker | $100 one-time credit | 1 hour | 10 concurrent | No card |
-| [Namespace](https://namespace.so/pricing) | Monthly free | compute, macos, persistent_fs | VM | Pay-as-you-go developer tier | 3 hours | 32 vCPU Linux, 12 vCPU macOS | No card |
 | [Fly.io Sprites](https://sprites.dev) | Monthly free | compute, persistent_fs, checkpoints | Firecracker | $1 trial credit / $5 usage per month | Not published | Not published | No card |
 | [Steel](https://steel.dev/pricing) | Trial credits | compute, browser, persistent_fs | Managed Browser | $30 one-time credits | 15 minutes | 10 | No card |
 | [Browserbase](https://www.browserbase.com/pricing) | Monthly free | compute, browser | Managed Browser | 1 browser hour | 15 minutes | 3 concurrent | No card |
 | [Anchor Browser](https://anchorbrowser.io/pricing) | Monthly free | compute, browser | VM | 5 credits/month | Not published | Up to 5 | No card |
 | [Browserless](https://www.browserless.io/pricing) | Monthly free | browser | Managed Browser | 1,000 units/mo | 2 min | 2 concurrent | No card |
 | [Kernel](https://www.onkernel.com/pricing) | Monthly free | compute, browser, persistent_fs, checkpoints | VM | $5 credit/mo | 72h (259200 seconds) | 5 concurrent | No card |
+| [AWS](https://aws.amazon.com/free/) | Monthly free | compute, browser, persistent_fs | Firecracker | 1M requests + 400,000 GB-sec/mo forever | 15 min | 1000 | Card required |
+| [Microsoft Azure](https://azure.microsoft.com/en-us/free/) | Monthly free | compute | Container | 180,000 vCPU-sec + 360,000 GiB-sec + 2M requests/mo | Not published | Not published | Card required |
+| [Cloudflare Workers](https://developers.cloudflare.com/workers/platform/pricing/) | Monthly free | compute, persistent_fs | V8 Isolate | 100,000 requests/day + 10ms CPU/req | Per-request (10ms CPU) | Edge distributed | No card |
+| [Oracle Cloud (OCI)](https://www.oracle.com/cloud/free/) | Monthly free | compute, persistent_fs | KVM | 2 OCPUs + 12 GB RAM (1,500 OCPU-hrs + 9,000 GB-hrs/mo) | Always-on | Up to 2 VMs | Card required |
+| [DigitalOcean](https://www.digitalocean.com/pricing) | Time-limited trial | compute, gpu, persistent_fs, checkpoints | KVM | $200 credit valid 60 days | 60 days trial window | Account Droplet limit | Card required |
+| [Linode (Akamai)](https://www.linode.com/pricing/) | Time-limited trial | compute, gpu, persistent_fs, checkpoints | KVM | $100 credit valid 60 days | 60 days trial window | Account quota | Card required |
+| [Vultr](https://www.vultr.com/pricing/) | Time-limited trial | compute, gpu, persistent_fs, checkpoints | KVM | $100-$300 credit valid 30 days | 30 days trial window | Account quota | Card required |
+| [Droneship](https://droneship.run/) | Monthly free | compute, persistent_fs | gVisor | 30 sandbox hours a month | 8 hour cap | up to 5 at once | No card |
+| [Boat](https://boat.dev) | Time-limited trial | compute, persistent_fs, checkpoints | VM | 25 compute hours | 2 hours (trial) | 100 | Card required |
 
 ## Agent Endpoints
 - `https://freesandboxes.dev/v1/sandboxes` — Machine JSON list of active runtimes

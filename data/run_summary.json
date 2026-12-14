@@ -1,6 +1,6 @@
 {
-  "run_id": "1780887be5e8",
-  "timestamp": "2026-12-14T17:32:15.381082+00:00",
+  "run_id": "ed6f5e2b0b49",
+  "timestamp": "2026-12-14T18:09:05.668180+00:00",
   "entry_point": "manual_route",
   "model_cascade": [
     "gemini-3.5-flash-lite",
@@ -9,36 +9,37 @@
     "gemini-2.5-flash"
   ],
   "audited": 1,
-  "active": 0,
+  "active": 1,
   "changed": 0,
   "deprecated": 0,
-  "inconclusive": 1,
+  "inconclusive": 0,
   "discovered": 0,
+  "promoted": 0,
   "routes": {
     "web": {
       "audited": 1,
-      "active": 0,
+      "active": 1,
       "changed": 0,
       "deprecated": 0,
-      "inconclusive": 1
+      "inconclusive": 0
     }
   },
   "contradictions": [],
   "results": [
     {
-      "provider": "Koyeb",
+      "provider": "Cloudflare Workers",
       "route": "web",
-      "acquisition_mode": "antigravity_chrome",
-      "ok": false,
-      "status": "inconclusive",
-      "is_free_active": null,
-      "summary": "web acquisition failed (AGENT_TIMEOUT): ",
-      "duration_s": 264.4,
-      "write_applied": false,
+      "acquisition_mode": "llms_md",
+      "ok": true,
+      "status": "active",
+      "is_free_active": true,
+      "summary": "Cloudflare Workers offers a free tier providing 100,000 requests per day with 10 ms of CPU time per invocation on V8 Isolates. Cloudflare Containers require the Workers Paid plan ($5/mo base) which includes monthly usage allowances for vCPU, memory, and disk.",
+      "duration_s": 19.73,
+      "write_applied": true,
       "review_required": false,
       "review_reason": "",
-      "sandboxes_before": 0,
-      "sandboxes_after": 0
+      "sandboxes_before": 1,
+      "sandboxes_after": 2
     }
   ]
 }

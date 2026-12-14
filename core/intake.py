@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import html as _html
 import json
 import re
@@ -12,6 +13,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+from core.decision import parse_noul_prob, query_decisions
 from core.model import call_gemini_json
 
 UA = {
@@ -56,7 +58,11 @@ LLMS_INDEX_HINTS: Dict[str, List[str]] = {
     "Hyperbrowser": ["https://docs.hyperbrowser.ai/llms.txt"],
     "Browserless": ["https://docs.browserless.io/llms.txt"],
     "Kernel": ["https://www.onkernel.com/docs/llms.txt", "https://www.kernel.sh/docs/llms.txt"],
-    "AWS Bedrock AgentCore": ["https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/llms.txt"],
+    "Cloudflare Workers": ["https://developers.cloudflare.com/workers/llms.txt", "https://developers.cloudflare.com/llms.txt"],
+    "AWS": ["https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/llms.txt"],
+    "DigitalOcean": ["https://docs.digitalocean.com/llms.txt"],
+    "Linode (Akamai)": ["https://techdocs.akamai.com/cloud-computing/llms.txt"],
+    "Vultr": ["https://docs.vultr.com/llms.txt"],
 }
 
 REQUIRED_MD_URLS: Dict[str, List[str]] = {
@@ -65,7 +71,11 @@ REQUIRED_MD_URLS: Dict[str, List[str]] = {
     "Modal Sandboxes": ["https://modal.com/llms.txt", "https://modal.com/docs/guide/billing.md", "https://modal.com/docs/guide/sandbox-resources.md"],
     "Anchor Browser": ["https://docs.anchorbrowser.io/pricing.md"],
     "Kernel": ["https://www.kernel.sh/docs/info/pricing.md", "https://www.kernel.sh/docs/browsers/concurrency-and-limits.md"],
-    "Cloudflare Sandbox": ["https://developers.cloudflare.com/sandbox/platform/pricing/index.md"],
+    "Cloudflare Workers": [
+        "https://developers.cloudflare.com/workers/platform/pricing/index.md",
+        "https://developers.cloudflare.com/workers/platform/limits/index.md",
+        "https://developers.cloudflare.com/containers/pricing/index.md",
+    ],
 }
 
 LLMS_NAV_SCHEMA = {
@@ -105,6 +115,7 @@ def make_observation(
     agent_meta: Optional[Dict[str, Any]] = None,
     source_urls: Optional[List[str]] = None,
 ) -> Dict[str, Any]:
+    docs_sha = hashlib.sha256(docs_text.encode("utf-8")).hexdigest()[:16] if docs_text else ""
     return {
         "route": route,
         "provider": provider,
@@ -113,6 +124,7 @@ def make_observation(
         "error_code": error_code,
         "payload": payload or {},
         "docs_text": docs_text,
+        "docs_sha256": docs_sha,
         "agent_meta": agent_meta or {},
         "source_urls": source_urls or [],
     }
@@ -192,6 +204,31 @@ def _select_llms_links(
     pool = (shortlisted if shortlisted else candidates)[:60]
 
     if gemini_key and len(pool) > 3:
+        # Try zero-output-token Gemini Decisions API first to rank candidate URLs without burning 15-RPM generative budget
+        q_items = {
+            f"u{idx}": {
+                "type": "noul",
+                "instructions": f"Is this documentation link for {provider_name} relevant to free tier pricing, credits, limits, quotas, or billing? [{lbl}] {u}",
+            }
+            for idx, (lbl, u) in enumerate(pool[:40])
+        }
+        dec_resp = query_decisions(
+            f"Provider: {provider_name}\nCandidate documentation links:\n" + "\n".join(f"- [{l}] {u}" for l, u in pool[:40]),
+            q_items,
+            key=gemini_key,
+        )
+        if dec_resp:
+            scored = []
+            for idx, (_, u) in enumerate(pool[:40]):
+                p = parse_noul_prob(dec_resp, f"u{idx}")
+                if p is not None:
+                    scored.append((p, u))
+            if scored:
+                scored.sort(key=lambda x: x[0], reverse=True)
+                top = [u for p, u in scored[:3] if p >= 0.45]
+                if top:
+                    return top
+
         listing = "\n".join(f"- [{lbl}] {u}" for lbl, u in pool)
         prompt = (
             f"Provider: {provider_name}\n"

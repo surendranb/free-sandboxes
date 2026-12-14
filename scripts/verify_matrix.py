@@ -13,7 +13,7 @@ DIST = ROOT / "dist"
 sys.path.insert(0, str(ROOT))
 
 from build import DATA_VERSION, FREE_PAGES_CONFIG, ROWS, WEBSITE, slug
-from core.catalog_schema import CANONICAL_FREE_TYPES, ISOLATION_TYPES, PROVIDER_STATUSES, SANDBOX_CAPABILITIES
+from core.catalog_schema import AGENT_PRIMITIVES, CANONICAL_FREE_TYPES, ISOLATION_TYPES, PROVIDER_KINDS, PROVIDER_STATUSES, SANDBOX_CAPABILITIES
 
 ALLOWED_MISSING_DIST = {"/api/subscribe"}
 
@@ -67,12 +67,16 @@ def verify_matrix() -> None:
     for p in pdata.get("providers", []):
         if p.get("free_type") not in CANONICAL_FREE_TYPES:
             errors.append(f"{p['name']}: non-canonical free_type {p.get('free_type')!r}")
+        if p.get("provider_kind") not in PROVIDER_KINDS:
+            errors.append(f"{p['name']}: invalid provider_kind {p.get('provider_kind')!r}")
         if not isinstance(p.get("card_required"), bool):
             errors.append(f"{p['name']}: card_required missing/non-bool")
         if p.get("status") not in PROVIDER_STATUSES:
             errors.append(f"{p['name']}: invalid status {p.get('status')!r}")
         if not set(p.get("capabilities") or []).issubset(SANDBOX_CAPABILITIES):
             errors.append(f"{p['name']}: invalid capabilities {p.get('capabilities')}")
+        if not set(p.get("agent_primitives") or []).issubset(AGENT_PRIMITIVES):
+            errors.append(f"{p['name']}: invalid agent_primitives {p.get('agent_primitives')}")
         for s in p.get("sandboxes", []):
             if s.get("isolation") not in ISOLATION_TYPES:
                 errors.append(f"{p['name']}/{s.get('name')}: invalid isolation {s.get('isolation')!r}")
