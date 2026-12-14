@@ -2,11 +2,10 @@ name = "free-sandboxes"
 compatibility_date = "2025-11-01"
 pages_build_output_dir = "dist"
 
-# Configure bindings in Cloudflare Pages dashboard before going live:
-# [[kv_namespaces]]
-# binding = "SUBSCRIBERS_KV"
-# id = "<KV_NAMESPACE_ID>"
-#
-# [[analytics_engine_datasets]]
-# binding = "FS_EVENTS"
-# dataset = "freesandboxes_events"
+[[kv_namespaces]]
+binding = "SUBSCRIBERS_KV"
+id = "6b405997124c4b28af650cbde7318819"
+
+[[analytics_engine_datasets]]
+binding = "FS_EVENTS"
+dataset = "freesandboxes_events"
