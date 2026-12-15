@@ -117,9 +117,9 @@
     "docs_url": "https://instabox.dev",
     "source": "llms_cross_link",
     "discovered_on": "2026-12-14",
-    "status": "pending",
+    "status": "promoted",
     "evaluated_on": "2026-12-15",
-    "summary": "web acquisition failed (AGENT_INCOMPLETE): ### Domain Note\nOpening **`https://instabox.dev`** in Google Chrome (and via `curl`) fails with **`HTTP 421 Misdirected Request`** from Cloudflare (`instabox.de"
+    "summary": "InstaBox offers an active $0 Free tier providing 1 running Firecracker microVM with 4 vCPU, 8 GiB RAM, and a 20 GiB persistent disk. A credit card may be required on file to prevent a 402 payment_method_required error."
   },
   {
     "name": "Tenki",
@@ -260,5 +260,25 @@
     "status": "promoted",
     "evaluated_on": "2026-12-15",
     "summary": "Luxor Agent Cloud offers a $100 one-time free credit upon adding a verified payment method for new accounts. Free credits can be used across sandboxes, GitHub Actions runners, and code reviews, with sandbox compute billed per-second at $0.000014 per vCPU/second and $0.0000045 per GiB/second for memory after free credits are exhausted."
+  },
+  {
+    "name": "mobilenext-cli",
+    "url": "https://mobilenext.ai",
+    "docs_url": "https://mobilenext.ai",
+    "source": "github_search",
+    "discovered_on": "2026-12-15",
+    "status": "promoted",
+    "evaluated_on": "2026-12-15",
+    "summary": "Mobile Next provides real physical iOS and Android device access with a recurring free allowance of 10 minutes per day (or 100 minutes one-time for work emails) and no credit card required."
+  },
+  {
+    "name": "go",
+    "url": "https://withruntime.com/docs/go",
+    "docs_url": "https://withruntime.com/docs/go",
+    "source": "github_search",
+    "discovered_on": "2026-12-15",
+    "status": "promoted",
+    "evaluated_on": "2026-12-15",
+    "summary": "Runtime offers no permanent free plan, but provides a 7-day trial with a $5.00 usage credit in 88 eligible countries requiring a credit card on file."
   }
 ]

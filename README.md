@@ -2,7 +2,7 @@
 
 > Free hosted cloud sandboxes you can build and run agents with: grab an API key or CLI login and spin up microVMs, containers, GPUs, or headless browsers for $0. Self-hosted runtimes and pay-from-minute-one sandboxes are excluded.
 
-Verified `2026-12-15` · `34` active providers · `46` active runtimes.
+Verified `2026-12-15` · `37` active providers · `49` active runtimes.
 
 | Provider | Free type | Capabilities | Isolation | Headline allowance | Max session | Concurrency | Card? |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -40,6 +40,9 @@ Verified `2026-12-15` · `34` active providers · `46` active runtimes.
 | [Momentic (YC W24)](https://momentic.ai/) | Monthly free | compute, browser, macos | Managed Browser | $50/month free credit ($0.005/min standard, $0.0067/min large/WebGL) | Not published | 5 concurrent hosted browsers | No card |
 | [Trunchbull, run real models against any benchmark in your br](https://trunchbull.dev) | Monthly free | compute | Container | 1 managed sandbox hour / month and 1,000 run cases / month | 23 hours | 1 concurrent managed sandbox | No card |
 | [sandbox](https://briq.cloud/docs/sandbox) | Trial credits | compute, browser, persistent_fs, checkpoints | Firecracker | €10 one-time starter credits (~625 hours of small) | 24 hours for async execution | 5 live sandboxes/services | No card |
+| [InstaBox](https://instabox.dev) | Monthly free | compute, browser, persistent_fs, checkpoints | Firecracker | 1 running machine at once, 4 vCPU / 8 GiB RAM, 20 GiB persistent disk, 100 GiB egress/month, 50 starts/hour | 120 to 480 minutes per run | 1 running machine, 32 concurrent exec requests | Card required |
+| [mobilenext-cli](https://mobilenext.ai) | Monthly free | compute, browser | VM | 10 minutes per day (plus 100 one-time minutes for work-email signups) | 5-minute minimum per session | 1 device at a time | No card |
+| [go](https://withruntime.com/docs/go) | Trial credits | compute, browser, persistent_fs, checkpoints | VM | $5.00 one-time usage credit over 7 days in 88 eligible countries | Not published | Up to 100 vCPU and 200 GB RAM total | Card required |
 
 ## Agent Endpoints
 - `https://freesandboxes.com/v1/sandboxes` — Machine JSON list of active runtimes

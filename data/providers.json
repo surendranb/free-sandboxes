@@ -2059,6 +2059,168 @@
         "computer_use",
         "mcp_server"
       ]
+    },
+    {
+      "name": "InstaBox",
+      "url": "https://instabox.dev",
+      "docs_url": "https://instabox.dev",
+      "free_type": "Monthly free",
+      "access_method": "api_key",
+      "sdk_languages": [
+        "rest"
+      ],
+      "card_required": true,
+      "status": "active",
+      "failure_streak": 0,
+      "notes": "Legacy 5-sandbox free allowance ended on December 1, 2026. Free tier is strictly limited to 1 running machine at once with 50 starts/hour and 100 GiB monthly egress.",
+      "sandboxes": [
+        {
+          "name": "InstaBox Free Workspace",
+          "cost": "$0",
+          "allowance": "1 running machine at once, 4 vCPU / 8 GiB RAM, 20 GiB persistent disk, 100 GiB egress/month, 50 starts/hour",
+          "capabilities": [
+            "compute",
+            "browser",
+            "persistent_fs",
+            "checkpoints"
+          ],
+          "isolation": "Firecracker",
+          "vcpu": "4 vCPU",
+          "ram": "8 GiB",
+          "disk": "20 GiB persistent disk",
+          "gpu": "Not available",
+          "max_session": "120 to 480 minutes per run",
+          "max_session_minutes": 480,
+          "concurrency": "1 running machine, 32 concurrent exec requests",
+          "concurrency_cap": 1,
+          "idle_behavior": "30-minute idle auto-pause preserving /data disk",
+          "verified": "2026-12-15"
+        }
+      ],
+      "verified": "2026-12-15",
+      "docs_sha256": "0b5fa18e098d1da9",
+      "verified_method": "docs",
+      "provider_kind": "turnkey_sandbox",
+      "capabilities": [
+        "compute",
+        "browser",
+        "persistent_fs",
+        "checkpoints"
+      ],
+      "agent_primitives": [
+        "code_exec",
+        "shell",
+        "filesystem",
+        "browser_cdp",
+        "computer_use",
+        "mcp_server"
+      ]
+    },
+    {
+      "name": "mobilenext-cli",
+      "url": "https://mobilenext.ai",
+      "docs_url": "https://mobilenext.ai",
+      "free_type": "Monthly free",
+      "access_method": "api_key",
+      "sdk_languages": [
+        "rest"
+      ],
+      "card_required": false,
+      "status": "active",
+      "failure_streak": 0,
+      "notes": "Upgrading to Pro charges a non-refundable $0.50 verification fee, requires a credit card, and permanently replaces the free tier.",
+      "sandboxes": [
+        {
+          "name": "Mobile Next Free Device Tier",
+          "cost": "$0",
+          "allowance": "10 minutes per day (plus 100 one-time minutes for work-email signups)",
+          "capabilities": [
+            "compute",
+            "browser"
+          ],
+          "isolation": "VM",
+          "vcpu": "Not published",
+          "ram": "Not published",
+          "disk": "Not published",
+          "gpu": "Not published",
+          "max_session": "5-minute minimum per session",
+          "max_session_minutes": null,
+          "concurrency": "1 device at a time",
+          "concurrency_cap": 1,
+          "idle_behavior": "Not published",
+          "verified": "2026-12-15"
+        }
+      ],
+      "verified": "2026-12-15",
+      "docs_sha256": "e208955da1053be3",
+      "verified_method": "docs",
+      "provider_kind": "turnkey_sandbox",
+      "mcp_url": "https://app.mobilenext.ai/mcp",
+      "capabilities": [
+        "compute",
+        "browser"
+      ],
+      "agent_primitives": [
+        "code_exec",
+        "shell",
+        "browser_cdp",
+        "computer_use",
+        "mcp_server"
+      ]
+    },
+    {
+      "name": "go",
+      "url": "https://withruntime.com/docs/go",
+      "docs_url": "https://withruntime.com/docs/go",
+      "free_type": "Trial credits",
+      "access_method": "api_key",
+      "sdk_languages": [
+        "rest"
+      ],
+      "card_required": true,
+      "status": "active",
+      "failure_streak": 0,
+      "notes": "Outside the 88 eligible countries, adding a card immediately starts and charges the $25/month Pro plan. Sandboxes support snapshots, persistent volumes, and auto-wake on request.",
+      "sandboxes": [
+        {
+          "name": "Runtime Standard Sandbox",
+          "cost": "$0 for 7-day trial, then Pro plan ($25/month)",
+          "allowance": "$5.00 one-time usage credit over 7 days in 88 eligible countries",
+          "capabilities": [
+            "compute",
+            "browser",
+            "persistent_fs",
+            "checkpoints"
+          ],
+          "isolation": "VM",
+          "vcpu": "Default 2 vCPU (configurable 1-8 vCPU)",
+          "ram": "Default 4 GB (configurable 1-8 GB per vCPU)",
+          "disk": "Default 16 GB (up to 8 GB per GB RAM)",
+          "gpu": "Not published",
+          "max_session": "Not published",
+          "max_session_minutes": null,
+          "concurrency": "Up to 100 vCPU and 200 GB RAM total",
+          "concurrency_cap": 100,
+          "idle_behavior": "Auto-pauses after 60 seconds of inactivity by default",
+          "verified": "2026-12-15"
+        }
+      ],
+      "verified": "2026-12-15",
+      "docs_sha256": "5f3adc349322266c",
+      "verified_method": "docs",
+      "provider_kind": "turnkey_sandbox",
+      "capabilities": [
+        "compute",
+        "browser",
+        "persistent_fs",
+        "checkpoints"
+      ],
+      "agent_primitives": [
+        "code_exec",
+        "shell",
+        "filesystem",
+        "browser_cdp"
+      ]
     }
   ],
   "ga_measurement_id": "G-QT6F2KRZ15",

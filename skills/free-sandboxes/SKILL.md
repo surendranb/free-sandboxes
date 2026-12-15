@@ -1,6 +1,6 @@
 ---
 name: free-sandboxes
-description: Query, filter, and select verified $0 hosted cloud sandboxes (compute microVMs, containers, GPUs, and headless browsers) across 34 active providers and 46 runtimes.
+description: Query, filter, and select verified $0 hosted cloud sandboxes (compute microVMs, containers, GPUs, and headless browsers) across 37 active providers and 49 runtimes.
 version: 1.0.0
 updated: 2026-12-15
 homepage: https://freesandboxes.com
@@ -37,8 +37,8 @@ sandboxes_url: https://freesandboxes.com/v1/sandboxes
 - **Browserless**: Monthly free (No card) — `Cloud Browser Session` · 1,000 units/mo · Isolation: Managed Browser · Docs: https://docs.browserless.io
 
 ### D. Credit Card Policy
-- **No credit card required:** Freestyle, Upstash Box, Tensorlake, Vercel Sandbox, Railway Sandboxes, Daytona, Blaxel, E2B, Fly.io Sprites, Steel, Browserbase, Anchor Browser, Browserless, Kernel, Cloudflare Workers, Droneship, Offstage, CreateOS, Padar.ai, cloudroom, Momentic (YC W24), Trunchbull, run real models against any benchmark in your br, sandbox
-- **Card / billing setup required:** Modal Sandboxes, Google Cloud, Koyeb, AWS, Microsoft Azure, Oracle Cloud (OCI), DigitalOcean, Linode (Akamai), Vultr, Boat, tenki-sdk-python
+- **No credit card required:** Freestyle, Upstash Box, Tensorlake, Vercel Sandbox, Railway Sandboxes, Daytona, Blaxel, E2B, Fly.io Sprites, Steel, Browserbase, Anchor Browser, Browserless, Kernel, Cloudflare Workers, Droneship, Offstage, CreateOS, Padar.ai, cloudroom, Momentic (YC W24), Trunchbull, run real models against any benchmark in your br, sandbox, mobilenext-cli
+- **Card / billing setup required:** Modal Sandboxes, Google Cloud, Koyeb, AWS, Microsoft Azure, Oracle Cloud (OCI), DigitalOcean, Linode (Akamai), Vultr, Boat, tenki-sdk-python, InstaBox, go
 
 ## 2. Live Verification Step
 
