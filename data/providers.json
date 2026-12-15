@@ -1481,7 +1481,7 @@
       "card_required": false,
       "status": "active",
       "failure_streak": 0,
-      "notes": "",
+      "notes": "Early-access gVisor cloud sandboxes with 30 sandbox hours/month free, up to 5 concurrent sessions, 8-hour max session cap, and 30-minute idle stop.",
       "sandboxes": [
         {
           "name": "Droneship Sandbox",
@@ -1572,5 +1572,6 @@
         "computer_use"
       ]
     }
-  ]
+  ],
+  "ga_measurement_id": "G-QT6F2KRZ15"
 }

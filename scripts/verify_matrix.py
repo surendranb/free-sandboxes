@@ -150,8 +150,16 @@ def verify_matrix() -> None:
         errors.append("Homepage data-version missing")
     if f'<meta property="og:image" content="{WEBSITE}/og-image.png">' not in index_html:
         errors.append("Homepage og:image missing")
-    if index_html.count('href="/providers/') < len(ROWS):
-        errors.append("Homepage footer provider links incomplete")
+    if 'application/ld+json' not in index_html or '"@type": "Dataset"' not in index_html:
+        errors.append("Homepage Dataset JSON-LD missing")
+    if 'id="full-catalog"' not in index_html:
+        errors.append("Homepage full catalog matrix missing")
+    if index_html.count('href="/providers/') < len(ROWS) * 2:
+        errors.append("Homepage matrix or footer provider links incomplete")
+    if not (DIST / "BingSiteAuth.xml").is_file():
+        errors.append("Missing dist/BingSiteAuth.xml")
+    if not (DIST / "google1d4627a9fe998e53.html").is_file():
+        errors.append("Missing dist/google1d4627a9fe998e53.html")
     errors.extend(_collect_broken_links(index_html, "index.html"))
 
     news_html = (DIST / "newsletter" / "index.html").read_text()
@@ -161,9 +169,13 @@ def verify_matrix() -> None:
 
     for p in ROWS:
         ps = slug(p["name"])
+        if not (DIST / "data" / f"{ps}.json").is_file():
+            errors.append(f"Missing dist/data/{ps}.json")
         p_html = (DIST / "providers" / ps / "index.html").read_text()
         if f'<meta property="og:image" content="{WEBSITE}/og-image.png">' not in p_html:
             errors.append(f"providers/{ps}: missing og:image")
+        if 'application/ld+json' not in p_html or '"@type": "FAQPage"' not in p_html:
+            errors.append(f"providers/{ps}: missing FAQPage JSON-LD")
         errors.extend(_collect_broken_links(p_html, f"providers/{ps}"))
 
     print(f"\n{'SLUG':<32} {'RUNTIMES':<12} {'TITLE LEN':<10}")

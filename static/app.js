@@ -2,8 +2,10 @@ const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "
 
 function sandboxRow(s) {
   const caps = Array.isArray(s.capabilities) ? s.capabilities.join(", ") : "";
+  const hw = [s.vcpu || "—", s.ram || "—", s.disk || "—"].join(" · ");
+  const gpu = s.gpu && s.gpu !== "None" ? s.gpu : "—";
   return `<tr><td>${esc(s.name)}</td><td>${esc(s.allowance)}</td><td>${esc(caps)}</td>
-    <td>${esc(s.isolation)}</td><td>${esc(s.vcpu)} / ${esc(s.ram)}</td>
+    <td>${esc(s.isolation)}</td><td>${esc(hw)}</td><td>${esc(gpu)}</td>
     <td>${esc(s.max_session)}</td><td>${esc(s.concurrency)}</td><td>${esc(s.idle_behavior)}</td><td>${esc(s.verified)}</td></tr>`;
 }
 
@@ -239,23 +241,38 @@ function render(app) {
     const kindLabels = { turnkey_sandbox: "Turnkey", hyperscaler: "Hyperscaler", cloud_vps: "Cloud VPS" };
     const kindChip = `<span class="amchip">${esc(kindLabels[p.provider_kind] || "Turnkey")}</span>`;
     const capChips = (p.capabilities || []).map(c => `<span class="amchip">${esc(c)}</span>`).join("");
-    const mcpLine = p.mcp_url ? `<div class="pnotes"><strong>MCP:</strong> <code>${esc(p.mcp_url)}</code></div>` : "";
-    const methodLabel = p.verified_method === "live-probe" ? "verified via live feed/API" : "verified via llms.txt / Antigravity Chrome";
+    const primChips = (p.agent_primitives || []).map(a => `<span class="amchip">${esc(a)}</span>`).join("");
+    const sdks = (p.sdk_languages || ["rest"]).join(", ");
+    const docsUrl = p.docs_url || p.url;
+    const mcpLine = p.mcp_url ? `<div class="pnotes"><strong>MCP Server:</strong> <code>${esc(p.mcp_url)}</code></div>` : "";
+    const methodLabel = p.verified_method === "live-probe" ? "verified via live feed/API" : "verified via llms.txt / docs & Antigravity Chrome";
     const sboxes = p.sandboxes || [];
+    const pSlug = esc(SLUGS[p.name]);
     panel.innerHTML = `<div class="panel-head">
       <div class="provider-title-row">
-        <h2 style="display:inline;margin:0;">${esc(p.name)}</h2>
+        <h2 style="display:inline;margin:0;"><a href="/providers/${pSlug}/" style="text-decoration:none;">${esc(p.name)}</a></h2>
         <span class="ftype">${esc(p.free_type)}</span>${kindChip}<span class="amchip">${esc(AM[p.access_method] || p.access_method)}</span>${cardChip}${capChips}
       </div>
-      <a class="purl" href="${esc(p.url)}" target="_blank" rel="noopener" style="display:inline-block;margin-top:4px;">${esc(p.url)}</a>
-      <div class="pnotes">${esc(p.notes)}</div>
+      <div class="panel-links">
+        <a href="/providers/${pSlug}/"><strong>Full provider guide →</strong></a>
+        <span>·</span>
+        <a href="${esc(p.url)}" target="_blank" rel="noopener">Official pricing</a>
+        <span>·</span>
+        <a href="${esc(docsUrl)}" target="_blank" rel="noopener">Docs</a>
+        <span>·</span>
+        <a href="/data/${pSlug}.json">JSON</a>
+        <span>·</span>
+        <a href="/providers/${pSlug}/index.md">Markdown</a>
+      </div>
+      <div class="pnotes">${esc(p.notes || "Verified free sandbox tier.")}</div>
+      <div class="pnotes"><strong>SDKs:</strong> <code>${esc(sdks)}</code> · <strong>Agent primitives:</strong> ${primChips || "—"}</div>
       ${mcpLine}
       ${advisory}
     </div>
     <div class="table-wrap"><table><thead><tr>
-      <th>Runtime</th><th>Allowance</th><th>Capabilities</th><th>Isolation</th><th>Compute</th><th>Max session</th><th>Concurrency</th><th>Idle behavior</th><th>Verified</th>
+      <th>Runtime</th><th>Allowance</th><th>Capabilities</th><th>Isolation</th><th>vCPU · RAM · Disk</th><th>GPU</th><th>Max session</th><th>Concurrency</th><th>Idle behavior</th><th>Verified</th>
     </tr></thead><tbody>${sboxes.map(sandboxRow).join("")}</tbody></table></div>
-    <div class="ftchips">Detail page: <a href="/providers/${esc(SLUGS[p.name])}/">/providers/${esc(SLUGS[p.name])}/</a> · ${plural(sboxes.length, "runtime")} · ${methodLabel} · verified ${esc(p.verified)}</div>`;
+    <div class="ftchips"><a href="/providers/${pSlug}/">Open /providers/${pSlug}/ for setup guide &amp; FAQ</a> · ${plural(sboxes.length, "runtime")} · ${methodLabel} · verified ${esc(p.verified)}</div>`;
   }
 
   filterEl.addEventListener("input", () => { filter = filterEl.value.trim(); drawSidebar(); });

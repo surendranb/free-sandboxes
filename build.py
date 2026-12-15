@@ -92,12 +92,60 @@ def active_providers(rows=None) -> list[dict]:
     return [p for p in (rows or ROWS) if provider_is_active(p)]
 
 
+GSC_VERIFY_CONTENT = "5I4WcbGwcFj7OWiK_XbkfScruJ1QwmeiJ5FX5jqJEv0"
+GSC_VERIFY_FILE = "google1d4627a9fe998e53.html"
+BING_VERIFY_CODE = "762EB88CAEFC3BF8DD4E0EF107EA8135"
+INDEXNOW_KEY = "d4a7c2e9f1b84a639d0e52f71c8b3e04"
+
+_KIND_LABELS = {
+    "turnkey_sandbox": "Turnkey",
+    "hyperscaler": "Hyperscaler",
+    "cloud_vps": "Cloud VPS",
+}
+
+
 def card_label(p: dict) -> str:
     return "Card required" if p.get("card_required") else "No card"
 
 
 def gtag() -> str:
-    return ""
+    ga_id = str(DATA.get("ga_measurement_id") or "").strip()
+    if not ga_id:
+        return ""
+    return (
+        f'<script async src="https://www.googletagmanager.com/gtag/js?id={esc(ga_id)}"></script>\n'
+        "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
+        f"gtag('js',new Date());gtag('config','{esc(ga_id)}');</script>"
+    )
+
+
+def clarity_snippet() -> str:
+    cid = str(DATA.get("clarity_project_id") or "").strip()
+    if not cid:
+        return ""
+    return (
+        '<script type="text/javascript">(function(c,l,a,r,i,t,y){'
+        'c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};'
+        f't=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;'
+        'y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);'
+        f'}})(window,document,"clarity","script","{esc(cid)}");</script>'
+    )
+
+
+def turnstile_site_key() -> str:
+    return str(DATA.get("turnstile_site_key") or "").strip()
+
+
+def turnstile_head_tag() -> str:
+    if not turnstile_site_key():
+        return ""
+    return '<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>'
+
+
+def _jsonld_script(graph: list[dict]) -> str:
+    payload = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
+    payload = payload.replace("</", "<\\/")
+    return f'<script type="application/ld+json">{payload}</script>'
 
 
 # ---------------------------------------------------------------------------
@@ -416,17 +464,27 @@ def _match_slice(cfg: dict) -> list[tuple[dict, dict]]:
 def footer_nav(verified: str, include_newsletter: bool = True) -> str:
     act = active_providers()
     slice_links = {s: cfg["h1"] for s, cfg in FREE_PAGES_CONFIG.items()}
-    col1 = ["free-cloud-sandboxes", "free-turnkey-sandboxes", "free-hyperscaler-sandboxes", "free-vps-trial-sandboxes", "free-no-card-sandboxes", "free-monthly-sandboxes"]
-    col2 = ["free-compute-sandboxes", "free-browser-sandboxes", "free-gpu-sandboxes", "free-persistent-sandboxes", "free-trial-credit-sandboxes"]
-    col3 = ["free-microvm-sandboxes", "free-mcp-sandboxes", "free-python-sandboxes", "free-typescript-sandboxes", "free-ai-agent-sandboxes"]
+    col1 = ["free-cloud-sandboxes", "free-turnkey-sandboxes", "free-hyperscaler-sandboxes", "free-vps-trial-sandboxes", "free-no-card-sandboxes"]
+    col2 = ["free-monthly-sandboxes", "free-trial-credit-sandboxes", "free-compute-sandboxes", "free-browser-sandboxes", "free-gpu-sandboxes"]
+    col3 = ["free-microvm-sandboxes", "free-persistent-sandboxes", "free-mcp-sandboxes", "free-ai-agent-sandboxes"]
+    col4 = ["free-python-sandboxes", "free-typescript-sandboxes"]
 
     def _li(items):
         return "\n".join(f'<li><a href="/{k}/">{esc(slice_links[k])}</a></li>' for k in items if k in slice_links)
 
-    prov_lis = "\n".join(
-        f'<li><a href="/providers/{slug(p["name"])}/">{esc(p["name"])}</a></li>'
-        for p in ROWS
-    )
+    prov_cols_items: list[list[dict]] = [[], [], [], []]
+    for idx, p in enumerate(ROWS):
+        prov_cols_items[idx % 4].append(p)
+
+    prov_cols_html = ""
+    for col in prov_cols_items:
+        lis = "\n".join(
+            f'<li><a href="/providers/{slug(p["name"])}/">{esc(p["name"])}</a> '
+            f'<span style="color:#888;font-size:11.5px;">({esc(p["free_type"])})</span></li>'
+            for p in col
+        )
+        prov_cols_html += f'<div class="fcol"><ul>{lis}</ul></div>'
+
     news_link = ' · <a href="/newsletter/">Weekly Dispatch</a>' if include_newsletter else ""
     return f"""<footer>
   <div class="fsection">
@@ -435,56 +493,117 @@ def footer_nav(verified: str, include_newsletter: bool = True) -> str:
       <p>Verified {verified} · {len(act)} active providers · {total_sandboxes(act)} active runtimes</p>
     </div>
     <div class="fcols">
-      <div class="fcol"><h3>Free Tiers &amp; Access</h3><ul>{_li(col1)}</ul></div>
-      <div class="fcol"><h3>Capabilities</h3><ul>{_li(col2)}</ul></div>
-      <div class="fcol"><h3>Isolation &amp; SDKs</h3><ul>{_li(col3)}</ul></div>
-      <div class="fcol"><h3>All Providers ({len(ROWS)})</h3><ul>{prov_lis}</ul></div>
+      <div class="fcol"><h3>Categories &amp; Policy</h3><ul>{_li(col1)}</ul></div>
+      <div class="fcol"><h3>Capabilities &amp; Quotas</h3><ul>{_li(col2)}</ul></div>
+      <div class="fcol"><h3>Isolation &amp; Agent Use</h3><ul>{_li(col3)}</ul></div>
+      <div class="fcol"><h3>SDK Languages</h3><ul>{_li(col4)}</ul></div>
+    </div>
+  </div>
+  <div class="fsection">
+    <div class="fheader">
+      <h2>All Verified Providers ({len(ROWS)})</h2>
+      <p>Dedicated provider pages covering hardware quotas, isolation guarantees, session caps, idle freeze behavior, and SDKs.</p>
+    </div>
+    <div class="fcols">
+      {prov_cols_html}
     </div>
   </div>
   <div class="fbottom">
     <div class="fbottom-links">
       <span class="fbottom-title">Agent &amp; Machine Surfaces:</span>
       <a href="/v1/sandboxes">/v1/sandboxes</a> ·
+      <a href="/v1/execute">/v1/execute</a> ·
       <a href="/data/providers.json">/data/providers.json</a> ·
       <a href="/data/schema.json">/data/schema.json</a> ·
       <a href="/llms.txt">/llms.txt</a> ·
       <a href="/llms-full.txt">/llms-full.txt</a> ·
       <a href="/skill.md">/skill.md</a> ·
-      <a href="/feed.xml">/feed.xml</a>{news_link}
+      <a href="/feed.xml">/feed.xml</a> ·
+      <a href="/index.md">/index.md</a> ·
+      <a href="/sitemap.xml">/sitemap.xml</a>{news_link}
     </div>
-    <p class="fmeta">FreeSandboxes.com is an open machine-verified directory — never an execution proxy. Built for agents first.</p>
+    <p class="fmeta">FreeSandboxes.com is an open machine-verified directory — never an execution proxy. Limits move without notice; always verify against provider docs.</p>
   </div>
 </footer>"""
+
+
+def _featured_providers(act: list[dict]) -> list[dict]:
+    preferred = [
+        "Freestyle",
+        "Modal Sandboxes",
+        "Upstash Box",
+        "Tensorlake",
+        "Vercel Sandbox",
+        "E2B",
+        "Daytona",
+        "Steel",
+        "Browserbase",
+        "Google Cloud",
+    ]
+    by_name = {p["name"]: p for p in act}
+    out = [by_name[n] for n in preferred if n in by_name]
+    for p in act:
+        if len(out) >= 10:
+            break
+        if p not in out:
+            out.append(p)
+    return out[:10]
 
 
 def answer_block() -> str:
     act = active_providers()
     monthly = [p for p in act if p.get("free_type") == "Monthly free"]
+    trials = [p for p in act if p.get("free_type") in ("Trial credits", "Time-limited trial")]
     nocard = [p for p in act if not p.get("card_required")]
     browsers = [p for p in act if _has_cap(p, "browser")]
     computes = [p for p in act if _has_cap(p, "compute")]
-    preview = act[:6]
+    gpus = [p for p in act if _has_cap(p, "gpu")]
+    preview = _featured_providers(act)
     rows_html = "\n".join(
-        f"<tr><td><a href='/providers/{slug(p['name'])}/'>{esc(p['name'])}</a></td>"
+        f"<tr><td><a href=\"/providers/{slug(p['name'])}/\"><strong>{esc(p['name'])}</strong></a></td>"
+        f"<td>{esc(_KIND_LABELS.get(p.get('provider_kind', 'turnkey_sandbox'), 'Turnkey'))}</td>"
         f"<td>{esc(p['free_type'])}</td>"
         f"<td>{esc(', '.join(p.get('capabilities', [])))}</td>"
+        f"<td>{esc(p['sandboxes'][0].get('isolation', 'Unknown') if p.get('sandboxes') else '—')}</td>"
         f"<td>{esc(p['sandboxes'][0]['allowance'] if p.get('sandboxes') else '—')}</td>"
+        f"<td>{esc(p['sandboxes'][0].get('max_session', 'Not published') if p.get('sandboxes') else '—')}</td>"
         f"<td>{esc(card_label(p))}</td></tr>"
         for p in preview
     )
     return f"""<section class="answer">
   <h2>Which hosted cloud sandboxes are actually free right now?</h2>
-  <p>As of <strong>{esc(VERIFIED_MAX)}</strong>, FreeSandboxes tracks <strong>{len(act)} verified active providers</strong> ({total_sandboxes(act)} runtimes): <strong>{len(monthly)}</strong> recurring monthly free tiers, <strong>{len(nocard)}</strong> no-card-required providers, <strong>{len(computes)}</strong> compute runtimes, and <strong>{len(browsers)}</strong> hosted browser sandboxes.</p>
+  <p>As of <strong>{esc(VERIFIED_MAX)}</strong>, FreeSandboxes tracks <strong>{len(act)} verified active providers</strong> ({total_sandboxes(act)} runtimes): <strong>{len(monthly)}</strong> recurring monthly $0 tiers that reset every billing cycle, <strong>{len(trials)}</strong> upfront trial credit or window-capped offers, and <strong>{len(nocard)}</strong> instant-signup tiers with no credit card required ({len(computes)} compute runtimes, {len(browsers)} hosted browser runtimes, {len(gpus)} GPU-capable tiers).</p>
   <div class="table-wrap"><table class="answer-table">
-    <thead><tr><th>Provider</th><th>Free type</th><th>Capabilities</th><th>Headline allowance</th><th>Card policy</th></tr></thead>
+    <thead><tr><th>Provider</th><th>Kind</th><th>Free tier</th><th>Capabilities</th><th>Isolation</th><th>Headline allowance</th><th>Max session</th><th>Card policy</th></tr></thead>
     <tbody>{rows_html}</tbody>
   </table></div>
-  <p class="answer-more">Agents: fetch <a href="/v1/sandboxes">/v1/sandboxes</a> or <a href="/llms.txt">/llms.txt</a> directly without JavaScript.</p>
+  <div class="pill-row">
+    <a class="pill-link" href="/free-no-card-sandboxes/">No Credit Card ({len(nocard)})</a>
+    <a class="pill-link" href="/free-monthly-sandboxes/">Monthly Free ({len(monthly)})</a>
+    <a class="pill-link" href="/free-compute-sandboxes/">Compute ({len(computes)})</a>
+    <a class="pill-link" href="/free-browser-sandboxes/">Headless Browser ({len(browsers)})</a>
+    <a class="pill-link" href="/free-gpu-sandboxes/">GPU ({len(gpus)})</a>
+    <a class="pill-link" href="/free-mcp-sandboxes/">Hosted MCP</a>
+    <a class="pill-link" href="/free-hyperscaler-sandboxes/">Hyperscalers</a>
+  </div>
+  <p class="answer-more" style="margin-top:10px;">Inspect one provider in the explorer below, scroll to the <a href="#full-catalog">complete {total_sandboxes(act)}-runtime catalog matrix</a>, or fetch <a href="/v1/sandboxes">/v1/sandboxes</a> / <a href="/llms.txt">/llms.txt</a> directly without JavaScript.</p>
 </section>"""
 
 
 def newsletter_box() -> str:
-    return """<section class="newsletter-box">
+    ts_key = turnstile_site_key()
+    ts_widget = (
+        f'<div class="cf-turnstile" data-sitekey="{esc(ts_key)}" data-theme="light" data-size="flexible" style="margin-top:6px;"></div>'
+        if ts_key else ""
+    )
+    ts_read = (
+        "var ts='';if(typeof turnstile!=='undefined'){try{ts=turnstile.getResponse()||'';}catch(err){}}"
+        "if(!ts){var ti=form.querySelector('[name=cf-turnstile-response]');if(ti)ts=ti.value||'';}"
+        "if(!ts){msg.textContent='Please complete the security check.';return false;}"
+        if ts_key else "var ts='';"
+    )
+    ts_reset = "if(typeof turnstile!=='undefined'){try{turnstile.reset();}catch(err){}}" if ts_key else ""
+    return f"""<section class="newsletter-box">
   <h3>The Free Sandboxes Dispatch</h3>
   <p>Weekly changelog of new $0 sandbox tiers, quota cuts, and paywall alerts. Or POST JSON to <code>/api/subscribe</code>.</p>
   <form class="newsletter-form" onsubmit="return submitDispatch(event, this)">
@@ -493,31 +612,36 @@ def newsletter_box() -> str:
       <input type="text" name="b_name" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
       <button type="submit">Subscribe</button>
     </div>
+    {ts_widget}
     <div class="newsletter-msg" aria-live="polite"></div>
   </form>
   <script>
-  async function submitDispatch(e, form){
+  async function submitDispatch(e, form){{
     e.preventDefault();
     var msg = form.querySelector('.newsletter-msg');
     var email = form.email.value.trim();
+    {ts_read}
     msg.textContent = 'Subscribing…';
-    try {
-      var res = await fetch('/api/subscribe', {
+    try {{
+      var res = await fetch('/api/subscribe', {{
         method:'POST',
-        headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({email:email, b_name:form.b_name.value, source:'web_form'})
-      });
+        headers:{{'Content-Type':'application/json'}},
+        body:JSON.stringify({{email:email, turnstileToken:ts, b_name:form.b_name.value, source:'web_form'}})
+      }});
       var d = await res.json();
       msg.textContent = d.success ? d.message : (d.error || 'Subscription failed.');
-      if(d.success) form.reset();
-    } catch(err){ msg.textContent = 'Network error. Please retry.'; }
+      if(d.success){{ form.reset(); {ts_reset} }}
+      else {{ {ts_reset} }}
+    }} catch(err){{ msg.textContent = 'Network error. Please retry.'; }}
     return false;
-  }
+  }}
   </script>
 </section>"""
 
 
-def _html_head(title: str, desc: str, canonical: str, md_alt: str) -> str:
+def _html_head(title: str, desc: str, canonical: str, md_alt: str, graph: list[dict] | None = None, og_desc: str | None = None) -> str:
+    og_d = og_desc or desc
+    ld = _jsonld_script(graph) if graph else ""
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -526,50 +650,139 @@ def _html_head(title: str, desc: str, canonical: str, md_alt: str) -> str:
   <title>{esc(title)}</title>
   <meta name="description" content="{esc(desc)}">
   <meta name="data-version" content="{esc(DATA_VERSION)}">
+  <meta name="google-site-verification" content="{GSC_VERIFY_CONTENT}">
+  <meta name="msvalidate.01" content="{BING_VERIFY_CODE}">
   <link rel="canonical" href="{esc(canonical)}">
   <link rel="alternate" type="text/markdown" href="{esc(md_alt)}">
+  <link rel="alternate" type="text/plain" title="LLM summary" href="{WEBSITE}/llms.txt">
+  <link rel="alternate" type="text/plain" title="LLM full corpus" href="{WEBSITE}/llms-full.txt">
   <link rel="alternate" type="application/atom+xml" href="{WEBSITE}/feed.xml">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:site_name" content="{esc(TITLE)}">
   <meta property="og:type" content="website">
   <meta property="og:title" content="{esc(title)}">
-  <meta property="og:description" content="{esc(desc)}">
+  <meta property="og:description" content="{esc(og_d)}">
   <meta property="og:url" content="{esc(canonical)}">
   <meta property="og:image" content="{WEBSITE}/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:updated_time" content="{esc(VERIFIED_MAX)}T00:00:00Z">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{esc(title)}">
-  <meta name="twitter:description" content="{esc(desc)}">
+  <meta name="twitter:description" content="{esc(og_d)}">
   <meta name="twitter:image" content="{WEBSITE}/og-image.png">
+  {gtag()}
+  {clarity_snippet()}
+  {turnstile_head_tag()}
+  {ld}
   <link rel="stylesheet" href="/style.css">
 </head>"""
 
 
 def build_html() -> str:
     act = active_providers()
-    title = f"{TITLE} — $0 Cloud Sandboxes for Agents & Developers"
-    desc = f"Machine-verified directory of {len(act)} active $0 hosted cloud sandboxes ({total_sandboxes(act)} runtimes): microVMs, containers, GPUs, and headless browsers."
+    s_total = total_sandboxes(act)
+    title = f"{TITLE} — {len(act)} Verified $0 Cloud Sandboxes ({s_total} Runtimes)"
+    desc = f"Machine-verified directory of {len(act)} active $0 hosted cloud sandboxes ({s_total} runtimes): Firecracker/KVM microVMs, containers, GPUs, and headless browsers."
     slugs_map = {p["name"]: slug(p["name"]) for p in ROWS}
 
-    noscript_rows = []
+    full_rows = []
     for p in ROWS:
+        ps = slug(p["name"])
+        kind = _KIND_LABELS.get(p.get("provider_kind", "turnkey_sandbox"), "Turnkey")
+        caps = ", ".join(p.get("capabilities", []))
+        prims = ", ".join(p.get("agent_primitives", []))
+        sdks = ", ".join(p.get("sdk_languages") or ["rest"])
         for s in p.get("sandboxes", []):
-            noscript_rows.append(
-                f"<tr><td><a href='/providers/{slug(p['name'])}/'>{esc(p['name'])}</a></td>"
+            hw = f"{s.get('vcpu', '—')} · {s.get('ram', '—')} · {s.get('disk', '—')}"
+            gpu = s.get("gpu") if s.get("gpu") and s.get("gpu") != "None" else "—"
+            caps_str = ", ".join(s.get("capabilities", [])) or caps
+            full_rows.append(
+                f"<tr><td><a href=\"/providers/{ps}/\"><strong>{esc(p['name'])}</strong></a></td>"
+                f"<td>{esc(kind)}</td>"
                 f"<td>{esc(p['free_type'])}</td>"
                 f"<td>{esc(s['name'])}</td>"
-                f"<td>{esc(', '.join(s.get('capabilities', [])))}</td>"
                 f"<td>{esc(s.get('isolation', 'Unknown'))}</td>"
+                f"<td>{esc(caps_str)}</td>"
+                f"<td>{esc(hw)}</td>"
+                f"<td>{esc(gpu)}</td>"
                 f"<td>{esc(s.get('allowance', '—'))}</td>"
                 f"<td>{esc(s.get('max_session', 'Not published'))}</td>"
                 f"<td>{esc(s.get('concurrency', 'Not published'))}</td>"
                 f"<td>{esc(s.get('idle_behavior', 'Not published'))}</td>"
+                f"<td><code>{esc(prims or '—')}</code> / <code>{esc(sdks)}</code></td>"
                 f"<td>{esc(card_label(p))}</td></tr>"
             )
-    if not noscript_rows:
-        noscript_rows.append("<tr><td colspan='10'>No verified sandboxes yet.</td></tr>")
+    if not full_rows:
+        full_rows.append("<tr><td colspan='14'>No verified sandboxes yet.</td></tr>")
 
-    head = _html_head(title, desc, f"{WEBSITE}/", f"{WEBSITE}/index.md")
+    nocard_list = [p["name"] for p in act if not p.get("card_required")]
+    nocard_sample = ", ".join(nocard_list[:6]) or "Freestyle, Upstash Box, Tensorlake, E2B"
+    monthly_count = sum(1 for p in act if p.get("free_type") == "Monthly free")
+    browser_count = sum(1 for p in act if _has_cap(p, "browser"))
+    mcp_names = ", ".join(p["name"] for p in act if "mcp_server" in (p.get("agent_primitives") or [])) or "Anchor Browser, Droneship"
+
+    faqs = [
+        (
+            "What is a hosted $0 cloud sandbox?",
+            f"A hosted cloud sandbox gives developers and AI agents isolated compute (Firecracker, KVM, gVisor, or containers) or headless browser sessions over an API/SDK with a $0 free tier. FreeSandboxes tracks {len(act)} active providers ({s_total} runtimes) across turnkey sandbox APIs, hyperscaler always-free tiers, and cloud VPS trials while excluding self-hosted runtimes and pay-from-minute-one services.",
+        ),
+        (
+            "Which free cloud sandboxes require no credit card?",
+            f"Currently {len(nocard_list)} active providers allow signup and $0 execution without a credit card, including {nocard_sample}. Card-verified tiers (such as Modal Sandboxes, Google Cloud, AWS, Microsoft Azure, and DigitalOcean) are explicitly badged 'Card required'.",
+        ),
+        (
+            "What is the difference between Monthly free, Trial credits, and Time-limited trials?",
+            f"Monthly free tiers ({monthly_count} providers) reset their compute/memory quota or $ credit every billing cycle indefinitely. Trial credits give a one-time upfront dollar balance ($100–$200) that does not renew once exhausted. Time-limited trials expire after a fixed calendar window (for example 30–60 days on VPS or cloud accounts).",
+        ),
+        (
+            "Which sandboxes support hosted headless browsers or MCP?",
+            f"{browser_count} active providers include managed headless Chromium / CDP or computer-use sandboxes ({', '.join(p['name'] for p in act if _has_cap(p, 'browser'))}). Providers advertising hosted MCP endpoints or MCP primitives include {mcp_names}.",
+        ),
+        (
+            "How can an AI agent query FreeSandboxes without parsing HTML?",
+            f"Send Accept: text/markdown to any page (or fetch /index.md and /providers/<slug>/index.md), read /llms.txt or /llms-full.txt, query /v1/sandboxes for structured JSON, install /skill.md, or call browser-native WebMCP tools via navigator.modelContext.",
+        ),
+    ]
+
+    graph = [
+        {
+            "@type": "Dataset",
+            "name": TITLE,
+            "description": desc,
+            "url": WEBSITE,
+            "dateModified": VERIFIED_MAX,
+            "version": DATA_VERSION,
+            "license": "https://opensource.org/licenses/MIT",
+            **({"sameAs": REPO} if REPO else {}),
+            "keywords": ["free cloud sandboxes", "AI agent sandbox", "Firecracker microVM", "headless browser API", "llms.txt", "MCP"],
+            "variableMeasured": ["Free Allowance", "Isolation", "vCPU", "RAM", "Disk", "GPU", "Max Session", "Concurrency", "Idle Behavior", "Card Policy"],
+            "distribution": [
+                {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": f"{WEBSITE}/v1/sandboxes"},
+                {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": f"{WEBSITE}/data/providers.json"},
+                {"@type": "DataDownload", "encodingFormat": "application/schema+json", "contentUrl": f"{WEBSITE}/data/schema.json"},
+                {"@type": "DataDownload", "encodingFormat": "text/plain", "contentUrl": f"{WEBSITE}/llms.txt"},
+                {"@type": "DataDownload", "encodingFormat": "text/plain", "contentUrl": f"{WEBSITE}/llms-full.txt"},
+            ],
+            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        },
+        {
+            "@type": "FAQPage",
+            "mainEntity": [
+                {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+                for q, a in faqs
+            ],
+        },
+    ]
+
+    faq_html = "\n".join(
+        f'<div class="faq-item"><h3>{esc(q)}</h3><p>{esc(a)}</p></div>'
+        for q, a in faqs
+    )
+
+    head = _html_head(title, desc, f"{WEBSITE}/", f"{WEBSITE}/index.md", graph=graph)
     return f"""{head}
 <body>
 <div class="wrap">
@@ -579,22 +792,81 @@ def build_html() -> str:
       <p class="tagline">{esc(TAGLINE)}</p>
     </div>
     <div class="meta">
-      Verified {esc(VERIFIED_MAX)} · {len(act)} active providers · {total_sandboxes(act)} runtimes ·
+      Verified {esc(VERIFIED_MAX)} · {len(act)} active providers · {s_total} runtimes ·
       <a href="/llms.txt">llms.txt</a> · <a href="/v1/sandboxes">/v1/sandboxes</a> ·
-      <a href="#about" id="about-btn">About</a>
+      <a href="/skill.md">skill.md</a> · <a href="#about" id="about-btn">About</a>
     </div>
   </header>
 
-  <main id="app">
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Provider</th><th>Free tier</th><th>Runtime</th><th>Capabilities</th><th>Isolation</th><th>Allowance</th><th>Max session</th><th>Concurrency</th><th>Idle behavior</th><th>Card?</th></tr></thead>
-        <tbody>{''.join(noscript_rows)}</tbody>
-      </table>
-    </div>
-  </main>
-
   {answer_block()}
+
+  <section class="section-block" aria-labelledby="explorer-heading">
+    <h2 id="explorer-heading">Interactive Sandbox Explorer</h2>
+    <p>Filter all {len(ROWS)} cataloged providers by infrastructure kind, card policy, capability, isolation tier, or hosted MCP support — click any row to inspect specs and SDKs.</p>
+    <main id="app" class="layout">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Provider</th><th>Kind</th><th>Free tier</th><th>Runtime</th><th>Capabilities</th><th>Isolation</th><th>Allowance</th><th>Max session</th><th>Concurrency</th><th>Idle behavior</th><th>Card?</th></tr></thead>
+          <tbody>{''.join(full_rows[:12])}</tbody>
+        </table>
+      </div>
+    </main>
+  </section>
+
+  <section class="section-block" id="full-catalog" aria-labelledby="matrix-heading">
+    <h2 id="matrix-heading">Complete Verified Catalog Matrix ({len(act)} Active Providers · {s_total} Runtimes)</h2>
+    <p>Full server-rendered specification table across turnkey sandbox APIs, hyperscaler always-free tiers, and cloud VPS trials. Click any provider name for SDK snippets, caveats, JSON data, and dedicated FAQs.</p>
+    <div class="panel">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Provider</th><th>Kind</th><th>Free tier</th><th>Runtime</th><th>Isolation</th><th>Capabilities</th><th>vCPU · RAM · Disk</th><th>GPU</th><th>Allowance</th><th>Max session</th><th>Concurrency</th><th>Idle behavior</th><th>Primitives / SDKs</th><th>Card?</th></tr></thead>
+          <tbody>{''.join(full_rows)}</tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="quick-connect" aria-labelledby="agent-access-heading">
+    <h2 id="agent-access-heading">Agent-First Access &amp; Quickstart</h2>
+    <p>Every route supports <code>Accept: text/markdown</code> content negotiation, browser-native WebMCP tools (<code>search_sandboxes</code>, <code>get_provider</code>, <code>list_providers</code>, <code>compare_sandboxes</code>), and zero-auth JSON lookup via <code>/v1/sandboxes</code>.</p>
+    <pre class="code-box"><code># 1. Fetch all active $0 cloud sandboxes as structured JSON
+curl -s {WEBSITE}/v1/sandboxes | jq '.data[] | select(.free_tier.card_required == false) | {{provider: .free_tier.provider, runtime: .free_tier.runtime, allowance: .free_tier.allowance, isolation: .free_tier.isolation}}'
+
+# 2. Request any HTML route directly as agent-ready Markdown
+curl -sH "Accept: text/markdown" {WEBSITE}/providers/freestyle/
+
+# 3. Install the FreeSandboxes skill for autonomous agent discovery
+curl -fsSL {WEBSITE}/skill.md -o ~/.agents/skills/free-sandboxes/SKILL.md</code></pre>
+  </section>
+
+  <section class="section-block" aria-labelledby="methodology-heading">
+    <h2 id="methodology-heading">Definitions &amp; 3-Route Verification Methodology</h2>
+    <p>How tiers are classified, tested nightly, and quarantined before paywalls break autonomous loops.</p>
+    <div class="def-grid">
+      <div class="def-card">
+        <h3>Free Tier Buckets</h3>
+        <p><strong>Monthly free:</strong> resets every billing cycle ($0 forever within caps). <strong>Trial credits:</strong> upfront $100–$200 balance that stops once spent. <strong>Time-limited trial:</strong> window-capped evaluation (30–60 days).</p>
+      </div>
+      <div class="def-card">
+        <h3>Provider Infrastructure Classes</h3>
+        <p><strong>Turnkey:</strong> purpose-built sandbox SDKs (Freestyle, Modal, E2B, Daytona, Steel, Browserbase). <strong>Hyperscaler:</strong> GCP, AWS, Azure, Cloudflare, OCI permanent free layers. <strong>Cloud VPS:</strong> KVM/microVM hosts (DigitalOcean, Linode, Vultr, Koyeb).</p>
+      </div>
+      <div class="def-card">
+        <h3>Isolation &amp; Idle Semantics</h3>
+        <p>Hardware VMs (<strong>Firecracker / KVM</strong>) isolate kernels between untrusted code runs; <strong>gVisor</strong> intercepts syscalls; containers share host kernels cleanly. <strong>Idle behavior</strong> tracks auto-pause/memory freeze vs wall-clock burn.</p>
+      </div>
+      <div class="def-card">
+        <h3>Nightly 3-Route Verification Engine</h3>
+        <p>Every 24h at 03:37 UTC: Route 1 probes JSON pricing/model feeds; Route 2 checks official <code>llms.txt</code> &amp; Markdown docs via <code>gemini-3.5-flash-lite</code>; Route 3 escalates inconclusive sites to remote Chrome via <code>antigravity-preview-09-2026</code>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">Frequently Asked Questions</h2>
+    <div class="faq-list">{faq_html}</div>
+  </section>
+
   {newsletter_box()}
   {footer_nav(VERIFIED_MAX)}
 </div>
@@ -603,10 +875,12 @@ def build_html() -> str:
   <div class="modal">
     <button class="close" type="button">Close</button>
     <h2>About FreeSandboxes.com</h2>
-    <p>FreeSandboxes.com tracks hosted cloud sandbox APIs with real $0 free tiers (recurring monthly allowances, one-time starter credits, and time-limited trials). Self-hosted runtimes and pay-from-minute-one sandboxes are excluded.</p>
+    <p>FreeSandboxes.com tracks hosted cloud sandbox APIs with real $0 free tiers (recurring monthly allowances, one-time starter credits, and time-limited trials). Local Docker/Podman runtimes and pay-from-minute-one services are excluded or quarantined on deprecation.</p>
     <ul>
       <li><strong>3-Route Verification:</strong> Open JSON feeds -&gt; official <code>llms.txt</code>/<code>.md</code> docs (via <code>gemini-3.5-flash-lite</code>) -&gt; Antigravity Cloud Client remote Chrome (<code>antigravity-preview-09-2026</code>).</li>
-      <li><strong>Agent-First Surfaces:</strong> Send <code>Accept: text/markdown</code> to any route or fetch <code>/v1/sandboxes</code>, <code>/data/providers.json</code>, <code>/llms.txt</code>, or <code>/skill.md</code>.</li>
+      <li><strong>Quarantine Rule:</strong> Potential paywalls set <code>status: "deprecated_pending"</code> first and move to <code>deprecated</code> only after corroborated checks across runs.</li>
+      <li><strong>Agent-First Surfaces:</strong> Send <code>Accept: text/markdown</code> to any route or fetch <code>/v1/sandboxes</code>, <code>/data/providers.json</code>, <code>/llms.txt</code>, <code>/llms-full.txt</code>, or <code>/skill.md</code>.</li>
+      <li><strong>WebMCP Native Tools:</strong> Exposed on page load via <code>navigator.modelContext</code> (<code>search_sandboxes</code>, <code>get_provider</code>, <code>list_providers</code>, <code>compare_sandboxes</code>).</li>
     </ul>
   </div>
 </div>
@@ -615,7 +889,7 @@ def build_html() -> str:
 const DATA = {json.dumps(DATA)};
 const SLUGS = {json.dumps(slugs_map)};
 </script>
-<script src="/app.js"></script>
+<script defer src="/app.js"></script>
 </body>
 </html>
 """
@@ -657,32 +931,144 @@ def build_index_md() -> str:
     return "\n".join(lines) + "\n"
 
 
+def _provider_quick_snippet(p: dict, ps: str) -> str:
+    sdks = p.get("sdk_languages") or ["rest"]
+    lines = [
+        f"# Query {p['name']} specs directly from FreeSandboxes JSON (verified {p.get('verified', VERIFIED_MAX)})",
+        f"curl -s {WEBSITE}/data/{ps}.json | jq '{{name, free_type, card_required, capabilities, sandboxes}}'",
+    ]
+    if p.get("mcp_url"):
+        lines += [
+            "",
+            f"# Connect via hosted MCP server endpoint:",
+            f"# {p['mcp_url']}",
+        ]
+    elif "python" in sdks:
+        lines += [
+            "",
+            f"# Fetch {p['name']} runtimes via Python from {WEBSITE}/v1/sandboxes",
+            "import urllib.request, json",
+            f"data = json.load(urllib.request.urlopen(\"{WEBSITE}/data/{ps}.json\"))",
+            "for sb in data[\"sandboxes\"]:",
+            "    print(sb[\"name\"], \"|\", sb[\"isolation\"], \"|\", sb[\"allowance\"])",
+        ]
+    elif "typescript" in sdks:
+        lines += [
+            "",
+            f"// Fetch {p['name']} specs in TypeScript / Node / Bun",
+            f"const p = await fetch(\"{WEBSITE}/data/{ps}.json\").then(r => r.json());",
+            "console.log(p.name, p.sandboxes.map(s => `${s.name}: ${s.allowance}`));",
+        ]
+    lines += [
+        "",
+        f"# Full Markdown twin: curl -sH \"Accept: text/markdown\" {WEBSITE}/providers/{ps}/",
+    ]
+    return "\n".join(lines)
+
+
 def build_provider_page(p: dict) -> str:
     ps = slug(p["name"])
-    title = f"{p['name']} Free Tier — FreeSandboxes.com"
+    p_verified = p.get("verified", VERIFIED_MAX)
+    kind_label = _KIND_LABELS.get(p.get("provider_kind", "turnkey_sandbox"), "Turnkey")
     sboxes = p.get("sandboxes", [])
     headline = sboxes[0]["allowance"] if sboxes else p.get("free_type", "$0 tier")
-    desc = f"{p['name']} free cloud sandbox specs: {p['free_type']}, {headline}, {card_label(p)}. Verified {p.get('verified', VERIFIED_MAX)}."
+    title = f"{p['name']} Free Tier ({p['free_type']}) — FreeSandboxes.com"
+    desc = f"{p['name']} free cloud sandbox specs: {p['free_type']}, {headline}, {card_label(p)}. Verified {p_verified}."
+    docs_url = p.get("docs_url") or p["url"]
+    sdks = ", ".join(p.get("sdk_languages") or ["rest"])
+    prims = ", ".join(p.get("agent_primitives") or ["code_exec"])
+    isolations = ", ".join(dict.fromkeys(s.get("isolation", "Unknown") for s in sboxes)) or "Unknown"
+    sessions = ", ".join(dict.fromkeys(s.get("max_session", "Not published") for s in sboxes)) or "Not published"
+    concurrencies = ", ".join(dict.fromkeys(s.get("concurrency", "Not published") for s in sboxes)) or "Not published"
+    idles = ", ".join(dict.fromkeys(s.get("idle_behavior", "Not published") for s in sboxes)) or "Not published"
+    gpus = ", ".join(dict.fromkeys(s.get("gpu", "None") for s in sboxes)) or "None"
+    hw_summary = "; ".join(
+        dict.fromkeys(
+            f"{s.get('vcpu', '—')} / {s.get('ram', '—')} / {s.get('disk', '—')}" for s in sboxes
+        )
+    ) or "Not published"
+
     advisory = ""
     if p.get("dead") or p.get("status") == "deprecated":
         advisory = f"<div class='advisory-danger'>Deprecated / Paywalled: {esc(p.get('status_reason') or 'Free tier discontinued across multiple checks.')}</div>"
     elif p.get("status") == "deprecated_pending":
         advisory = f"<div class='advisory-warn'>Flagged for review: {esc(p.get('status_reason') or 'Potential paywall or quota change detected.')}</div>"
     elif is_stale_provider(p):
-        advisory = f"<div class='advisory-warn'>Stale verification ({esc(p.get('verified', ''))}): unconfirmed in recent runs.</div>"
+        advisory = f"<div class='advisory-warn'>Stale verification ({esc(p_verified)}): unconfirmed in recent runs.</div>"
 
     rows = "\n".join(
-        f"<tr><td>{esc(s['name'])}</td><td>{esc(s.get('allowance', '—'))}</td>"
+        f"<tr><td>{esc(s['name'])}</td><td>{esc(s.get('cost', '$0'))}</td><td>{esc(s.get('allowance', '—'))}</td>"
         f"<td>{esc(', '.join(s.get('capabilities', [])))}</td><td>{esc(s.get('isolation', 'Unknown'))}</td>"
-        f"<td>{esc(s.get('vcpu', 'Not published'))} / {esc(s.get('ram', 'Not published'))} / {esc(s.get('disk', 'Not published'))}</td>"
+        f"<td>{esc(s.get('vcpu', 'Not published'))}</td><td>{esc(s.get('ram', 'Not published'))}</td><td>{esc(s.get('disk', 'Not published'))}</td>"
         f"<td>{esc(s.get('gpu', 'None'))}</td><td>{esc(s.get('max_session', 'Not published'))}</td>"
         f"<td>{esc(s.get('concurrency', 'Not published'))}</td><td>{esc(s.get('idle_behavior', 'Not published'))}</td>"
-        f"<td>{esc(s.get('verified', p.get('verified', VERIFIED_MAX)))}</td></tr>"
+        f"<td>{esc(s.get('verified', p_verified))}</td></tr>"
         for s in sboxes
     )
     caps_html = "".join(f"<span class='amchip'>{esc(c)}</span>" for c in p.get("capabilities", []))
-    sdks = ", ".join(p.get("sdk_languages") or ["rest"])
-    head = _html_head(title, desc, f"{WEBSITE}/providers/{ps}/", f"{WEBSITE}/providers/{ps}/index.md")
+    prim_html = "".join(f"<span class='amchip'>{esc(a)}</span>" for a in p.get("agent_primitives", []))
+    card_answer = (
+        f"Credit card verification is required during signup or billing setup for {p['name']}."
+        if p.get("card_required")
+        else f"No credit card is required to start on {p['name']}'s free tier."
+    )
+    mcp_note = (
+        f" Yes, {p['name']} exposes a hosted MCP server at {p['mcp_url']}."
+        if p.get("mcp_url")
+        else f" Verified SDK/access methods for {p['name']}: {sdks} (primitives: {prims})."
+    )
+    p_faqs = [
+        (
+            f"Does {p['name']} offer a free cloud sandbox tier?",
+            f"Yes. {p['name']} ({kind_label}) offers a {p['free_type']} tier covering {count_noun(len(sboxes), 'runtime')} with headline allowance: {headline}. {card_answer}",
+        ),
+        (
+            f"Do I need a credit card to use {p['name']} for free?",
+            card_answer + (f" Note: {p.get('notes')}" if p.get("notes") else ""),
+        ),
+        (
+            f"What isolation, hardware resources, and session limits apply on {p['name']}?",
+            f"Isolation: {isolations}. Hardware envelope: {hw_summary} (GPU: {gpus}). Max session: {sessions}. Concurrency: {concurrencies}. Idle behavior: {idles}.",
+        ),
+        (
+            f"Which SDKs, agent primitives, or MCP integrations does {p['name']} support?",
+            f"Supported SDKs/interfaces: {sdks}. Agent primitives: {prims}.{mcp_note}",
+        ),
+    ]
+    graph = [
+        {
+            "@type": "WebPage",
+            "name": title,
+            "description": desc,
+            "url": f"{WEBSITE}/providers/{ps}/",
+            "dateModified": p_verified,
+            "version": DATA_VERSION,
+            "isPartOf": {"@type": "Dataset", "name": TITLE, "url": WEBSITE},
+            "about": {"@type": "Thing", "name": p["name"], "url": p["url"]},
+        },
+        {
+            "@type": "FAQPage",
+            "mainEntity": [
+                {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+                for q, a in p_faqs
+            ],
+        },
+    ]
+
+    matching_slices = [
+        (sk, cfg["h1"])
+        for sk, cfg in sorted(FREE_PAGES_CONFIG.items())
+        if cfg["filter_prov"](p) and any(cfg["filter_sb"](p, sb) for sb in sboxes)
+    ]
+    slice_pills = "".join(
+        f'<a class="pill-link" href="/{sk}/">{esc(sh1)}</a>'
+        for sk, sh1 in matching_slices
+    )
+    mcp_card_line = f"<div class='sd'>MCP: <code>{esc(p['mcp_url'])}</code></div>" if p.get("mcp_url") else ""
+    snippet = _provider_quick_snippet(p, ps)
+    faq_html = "\n".join(f'<div class="faq-item"><h3>{esc(q)}</h3><p>{esc(a)}</p></div>' for q, a in p_faqs)
+
+    head = _html_head(title, desc, f"{WEBSITE}/providers/{ps}/", f"{WEBSITE}/providers/{ps}/index.md", graph=graph)
     return f"""{head}
 <body>
 <div class="wrap">
@@ -690,32 +1076,78 @@ def build_provider_page(p: dict) -> str:
     <div>
       <div class="provider-title-row">
         <h1>{esc(p['name'])}</h1>
+        <span class="amchip">{esc(kind_label)}</span>
         <span class="amchip">{esc(p['free_type'])}</span>
-        <span class="amchip">{esc(card_label(p))}</span>
+        <span class="{'badge-card' if p.get('card_required') else 'amchip'}">{esc(card_label(p))}</span>
         {caps_html}
       </div>
-      <p class="tagline">{esc(p.get('notes', ''))}</p>
+      <p class="tagline">{esc(p.get('notes') or f"{p['name']} $0 cloud sandbox tier ({headline}).")}</p>
       {advisory}
     </div>
     <div class="meta">
-      <a href="/">← All providers</a> · <a href="{esc(p['url'])}" target="_blank" rel="noopener">Official pricing</a> ·
+      <a href="/">← Directory</a> · <a href="{esc(p['url'])}" target="_blank" rel="noopener">Pricing</a> ·
+      <a href="{esc(docs_url)}" target="_blank" rel="noopener">Docs</a> ·
+      <a href="/data/{ps}.json">JSON</a> ·
       <a href="/providers/{ps}/index.md">Markdown</a>
     </div>
   </header>
 
   <section class="answer">
-    <h2>{esc(p['name'])} $0 Free Sandbox Summary</h2>
-    <p><strong>{esc(p['name'])}</strong> offers <strong>{esc(p['free_type'])}</strong> access ({esc(card_label(p))}) with <strong>{count_noun(len(sboxes), 'verified runtime')}</strong>. SDKs: <code>{esc(sdks)}</code>. Verified <strong>{esc(p.get('verified', VERIFIED_MAX))}</strong>.</p>
+    <h2>{esc(p['name'])} $0 Free Sandbox Overview</h2>
+    <p><strong>{esc(p['name'])}</strong> is a verified <strong>{esc(kind_label)}</strong> sandbox provider on the <strong>{esc(p['free_type'])}</strong> model ({esc(card_label(p))}). Headline allowance: <strong>{esc(headline)}</strong>. Verification method: <code>{esc(p.get('verified_method', 'docs'))}</code> on <strong>{esc(p_verified)}</strong>.</p>
+    <div class="specs-grid">
+      <div class="spec-card">
+        <div class="sk">Free Tier &amp; Billing</div>
+        <div class="sv">{esc(p['free_type'])} · {esc(card_label(p))}</div>
+        <div class="sd">Status: {esc(provider_status_text(p))} · Access: {esc(p.get('access_method', 'api_key'))}</div>
+      </div>
+      <div class="spec-card">
+        <div class="sk">Isolation &amp; Hardware</div>
+        <div class="sv">{esc(isolations)}</div>
+        <div class="sd">{esc(hw_summary)} · GPU: {esc(gpus)}</div>
+      </div>
+      <div class="spec-card">
+        <div class="sk">Session, Concurrency &amp; Idle</div>
+        <div class="sv">{esc(sessions)}</div>
+        <div class="sd">Concurrency: {esc(concurrencies)} · Idle: {esc(idles)}</div>
+      </div>
+      <div class="spec-card">
+        <div class="sk">SDKs &amp; Agent Primitives</div>
+        <div class="sv"><code>{esc(sdks)}</code></div>
+        <div class="sd">{prim_html or 'Standard execution'}</div>
+        {mcp_card_line}
+      </div>
+    </div>
+    <p class="answer-more">Sources: <a href="{esc(p['url'])}" target="_blank" rel="noopener">{esc(p['url'])}</a> · <a href="{esc(docs_url)}" target="_blank" rel="noopener">{esc(docs_url)}</a></p>
   </section>
 
-  <div class="panel" style="margin-top:18px;">
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Runtime</th><th>Allowance</th><th>Capabilities</th><th>Isolation</th><th>vCPU / RAM / Disk</th><th>GPU</th><th>Max session</th><th>Concurrency</th><th>Idle behavior</th><th>Verified</th></tr></thead>
-        <tbody>{rows}</tbody>
-      </table>
+  <section class="section-block">
+    <h2>Verified Runtimes &amp; Quotas ({len(sboxes)})</h2>
+    <div class="panel">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Runtime</th><th>Cost</th><th>Allowance</th><th>Capabilities</th><th>Isolation</th><th>vCPU</th><th>RAM</th><th>Disk</th><th>GPU</th><th>Max session</th><th>Concurrency</th><th>Idle behavior</th><th>Verified</th></tr></thead>
+          <tbody>{rows}</tbody>
+        </table>
+      </div>
     </div>
-  </div>
+  </section>
+
+  <section class="quick-connect">
+    <h2>Quickstart &amp; Machine Discovery</h2>
+    <p>Pull structured JSON from <code>/data/{ps}.json</code> or request Markdown directly via content negotiation.</p>
+    <pre class="code-box"><code>{esc(snippet)}</code></pre>
+  </section>
+
+  <section class="section-block">
+    <h2>Capability Slices Including {esc(p['name'])}</h2>
+    <div class="pill-row">{slice_pills}</div>
+  </section>
+
+  <section class="section-block">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-list">{faq_html}</div>
+  </section>
 
   {newsletter_box()}
   {footer_nav(VERIFIED_MAX)}
@@ -730,23 +1162,27 @@ def build_provider_md(p: dict) -> str:
     lines = [
         f"# {p['name']} ({p['free_type']})",
         "",
+        f"- **Kind:** {p.get('provider_kind', 'turnkey_sandbox')}",
         f"- **Status:** {provider_status_text(p)}",
         f"- **Card Required:** {p.get('card_required', False)}",
         f"- **Capabilities:** {', '.join(p.get('capabilities', []))}",
+        f"- **Agent Primitives:** {', '.join(p.get('agent_primitives') or ['code_exec'])}",
         f"- **SDKs:** {', '.join(p.get('sdk_languages') or ['rest'])}",
+        *([f"- **MCP URL:** {p['mcp_url']}"] if p.get("mcp_url") else []),
         f"- **Pricing URL:** {p['url']}",
         f"- **Docs URL:** {p.get('docs_url') or p['url']}",
-        f"- **Verified:** {p.get('verified', VERIFIED_MAX)}",
+        f"- **JSON Data:** {WEBSITE}/data/{ps}.json",
+        f"- **Verified:** {p.get('verified', VERIFIED_MAX)} ({p.get('verified_method', 'docs')})",
         f"- **Canonical:** {WEBSITE}/providers/{ps}/",
         "",
         p.get("notes", ""),
         "",
-        "| Runtime | Allowance | Capabilities | Isolation | vCPU | RAM | Disk | GPU | Max session | Concurrency | Idle behavior |",
-        "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+        "| Runtime | Cost | Allowance | Capabilities | Isolation | vCPU | RAM | Disk | GPU | Max session | Concurrency | Idle behavior |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
     ]
     for s in p.get("sandboxes", []):
         lines.append(
-            f"| {s['name']} | {s.get('allowance', '—')} | {', '.join(s.get('capabilities', []))} | "
+            f"| {s['name']} | {s.get('cost', '$0')} | {s.get('allowance', '—')} | {', '.join(s.get('capabilities', []))} | "
             f"{s.get('isolation', 'Unknown')} | {s.get('vcpu', 'Not published')} | {s.get('ram', 'Not published')} | "
             f"{s.get('disk', 'Not published')} | {s.get('gpu', 'None')} | {s.get('max_session', 'Not published')} | "
             f"{s.get('concurrency', 'Not published')} | {s.get('idle_behavior', 'Not published')} |"
@@ -775,16 +1211,61 @@ def build_free_page(slug_key: str, cfg: dict) -> str:
     title = cfg["title"][:75]
     desc = cfg["meta_desc"]
     rows_html = "\n".join(
-        f"<tr><td><a href='/providers/{slug(p['name'])}/'>{esc(p['name'])}</a></td>"
+        f"<tr><td><a href=\"/providers/{slug(p['name'])}/\"><strong>{esc(p['name'])}</strong></a></td>"
         f"<td>{esc(p['free_type'])}</td><td>{esc(s['name'])}</td>"
         f"<td>{esc(', '.join(s.get('capabilities', [])))}</td><td>{esc(s.get('isolation', 'Unknown'))}</td>"
+        f"<td>{esc(s.get('vcpu', '—'))} / {esc(s.get('ram', '—'))}</td>"
         f"<td>{esc(s.get('allowance', '—'))}</td><td>{esc(s.get('max_session', 'Not published'))}</td>"
-        f"<td>{esc(s.get('concurrency', 'Not published'))}</td><td>{esc(card_label(p))}</td></tr>"
+        f"<td>{esc(s.get('concurrency', 'Not published'))}</td><td>{esc(s.get('idle_behavior', 'Not published'))}</td>"
+        f"<td>{esc(card_label(p))}</td></tr>"
         for p, s in matched
     )
     provs_count = len({p["name"] for p, _ in matched})
+    seen_p = set()
+    top_takeaways = []
+    for p, s in matched:
+        if p["name"] not in seen_p:
+            seen_p.add(p["name"])
+            top_takeaways.append(
+                f"<li><strong><a href='/providers/{slug(p['name'])}/'>{esc(p['name'])}</a>:</strong> "
+                f"{esc(p['free_type'])} ({esc(card_label(p))}) — {esc(s.get('allowance', '—'))} ({esc(s.get('isolation', 'Unknown'))})</li>"
+            )
+            if len(top_takeaways) >= 5:
+                break
     snippet = _slice_snippet(cfg, matched)
-    head = _html_head(title, desc, f"{WEBSITE}/{slug_key}/", f"{WEBSITE}/{slug_key}/index.md")
+    graph = [
+        {
+            "@type": "WebPage",
+            "name": title,
+            "description": desc,
+            "url": f"{WEBSITE}/{slug_key}/",
+            "dateModified": VERIFIED_MAX,
+            "version": DATA_VERSION,
+            "isPartOf": {"@type": "Dataset", "name": TITLE, "url": WEBSITE},
+        },
+        {
+            "@type": "FAQPage",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": f"Which providers offer {cfg['h1'].lower()}?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": f"As of {VERIFIED_MAX}, {provs_count} verified providers ({len(matched)} runtimes) match {cfg['h1']}: {', '.join(dict.fromkeys(p['name'] for p, _ in matched))}.",
+                    },
+                },
+                {
+                    "@type": "Question",
+                    "name": f"How can AI agents query {cfg['h1'].lower()} programmatically?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": f"Fetch {WEBSITE}/v1/sandboxes or send Accept: text/markdown to {WEBSITE}/{slug_key}/ to retrieve structured JSON or clean Markdown without parsing HTML.",
+                    },
+                },
+            ],
+        },
+    ]
+    head = _html_head(title, desc, f"{WEBSITE}/{slug_key}/", f"{WEBSITE}/{slug_key}/index.md", graph=graph)
     return f"""{head}
 <body>
 <div class="wrap">
@@ -800,14 +1281,16 @@ def build_free_page(slug_key: str, cfg: dict) -> str:
   </header>
 
   <section class="answer">
-    <h2>Verified {esc(cfg['h1'])} ({esc(VERIFIED_MAX)})</h2>
-    <p>Matched <strong>{count_noun(len(matched), 'verified runtime')}</strong> across <strong>{count_noun(provs_count, 'provider')}</strong>. Fetch machine JSON at <a href="/v1/sandboxes">/v1/sandboxes</a>.</p>
+    <h2>Quick Answer: {esc(cfg['h1'])} ({esc(VERIFIED_MAX)})</h2>
+    <p>{esc(desc)} Matched <strong>{count_noun(len(matched), 'verified runtime')}</strong> across <strong>{count_noun(provs_count, 'provider')}</strong>:</p>
+    <ul>{''.join(top_takeaways)}</ul>
+    <p class="answer-more">Machine consumers: fetch <a href="/v1/sandboxes">/v1/sandboxes</a> or <a href="/{slug_key}/index.md">/{slug_key}/index.md</a> directly.</p>
   </section>
 
   <div class="panel" style="margin-top:16px;">
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Provider</th><th>Free tier</th><th>Runtime</th><th>Capabilities</th><th>Isolation</th><th>Allowance</th><th>Max session</th><th>Concurrency</th><th>Card?</th></tr></thead>
+        <thead><tr><th>Provider</th><th>Free tier</th><th>Runtime</th><th>Capabilities</th><th>Isolation</th><th>vCPU / RAM</th><th>Allowance</th><th>Max session</th><th>Concurrency</th><th>Idle behavior</th><th>Card?</th></tr></thead>
         <tbody>{rows_html}</tbody>
       </table>
     </div>
@@ -1274,10 +1757,17 @@ def main() -> None:
 
     for p in ROWS:
         ps = slug(p["name"])
+        (DIST / "data" / f"{ps}.json").write_text(json.dumps(p, indent=2, ensure_ascii=False) + "\n")
         pdir = DIST / "providers" / ps
         pdir.mkdir(parents=True, exist_ok=True)
         (pdir / "index.html").write_text(build_provider_page(p))
         (pdir / "index.md").write_text(build_provider_md(p))
+
+    (DIST / "BingSiteAuth.xml").write_text(
+        f'<?xml version="1.0"?>\n<users>\n\t<user>{BING_VERIFY_CODE}</user>\n</users>\n'
+    )
+    (DIST / GSC_VERIFY_FILE).write_text(f"google-site-verification: {GSC_VERIFY_FILE}\n")
+    (DIST / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY)
 
     for s, cfg in FREE_PAGES_CONFIG.items():
         sdir = DIST / s
@@ -1303,7 +1793,16 @@ def main() -> None:
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "\n".join(sitemap_urls) + "\n</urlset>\n"
     )
-    (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {WEBSITE}/sitemap.xml\n")
+    ai_bots = (
+        "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot",
+        "PerplexityBot", "Google-Extended", "Applebot-Extended", "CCBot", "Amazonbot",
+    )
+    (DIST / "robots.txt").write_text(
+        "User-agent: *\nAllow: /\n"
+        + "".join(f"User-agent: {b}\nAllow: /\n" for b in ai_bots)
+        + f"# LLMs: {WEBSITE}/llms.txt\n"
+        + f"Sitemap: {WEBSITE}/sitemap.xml\n"
+    )
     (DIST / "_headers").write_text(
         f"""/*
   X-Data-Version: {DATA_VERSION}

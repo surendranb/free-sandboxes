@@ -69,6 +69,80 @@ function logEvent(context, req, pathname, fileType, res) {
   }
 }
 
+function classifyClient(ua) {
+  const cls = consumerClass(ua);
+  if (cls === "browser") return "browser";
+  if (cls === "crawler") return "crawler";
+  return "agent_or_script";
+}
+
+function detectAgentFamily(ua) {
+  const u = (ua || "").toLowerCase();
+  if (!u) return "unknown";
+  if (u.includes("opencode")) return "opencode";
+  if (u.includes("claude")) return "claude";
+  if (u.includes("antigravity")) return "antigravity";
+  if (u.includes("cursor")) return "cursor";
+  if (u.includes("chatgpt") || u.includes("openai") || u.includes("oai-searchbot")) return "openai";
+  if (u.includes("perplexity")) return "perplexity";
+  if (u.includes("google")) return "google";
+  if (u.includes("bingbot")) return "bing";
+  if (u.includes("python") || u.includes("httpx") || u.includes("requests") || u.includes("urllib")) return "python";
+  if (u.includes("curl")) return "curl";
+  if (u.includes("node") || u.includes("undici") || u.includes("bun") || u.includes("axios")) return "node";
+  return consumerClass(ua);
+}
+
+async function sendGaHit(context, pathname, fileType) {
+  try {
+    const tid = context.env && context.env.GA_MEASUREMENT_ID;
+    if (!tid) return;
+    const req = context.request;
+    const ua = req.headers.get("user-agent") || "unknown";
+    const referer = req.headers.get("referer") || "";
+    const accept = req.headers.get("accept") || "*/*";
+    const country = req.headers.get("cf-ipcountry") || "unknown";
+    const asnOrg = (req.cf && req.cf.asOrganization) ? req.cf.asOrganization : "unknown";
+    const ip = req.headers.get("cf-connecting-ip") || "anonymous";
+
+    let hash = 0;
+    const str = ip + ua;
+    for (let i = 0; i < str.length; i++) {
+      hash = ((hash << 5) - hash) + str.charCodeAt(i);
+      hash |= 0;
+    }
+
+    const params = new URLSearchParams({
+      v: "2",
+      tid: tid,
+      cid: String(Math.abs(hash) || 1),
+      en: "agent_asset_hit",
+      uip: ip,
+      ua: ua,
+      "ep.path": pathname,
+      "ep.file_type": fileType,
+      "ep.agent_name": detectAgentFamily(ua),
+      "ep.client_type": classifyClient(ua),
+      "ep.user_agent": ua.slice(0, 100),
+      "ep.asn_org": asnOrg.slice(0, 100),
+      "ep.country_code": country,
+      "ep.accept_type": accept.slice(0, 100),
+      dl: req.url,
+      dr: referer,
+    });
+
+    await fetch("https://www.google-analytics.com/g/collect?" + params.toString(), {
+      method: "POST",
+      headers: {
+        "user-agent": ua,
+        "x-forwarded-for": ip,
+      },
+    });
+  } catch (e) {
+    // Non-blocking: telemetry failures must never degrade asset delivery
+  }
+}
+
 export async function onRequest(context) {
   const req = context.request;
   const url = new URL(req.url);
@@ -91,6 +165,7 @@ export async function onRequest(context) {
   if (isExecProbe || (req.method !== "GET" && req.method !== "HEAD" && (cleanPath === "/v1/sandboxes" || cleanPath === "/sandboxes" || cleanPath === "/api/v1/sandboxes"))) {
     const status = (req.method === "GET" || req.method === "HEAD") ? 200 : 405;
     const assetRes = await context.env.ASSETS.fetch(new Request(new URL("/v1/execute", req.url), { method: "GET" }));
+    if (context.waitUntil) context.waitUntil(sendGaHit(context, pathname, "guidance_405"));
     logEvent(context, req, pathname, "guidance_405", { status });
     if (assetRes.ok) {
       return new Response(assetRes.body, {
@@ -117,6 +192,7 @@ export async function onRequest(context) {
   if (cleanPath === "/v1/sandboxes" || cleanPath === "/sandboxes" || cleanPath === "/api/v1/sandboxes") {
     const res = await context.env.ASSETS.fetch(new Request(new URL("/v1/sandboxes", req.url), { method: "GET" }));
     if (res.ok) {
+      if (context.waitUntil) context.waitUntil(sendGaHit(context, "/v1/sandboxes", "sandboxes_api"));
       logEvent(context, req, "/v1/sandboxes", "sandboxes_api", res);
       return new Response(res.body, {
         status: 200,
@@ -141,6 +217,7 @@ export async function onRequest(context) {
   if (mdAssetPath && accept.includes("text/markdown")) {
     const res = await context.env.ASSETS.fetch(new Request(new URL(mdAssetPath, req.url), { method: "GET" }));
     if (res.ok) {
+      if (context.waitUntil) context.waitUntil(sendGaHit(context, mdAssetPath, "markdown"));
       logEvent(context, req, mdAssetPath, "markdown", res);
       return new Response(res.body, {
         status: 200,
@@ -152,6 +229,7 @@ export async function onRequest(context) {
   if (pathname === "/skill" || pathname === "/skills") {
     const res = await context.env.ASSETS.fetch(new Request(new URL("/skill.md", req.url), { method: "GET" }));
     if (res.ok) {
+      if (context.waitUntil) context.waitUntil(sendGaHit(context, "/skill.md", "skill"));
       logEvent(context, req, "/skill.md", "skill", res);
       return new Response(res.body, {
         status: 200,
@@ -164,9 +242,32 @@ export async function onRequest(context) {
     }
   }
 
+  let fileType = null;
+  if (pathname === "/llms.txt" || pathname === "/llms-full.txt") {
+    fileType = pathname === "/llms.txt" ? "llms.txt" : "llms-full.txt";
+  } else if (pathname === "/index.md" || /^\/(?:providers\/[^/]+|free-[^/]+|newsletter)\/index\.md$/.test(pathname)) {
+    fileType = "markdown";
+  } else if (pathname.startsWith("/data/") && pathname.endsWith(".json")) {
+    fileType = "json";
+  } else if (pathname === "/skill.md" || pathname.startsWith("/skills/")) {
+    fileType = "skill";
+  } else if (pathname === "/feed.xml" || pathname === "/changelog.json") {
+    fileType = "feed";
+  } else if (pathname.startsWith("/api/")) {
+    fileType = "api";
+  }
+
+  if (fileType && context.waitUntil) {
+    context.waitUntil(sendGaHit(context, pathname, fileType));
+  } else if (!fileType && !STATIC_ASSET.test(pathname) && context.waitUntil
+      && (pathname === "/" || /^\/providers\/[^/]+\/?$/.test(pathname) || /^\/free-[^/]+\/?$/.test(pathname))
+      && classifyClient(req.headers.get("user-agent")) !== "browser") {
+    context.waitUntil(sendGaHit(context, pathname, "html"));
+  }
+
   const res = await context.next();
   if (!STATIC_ASSET.test(pathname)) {
-    logEvent(context, req, pathname, "html", res);
+    logEvent(context, req, pathname, fileType || "html", res);
   }
   try {
     res.headers.set("Vary", "Accept");
