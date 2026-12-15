@@ -67,7 +67,9 @@
     "docs_url": "https://cloudworker.shreyasbuilds.dev/",
     "source": "github_search",
     "discovered_on": "2026-12-14",
-    "status": "pending"
+    "status": "rejected",
+    "evaluated_on": "2026-12-15",
+    "summary": "Cloud-worker provides an isolated Linux sandbox for AI coding agents via GitHub authentication, but pricing, free tier allowances, and hardware specs are not publicly disclosed."
   },
   {
     "name": "codewire",
@@ -85,7 +87,9 @@
     "docs_url": "https://eva.vedantb.com",
     "source": "github_search",
     "discovered_on": "2026-12-14",
-    "status": "pending"
+    "status": "rejected",
+    "evaluated_on": "2026-12-15",
+    "summary": "Decision gate rejected $0 free eligibility (p_free=0.14180647151143436, p_cloud=0.1289477531434656)."
   },
   {
     "name": "tapetum",
@@ -93,7 +97,9 @@
     "docs_url": "https://tapetum.dev",
     "source": "github_search",
     "discovered_on": "2026-12-14",
-    "status": "pending"
+    "status": "rejected",
+    "evaluated_on": "2026-12-15",
+    "summary": "Decision gate rejected $0 free eligibility (p_free=0.019666641221476083, p_cloud=0.9148562706007667)."
   },
   {
     "name": "Boat",
@@ -111,7 +117,9 @@
     "docs_url": "https://instabox.dev",
     "source": "llms_cross_link",
     "discovered_on": "2026-12-14",
-    "status": "pending"
+    "status": "pending",
+    "evaluated_on": "2026-12-15",
+    "summary": "web acquisition failed (AGENT_INCOMPLETE): ### Domain Note\nOpening **`https://instabox.dev`** in Google Chrome (and via `curl`) fails with **`HTTP 421 Misdirected Request`** from Cloudflare (`instabox.de"
   },
   {
     "name": "Tenki",
@@ -119,7 +127,9 @@
     "docs_url": "https://tenki.dev",
     "source": "llms_cross_link",
     "discovered_on": "2026-12-14",
-    "status": "pending"
+    "status": "pending",
+    "evaluated_on": "2026-12-15",
+    "summary": "web acquisition failed (AGENT_INCOMPLETE): "
   },
   {
     "name": "CreateOS",
@@ -127,7 +137,9 @@
     "docs_url": "https://createos.dev",
     "source": "llms_cross_link",
     "discovered_on": "2026-12-14",
-    "status": "pending"
+    "status": "promoted",
+    "evaluated_on": "2026-12-15",
+    "summary": "CreateOS provides an active $0 free tier with 500 initial credits, offering Firecracker microVM sandboxes up to 1 vCPU and 1 GB RAM with no credit card required."
   },
   {
     "name": "Tilde",
@@ -135,7 +147,9 @@
     "docs_url": "https://trytilde.ai",
     "source": "hn_algolia",
     "discovered_on": "2026-12-14",
-    "status": "pending"
+    "status": "rejected",
+    "evaluated_on": "2026-12-15",
+    "summary": "Tilde provides agent hosting and sandboxes, but its Free tier includes 0 vCPU-hours and 0 GB-hours for sandboxes (sandboxes are available starting from the Starter plan at $5/mo)."
   },
   {
     "name": "Padar.ai",
@@ -143,7 +157,9 @@
     "docs_url": "https://www.padar.ai/",
     "source": "hn_algolia",
     "discovered_on": "2026-12-14",
-    "status": "pending"
+    "status": "promoted",
+    "evaluated_on": "2026-12-15",
+    "summary": "Padar.ai offers a recurring free tier for local workspaces up to 3 team members, alongside a time-limited 1-month free trial for remote Padar cloud workspaces featuring 16 GB RAM."
   },
   {
     "name": "I built a shared drive that runs web apps",
@@ -151,7 +167,9 @@
     "docs_url": "https://www.usefolio.ai",
     "source": "hn_algolia",
     "discovered_on": "2026-12-14",
-    "status": "pending"
+    "status": "rejected",
+    "evaluated_on": "2026-12-15",
+    "summary": "Folio is currently in Early Access with 'Start free' CTAs, but lacks published pricing, specific free-tier quotas, or a confirmed recurring $0 hosted sandbox tier."
   },
   {
     "name": "Offstage",
@@ -159,7 +177,9 @@
     "docs_url": "https://offstage.cloud/",
     "source": "hn_algolia",
     "discovered_on": "2026-12-14",
-    "status": "pending"
+    "status": "promoted",
+    "evaluated_on": "2026-12-15",
+    "summary": "Offstage offers macOS sandboxes and tasks running on Apple Silicon Macs with sign-up trial credits."
   },
   {
     "name": "Droneship",
@@ -177,7 +197,9 @@
     "docs_url": "https://thebugdojo.com",
     "source": "hn_algolia",
     "discovered_on": "2026-12-14",
-    "status": "pending"
+    "status": "rejected",
+    "evaluated_on": "2026-12-15",
+    "summary": "Decision gate rejected $0 free eligibility (p_free=0.5333958686165434, p_cloud=0.012302945546127795)."
   },
   {
     "name": "Nico",
@@ -185,7 +207,9 @@
     "docs_url": "https://nico.app/",
     "source": "hn_algolia",
     "discovered_on": "2026-12-14",
-    "status": "pending"
+    "status": "rejected",
+    "evaluated_on": "2026-12-15",
+    "summary": "Decision gate rejected $0 free eligibility (p_free=0.3621344315417034, p_cloud=0.01)."
   },
   {
     "name": "Momentic (YC W24)",
@@ -193,6 +217,48 @@
     "docs_url": "https://momentic.ai/",
     "source": "hn_algolia",
     "discovered_on": "2026-12-14",
-    "status": "pending"
+    "status": "promoted",
+    "evaluated_on": "2026-12-15",
+    "summary": "Momentic provides a $0 recurring monthly free tier with a $50/month credit allowance across managed hosted browsers, Android emulators, and iOS simulators. No credit card is required to start."
+  },
+  {
+    "name": "Trunchbull, run real models against any benchmark in your br",
+    "url": "https://trunchbull.dev",
+    "docs_url": "https://trunchbull.dev",
+    "source": "hn_algolia",
+    "discovered_on": "2026-12-15",
+    "status": "promoted",
+    "evaluated_on": "2026-12-15",
+    "summary": "Trunchbull provides an active $0/month free tier offering 1 managed sandbox hour and 1,000 run cases per month with no credit card required."
+  },
+  {
+    "name": "cloudroom",
+    "url": "https://www.cloudroom.dev",
+    "docs_url": "https://www.cloudroom.dev",
+    "source": "github_search",
+    "discovered_on": "2026-12-15",
+    "status": "promoted",
+    "evaluated_on": "2026-12-15",
+    "summary": "Cloudroom offers a monthly free tier providing 1,000 Cloud Credits and 10 new Cloud threads every month."
+  },
+  {
+    "name": "sandbox",
+    "url": "https://briq.cloud/docs/sandbox",
+    "docs_url": "https://briq.cloud/docs/sandbox",
+    "source": "github_search",
+    "discovered_on": "2026-12-15",
+    "status": "promoted",
+    "evaluated_on": "2026-12-15",
+    "summary": "Briq offers a €0/month Hobby plan with €10 in one-time starter credits and Firecracker microVM isolation, supporting up to 5 concurrent sandboxes with a 1-hour default idle sleep."
+  },
+  {
+    "name": "tenki-sdk-python",
+    "url": "https://tenki.cloud/docs/sandbox/sdk",
+    "docs_url": "https://tenki.cloud/docs/sandbox/sdk",
+    "source": "github_search",
+    "discovered_on": "2026-12-15",
+    "status": "promoted",
+    "evaluated_on": "2026-12-15",
+    "summary": "Luxor Agent Cloud offers a $100 one-time free credit upon adding a verified payment method for new accounts. Free credits can be used across sandboxes, GitHub Actions runners, and code reviews, with sandbox compute billed per-second at $0.000014 per vCPU/second and $0.0000045 per GiB/second for memory after free credits are exhausted."
   }
 ]
