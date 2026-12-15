@@ -49,15 +49,16 @@ jobs:
             git commit -m "probe: nightly 3-stage update ($(date -u +%Y-%m-%d))"
             git push
           fi
-      - name: Trigger Cloudflare Pages rebuild
+      - name: Deploy dist/ to Cloudflare Pages
         env:
-          CLOUDFLARE_DEPLOY_HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          if [ -n "$CLOUDFLARE_DEPLOY_HOOK" ]; then
-            curl -sf -X POST "$CLOUDFLARE_DEPLOY_HOOK"
-          else
-            echo "no deploy hook configured; git push above is the deploy trigger"
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::warning::CLOUDFLARE_API_TOKEN not set; skipping Cloudflare Pages deploy"
+            exit 0
           fi
+          npx --yes wrangler@4 pages deploy dist --project-name=free-sandboxes --branch=main --commit-dirty=true
       - name: "Alert on Failure (Slack and GitHub Issue)"
         if: failure()
         env:
