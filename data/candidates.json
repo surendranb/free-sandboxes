@@ -128,8 +128,8 @@
     "source": "llms_cross_link",
     "discovered_on": "2026-12-14",
     "status": "pending",
-    "evaluated_on": "2026-12-15",
-    "summary": "web acquisition failed (AGENT_INCOMPLETE): "
+    "evaluated_on": "2026-12-16",
+    "summary": "web acquisition failed (AGENT_INCOMPLETE): .md)).\n\n3. **Exact Free Allowance**\n   * **$100 one-time credit** (once per account owner and once per card), usable across Sandbox, Runners, and Code Reviewer "
   },
   {
     "name": "CreateOS",
@@ -280,5 +280,25 @@
     "status": "promoted",
     "evaluated_on": "2026-12-15",
     "summary": "Runtime offers no permanent free plan, but provides a 7-day trial with a $5.00 usage credit in 88 eligible countries requiring a credit card on file."
+  },
+  {
+    "name": "Open Session, the open",
+    "url": "https://www.opensession.com",
+    "docs_url": "https://www.opensession.com",
+    "source": "hn_algolia",
+    "discovered_on": "2026-12-16",
+    "status": "rejected",
+    "evaluated_on": "2026-12-16",
+    "summary": "Decision gate rejected $0 free eligibility (p_free=0.2968835016879828, p_cloud=0.01)."
+  },
+  {
+    "name": "eased-mcp",
+    "url": "https://eased.ai",
+    "docs_url": "https://eased.ai",
+    "source": "github_search",
+    "discovered_on": "2026-12-16",
+    "status": "promoted",
+    "evaluated_on": "2026-12-16",
+    "summary": "Eased provides free, persistent Linux VM sandboxes with browser support and auto-sleep capabilities. While no specific numeric quotas are published, the service is currently in early access with no paid plans or payment method requirements."
   }
 ]
