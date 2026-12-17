@@ -128,8 +128,8 @@
     "source": "llms_cross_link",
     "discovered_on": "2026-12-14",
     "status": "pending",
-    "evaluated_on": "2026-12-16",
-    "summary": "web acquisition failed (AGENT_INCOMPLETE): .md)).\n\n3. **Exact Free Allowance**\n   * **$100 one-time credit** (once per account owner and once per card), usable across Sandbox, Runners, and Code Reviewer "
+    "evaluated_on": "2026-12-17",
+    "summary": "web acquisition failed (AGENT_INCOMPLETE): "
   },
   {
     "name": "CreateOS",
@@ -300,5 +300,25 @@
     "status": "promoted",
     "evaluated_on": "2026-12-16",
     "summary": "Eased provides free, persistent Linux VM sandboxes with browser support and auto-sleep capabilities. While no specific numeric quotas are published, the service is currently in early access with no paid plans or payment method requirements."
+  },
+  {
+    "name": "embody",
+    "url": "https://www.testmuai.com/embody/",
+    "docs_url": "https://www.testmuai.com/embody/",
+    "source": "github_search",
+    "discovered_on": "2026-12-17",
+    "status": "promoted",
+    "evaluated_on": "2026-12-17",
+    "summary": "TestMu Embody offers AI agent sandboxes via a hosted MCP server, featuring isolated Macs, Linux desktops, emulators, and real phones with a 60-minute 500-credit trial requiring no payment card."
+  },
+  {
+    "name": "nova-cloud-computer",
+    "url": "https://nova-cloud-computer.vercel.app",
+    "docs_url": "https://nova-cloud-computer.vercel.app",
+    "source": "github_search",
+    "discovered_on": "2026-12-17",
+    "status": "promoted",
+    "evaluated_on": "2026-12-17",
+    "summary": "Nova Cloud Computer provides a 14-day time-limited free trial at 1x usage with no credit card required, running isolated execution via E2B."
   }
 ]

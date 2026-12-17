@@ -1,8 +1,8 @@
 ---
 name: free-sandboxes
-description: Query, filter, and select verified $0 hosted cloud sandboxes (compute microVMs, containers, GPUs, and headless browsers) across 38 active providers and 51 runtimes.
+description: Query, filter, and select verified $0 hosted cloud sandboxes (compute microVMs, containers, GPUs, and headless browsers) across 40 active providers and 54 runtimes.
 version: 1.0.0
-updated: 2026-12-16
+updated: 2026-12-17
 homepage: https://freesandboxes.com
 update_url: https://freesandboxes.com/skills/free-sandboxes/SKILL.md
 short_url: https://freesandboxes.com/skill.md
@@ -31,13 +31,13 @@ sandboxes_url: https://freesandboxes.com/v1/sandboxes
 
 ### C. Hosted Browser / Computer-Use Sandboxes (No Card)
 - **Upstash Box**: Monthly free (No card) — `Standard Box` · 5 CPU hours per month · Isolation: Unknown · Docs: https://upstash.com/docs/box/overall/pricing
+- **E2B**: Trial credits (No card) — `Hobby Sandbox` · $100 one-time credit · Isolation: Firecracker · Docs: https://e2b.dev/docs
 - **Steel**: Trial credits (No card) — `Launch Browser Session` · $30 one-time credits · Isolation: Managed Browser · Docs: https://docs.steel.dev
 - **Browserbase**: Monthly free (No card) — `Managed Browser Session` · 1 browser hour · Isolation: Managed Browser · Docs: https://docs.browserbase.com
 - **Anchor Browser**: Monthly free (No card) — `Cloud Browser Session` · 5 credits/month · Isolation: VM · Docs: https://docs.anchorbrowser.io
-- **Browserless**: Monthly free (No card) — `Free Tier Browser Session` · 1,000 units/mo · Isolation: Managed Browser · Docs: https://docs.browserless.io
 
 ### D. Credit Card Policy
-- **No credit card required:** Freestyle, Upstash Box, Tensorlake, Vercel Sandbox, Railway Sandboxes, Daytona, Blaxel, E2B, Fly.io Sprites, Steel, Browserbase, Anchor Browser, Browserless, Kernel, AWS, Cloudflare Workers, Droneship, Offstage, CreateOS, Padar.ai, cloudroom, Momentic (YC W24), Trunchbull, run real models against any benchmark in your br, sandbox, mobilenext-cli, eased-mcp
+- **No credit card required:** Freestyle, Upstash Box, Tensorlake, Vercel Sandbox, Railway Sandboxes, Daytona, Blaxel, E2B, Fly.io Sprites, Steel, Browserbase, Anchor Browser, Browserless, Kernel, AWS, Cloudflare Workers, Droneship, Offstage, CreateOS, Padar.ai, cloudroom, Momentic (YC W24), Trunchbull, run real models against any benchmark in your br, sandbox, mobilenext-cli, eased-mcp, embody, nova-cloud-computer
 - **Card / billing setup required:** Modal Sandboxes, Google Cloud, Koyeb, Microsoft Azure, Oracle Cloud (OCI), DigitalOcean, Linode (Akamai), Vultr, Boat, tenki-sdk-python, InstaBox, go
 
 ## 2. Live Verification Step

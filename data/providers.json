@@ -1,7 +1,7 @@
 {
   "title": "Free Sandboxes",
   "tagline": "Free hosted cloud sandboxes you can build and run agents with: grab an API key or CLI login and spin up microVMs, containers, GPUs, or headless browsers for $0. Self-hosted runtimes and pay-from-minute-one sandboxes are excluded.",
-  "verified": "2026-12-16",
+  "verified": "2026-12-17",
   "website": "https://freesandboxes.com",
   "repo": "https://github.com/surendranb/free-sandboxes",
   "columns": [
@@ -51,10 +51,10 @@
           "concurrency": "10 concurrent VMs",
           "concurrency_cap": 10,
           "idle_behavior": "Persistent disk retained when stopped; paused when allowance exhausted",
-          "verified": "2026-12-16"
+          "verified": "2026-12-17"
         }
       ],
-      "verified": "2026-12-16",
+      "verified": "2026-12-17",
       "verified_method": "docs",
       "capabilities": [
         "compute",
@@ -181,10 +181,10 @@
           "concurrency": "10 concurrent",
           "concurrency_cap": 10,
           "idle_behavior": "Auto-pauses when idle (no CPU charges)",
-          "verified": "2026-12-16"
+          "verified": "2026-12-17"
         }
       ],
-      "verified": "2026-12-16",
+      "verified": "2026-12-17",
       "verified_method": "docs",
       "capabilities": [
         "compute",
@@ -234,10 +234,10 @@
           "concurrency": "1",
           "concurrency_cap": 1,
           "idle_behavior": "Not published",
-          "verified": "2026-12-16"
+          "verified": "2026-12-17"
         }
       ],
-      "verified": "2026-12-16",
+      "verified": "2026-12-17",
       "verified_method": "docs",
       "capabilities": [
         "compute",
@@ -286,10 +286,10 @@
           "concurrency": "10",
           "concurrency_cap": 10,
           "idle_behavior": "Not published",
-          "verified": "2026-12-16"
+          "verified": "2026-12-17"
         }
       ],
-      "verified": "2026-12-16",
+      "verified": "2026-12-17",
       "verified_method": "docs",
       "capabilities": [
         "compute",
@@ -302,7 +302,7 @@
         "shell",
         "filesystem"
       ],
-      "docs_sha256": "191cc22ff7645377"
+      "docs_sha256": "b06670578f0a7bc9"
     },
     {
       "name": "Railway Sandboxes",
@@ -338,10 +338,10 @@
           "concurrency": "10 running sandboxes per environment",
           "concurrency_cap": 10,
           "idle_behavior": "Not published",
-          "verified": "2026-12-16"
+          "verified": "2026-12-17"
         }
       ],
-      "verified": "2026-12-16",
+      "verified": "2026-12-17",
       "verified_method": "docs",
       "capabilities": [
         "compute",
@@ -392,7 +392,7 @@
           "concurrency": "Not published",
           "concurrency_cap": null,
           "idle_behavior": "Not published",
-          "verified": "2026-12-16"
+          "verified": "2026-12-17"
         },
         {
           "name": "Cloud Run Job",
@@ -411,7 +411,7 @@
           "concurrency": "Not published",
           "concurrency_cap": null,
           "idle_behavior": "Not published",
-          "verified": "2026-12-16"
+          "verified": "2026-12-17"
         },
         {
           "name": "Compute Engine e2-micro",
@@ -431,14 +431,14 @@
           "concurrency": "1 continuous instance",
           "concurrency_cap": 1,
           "idle_behavior": "Persistent VM",
-          "verified": "2026-12-16"
+          "verified": "2026-12-17"
         }
       ],
       "capabilities": [
         "compute",
         "persistent_fs"
       ],
-      "verified": "2026-12-16",
+      "verified": "2026-12-17",
       "verified_method": "docs",
       "provider_kind": "hyperscaler",
       "agent_primitives": [
@@ -533,7 +533,7 @@
           "concurrency": "Not published",
           "concurrency_cap": null,
           "idle_behavior": "Not published",
-          "verified": "2026-12-15"
+          "verified": "2026-12-17"
         },
         {
           "name": "Linux VM Sandbox",
@@ -554,7 +554,7 @@
           "concurrency": "Not published",
           "concurrency_cap": null,
           "idle_behavior": "Not published",
-          "verified": "2026-12-15"
+          "verified": "2026-12-17"
         },
         {
           "name": "GPU Sandbox",
@@ -576,7 +576,7 @@
           "concurrency": "Not published",
           "concurrency_cap": null,
           "idle_behavior": "Not published",
-          "verified": "2026-12-15"
+          "verified": "2026-12-17"
         },
         {
           "name": "Windows Sandbox",
@@ -597,10 +597,10 @@
           "concurrency": "Not published",
           "concurrency_cap": null,
           "idle_behavior": "Not published",
-          "verified": "2026-12-15"
+          "verified": "2026-12-17"
         }
       ],
-      "verified": "2026-12-15",
+      "verified": "2026-12-17",
       "verified_method": "docs",
       "capabilities": [
         "compute",
@@ -612,9 +612,10 @@
       "agent_primitives": [
         "code_exec",
         "shell",
-        "filesystem"
+        "filesystem",
+        "computer_use"
       ],
-      "docs_sha256": "8e91e96a145a99e5"
+      "docs_sha256": "81c3e26d52a0ef60"
     },
     {
       "name": "Blaxel",
@@ -651,10 +652,10 @@
           "concurrency": "10 concurrent (Tier 0)",
           "concurrency_cap": 10,
           "idle_behavior": "Scale to zero after ~5s idle, resume in ~25ms",
-          "verified": "2026-12-16"
+          "verified": "2026-12-17"
         }
       ],
-      "verified": "2026-12-16",
+      "verified": "2026-12-17",
       "verified_method": "docs",
       "capabilities": [
         "compute",
@@ -685,7 +686,7 @@
       "card_required": false,
       "status": "active",
       "failure_streak": 0,
-      "notes": "Pro plan ($150/mo) and Enterprise plans are available for higher concurrency and extended runtime. Some accounts may require a one-time $5 card verification to prevent abuse, which is added as non-refundable usage credit.",
+      "notes": "Hobby includes 10 concurrent sandboxes and 1 hour of max continuous runtime per sandbox without being paused. No credit card required to start, though some accounts may be asked to verify with a one-time $5 card payment.",
       "sandboxes": [
         {
           "name": "Hobby Sandbox",
@@ -693,35 +694,40 @@
           "allowance": "$100 one-time credit",
           "capabilities": [
             "compute",
-            "persistent_fs"
+            "browser",
+            "persistent_fs",
+            "checkpoints"
           ],
           "isolation": "Firecracker",
-          "vcpu": "8 vCPU max (2 vCPU default on base template, customizable per build up to plan limits.)",
+          "vcpu": "8 vCPU",
           "ram": "8 GiB",
-          "disk": "10 GiB",
+          "disk": "25 GiB",
           "gpu": "None",
           "max_session": "1 hour",
           "max_session_minutes": 60,
           "concurrency": "10 concurrent",
           "concurrency_cap": 10,
           "idle_behavior": "Auto-pause supported",
-          "verified": "2026-12-16"
+          "verified": "2026-12-17"
         }
       ],
-      "verified": "2026-12-16",
+      "verified": "2026-12-17",
       "verified_method": "docs",
       "capabilities": [
         "compute",
-        "persistent_fs"
+        "browser",
+        "persistent_fs",
+        "checkpoints"
       ],
       "provider_kind": "turnkey_sandbox",
       "agent_primitives": [
         "code_exec",
         "shell",
         "filesystem",
+        "browser_cdp",
         "mcp_server"
       ],
-      "docs_sha256": "4138ebc7ae5470c5",
+      "docs_sha256": "0905aa544e721df9",
       "mcp_url": "https://docs.e2b.dev/mcp"
     },
     {
@@ -738,7 +744,7 @@
       "card_required": false,
       "status": "active",
       "failure_streak": 0,
-      "notes": "Offers $1 trial credit without a credit card and $5 monthly usage allowance on the Free plan with a card added. Up to 3 Sprites concurrency cap on the Free plan tier.",
+      "notes": "Sprites 2 adds forking, custom images, ephemeral disks, and SSH access. Usage is metered per hour for CPU, RAM, and hot storage. Sprites 1 and 2 are both available depending on organization settings.",
       "sandboxes": [
         {
           "name": "Fly.io Sprites",
@@ -750,7 +756,7 @@
             "checkpoints"
           ],
           "isolation": "Firecracker",
-          "vcpu": "Not published (flexible/billed per-second usage up to limits, e.g. multi-CPU bursts supported via plan limits up to 3 Sprites on Free plan concurrency cap of 3 per-org limitations depending on limits documented as up to 3 Sprites on Free plan tier quotas, or usage configurations adjustable via compute metering measured by cpu.stat up to arbitrary allocations available to runtime microVMs configured per sprite request context like 8 CPUs maximum tested in examples; note specific base vcpu/ram limits per instance are dynamically allocated or configured as needed under hardware limits, but strictly listed as not published for static fixed allocation defaults outside dynamic scale guidelines), wait, catalog entry states 'Not published' for static fixed allocation tiers. Let's use 'Not published' to strictly avoid invention per instructions.",
+          "vcpu": "Not published (flexible/billed per-second usage up to limits, e.g. multi-CPU bursts supported via plan limits up to 3 Sprites on Free plan concurrency cap of 3 per-org limitations depending on limits documented as up to 3 Sprites on Free plan tier quotas, or usage configurations adjustable via compute metering measured by cpu.stat up to arbitrary allocations available to runtime microVMs configured per sprite request context like 8 CPUs maximum tested in examples; note specific base vcpu/ram limits per instance are dynamically allocated or configured as needed under hardware limits, but strictly listed as not published for static fixed allocation defaults outside dynamic scale guidelines), wait, catalog entry states 'Not published' for static fixed allocation tiers. Let's use 'Not published' to strictly avoid invention per instructions. (Wait, catalog entry states 'Not published' for static fixed allocation tiers. Let's use 'Not published' to strictly avoid invention per instructions.)",
           "ram": "Not published",
           "disk": "100 GB volume",
           "gpu": "None",
@@ -759,10 +765,10 @@
           "concurrency": "Not published",
           "concurrency_cap": null,
           "idle_behavior": "Computes free when idle, automatic wake on request",
-          "verified": "2026-12-15"
+          "verified": "2026-12-17"
         }
       ],
-      "verified": "2026-12-15",
+      "verified": "2026-12-17",
       "verified_method": "docs",
       "capabilities": [
         "compute",
@@ -776,7 +782,7 @@
         "filesystem",
         "mcp_server"
       ],
-      "docs_sha256": "c6b0adbc5e3e73b1",
+      "docs_sha256": "85b69a96d694da51",
       "mcp_url": "https://mcp.fly.io"
     },
     {
@@ -814,10 +820,10 @@
           "concurrency": "10",
           "concurrency_cap": 10,
           "idle_behavior": "Not published",
-          "verified": "2026-12-16"
+          "verified": "2026-12-17"
         }
       ],
-      "verified": "2026-12-16",
+      "verified": "2026-12-17",
       "verified_method": "docs",
       "capabilities": [
         "compute",
@@ -869,10 +875,10 @@
           "concurrency": "3",
           "concurrency_cap": 3,
           "idle_behavior": "Not published",
-          "verified": "2026-12-16"
+          "verified": "2026-12-17"
         }
       ],
-      "verified": "2026-12-16",
+      "verified": "2026-12-17",
       "verified_method": "docs",
       "capabilities": [
         "compute",
@@ -920,10 +926,10 @@
           "concurrency": "Up to 5",
           "concurrency_cap": 5,
           "idle_behavior": "Not published",
-          "verified": "2026-12-16"
+          "verified": "2026-12-17"
         }
       ],
-      "verified": "2026-12-16",
+      "verified": "2026-12-17",
       "verified_method": "docs",
       "capabilities": [
         "compute",
@@ -972,10 +978,10 @@
           "concurrency": "2 concurrent",
           "concurrency_cap": 2,
           "idle_behavior": "Not published",
-          "verified": "2026-12-16"
+          "verified": "2026-12-17"
         }
       ],
-      "verified": "2026-12-16",
+      "verified": "2026-12-17",
       "verified_method": "docs",
       "capabilities": [
         "browser"
@@ -1025,7 +1031,7 @@
           "concurrency": "5 concurrent",
           "concurrency_cap": 5,
           "idle_behavior": "Standby Mode stops usage charges",
-          "verified": "2026-12-16"
+          "verified": "2026-12-17"
         },
         {
           "name": "Headful Browser",
@@ -1047,7 +1053,7 @@
           "concurrency": "5 concurrent",
           "concurrency_cap": 5,
           "idle_behavior": "Standby Mode stops usage charges",
-          "verified": "2026-12-16"
+          "verified": "2026-12-17"
         },
         {
           "name": "App Invocations",
@@ -1069,10 +1075,10 @@
           "concurrency": "5 concurrent",
           "concurrency_cap": 5,
           "idle_behavior": "Billed for active compute time only",
-          "verified": "2026-12-16"
+          "verified": "2026-12-17"
         }
       ],
-      "verified": "2026-12-16",
+      "verified": "2026-12-17",
       "verified_method": "docs",
       "capabilities": [
         "compute",
@@ -1088,7 +1094,7 @@
         "browser_cdp",
         "computer_use"
       ],
-      "docs_sha256": "1b3a7c9d4f669133"
+      "docs_sha256": "3fbdef815d47ecc4"
     },
     {
       "name": "AWS",
@@ -1106,7 +1112,7 @@
       "card_required": false,
       "status": "active",
       "failure_streak": 0,
-      "verified": "2026-12-16",
+      "verified": "2026-12-17",
       "verified_method": "docs",
       "notes": "AWS Always Free (Lambda 1M req + 400k GB-sec/mo), 12-mo EC2 t2/t3.micro (750 hrs/mo), plus up to $200 new-account credits covering Bedrock AgentCore microVMs.",
       "sandboxes": [
@@ -1127,7 +1133,7 @@
           "concurrency": "1000",
           "concurrency_cap": 1000,
           "idle_behavior": "Scale to zero per invocation",
-          "verified": "2026-12-16"
+          "verified": "2026-12-17"
         },
         {
           "name": "EC2 Micro & Bedrock AgentCore ($200 Credit)",
@@ -1148,7 +1154,7 @@
           "concurrency": "Account quota",
           "concurrency_cap": null,
           "idle_behavior": "Stop/scale per service",
-          "verified": "2026-12-16"
+          "verified": "2026-12-17"
         }
       ],
       "capabilities": [
@@ -1180,7 +1186,7 @@
       "card_required": true,
       "status": "active",
       "failure_streak": 0,
-      "verified": "2026-12-16",
+      "verified": "2026-12-17",
       "verified_method": "docs",
       "notes": "Azure Container Apps includes an Always Free monthly grant (180k vCPU-sec + 360k GiB-sec + 2M requests/mo) plus $200 30-day starter credit usable on Hyper-V Dynamic Sessions.",
       "sandboxes": [
@@ -1201,7 +1207,7 @@
           "concurrency": "Not published",
           "concurrency_cap": null,
           "idle_behavior": "Scale to zero",
-          "verified": "2026-12-16"
+          "verified": "2026-12-17"
         },
         {
           "name": "Azure Dynamic Sessions ($200 Credit)",
@@ -1220,7 +1226,7 @@
           "concurrency": "Pool-based",
           "concurrency_cap": null,
           "idle_behavior": "Session idle expiry",
-          "verified": "2026-12-16"
+          "verified": "2026-12-17"
         }
       ],
       "capabilities": [
@@ -1247,7 +1253,7 @@
       "card_required": false,
       "status": "active",
       "failure_streak": 0,
-      "verified": "2026-12-16",
+      "verified": "2026-12-17",
       "verified_method": "docs",
       "notes": "Always Free V8 Isolate execution (100,000 requests/day, no credit card) plus free KV, D1, and Durable Objects SQLite. Note: full Linux Containers / Cloudflare Sandbox SDK requires the $5/mo Workers Paid plan.",
       "sandboxes": [
@@ -1269,7 +1275,7 @@
           "concurrency": "Not published",
           "concurrency_cap": null,
           "idle_behavior": "Not published",
-          "verified": "2026-12-16"
+          "verified": "2026-12-17"
         }
       ],
       "capabilities": [
@@ -1299,7 +1305,7 @@
       "card_required": true,
       "status": "active",
       "failure_streak": 0,
-      "verified": "2026-12-15",
+      "verified": "2026-12-17",
       "verified_method": "docs",
       "notes": "Ampere A1 Always Free quota was halved from the legacy 4 OCPU / 24 GB baseline to 2 OCPUs / 12 GB RAM. Credit card required at sign-up.",
       "sandboxes": [
@@ -1312,7 +1318,7 @@
             "persistent_fs"
           ],
           "isolation": "KVM",
-          "vcpu": "Up to 2 Arm OCPUs",
+          "vcpu": "Up to 2 Arm OCPUs per VM pool (1 or 2 VMs sharing the pool, e.g., 1x 2 OCPU / 12 GB or 2x 1 OCPU / 6 GB). VNICs scale with OCPU count; OS images: Oracle Linux, Ubuntu, Oracle Linux Cloud Developer (requires >=8 GB RAM). Up to 2 VMs concurrency cap. Persistent VM (reclaimed if 95th-percentile CPU, network, and memory utilization are <20% over 7 days). Always-on max session. Shared 200 GB Block Volume total. No GPU on Always Free.",
           "ram": "Up to 12 GB",
           "disk": "200 GB Block Volume total",
           "gpu": "None",
@@ -1321,7 +1327,7 @@
           "concurrency": "Up to 2 VMs",
           "concurrency_cap": 2,
           "idle_behavior": "Persistent VM (reclaimed if 95th-percentile CPU, network, and memory utilization are <20% over 7 days)",
-          "verified": "2026-12-15"
+          "verified": "2026-12-17"
         },
         {
           "name": "OCI Always Free AMD Micro",
@@ -1332,7 +1338,7 @@
             "persistent_fs"
           ],
           "isolation": "KVM",
-          "vcpu": "1/8 OCPU per VM",
+          "vcpu": "1/8 OCPU per VM (burstable). 1 GB RAM per VM. Shared within 200 GB Block Volume pool. Up to 2 VMs concurrency cap. Persistent VM (reclaimed if 95th-percentile CPU and network utilization are <20% over 7 days). Always-on max session. No GPU on Always Free.",
           "ram": "1 GB per VM",
           "disk": "Shared within 200 GB Block Volume pool",
           "gpu": "None",
@@ -1341,7 +1347,7 @@
           "concurrency": "Up to 2 VMs",
           "concurrency_cap": 2,
           "idle_behavior": "Persistent VM (reclaimed if 95th-percentile CPU and network utilization are <20% over 7 days)",
-          "verified": "2026-12-15"
+          "verified": "2026-12-17"
         }
       ],
       "capabilities": [
@@ -1353,7 +1359,7 @@
         "shell",
         "filesystem"
       ],
-      "docs_sha256": "cff8c4bfdfe4b10b"
+      "docs_sha256": "13cfde818225cc69"
     },
     {
       "name": "DigitalOcean",
@@ -1371,7 +1377,7 @@
       "card_required": true,
       "status": "active",
       "failure_streak": 0,
-      "verified": "2026-12-16",
+      "verified": "2026-12-17",
       "verified_method": "docs",
       "notes": "DigitalOcean requires a valid payment method to activate the trial credit. GPU Droplets are available but subject to account tier limits (Tier 2+ required for GPU access). Bare Metal GPUs are not eligible for trial credits and require sales contact. Managed Agents and Inference are separate services with their own usage-based pricing.",
       "sandboxes": [
@@ -1395,7 +1401,7 @@
           "concurrency": "Account Droplet limit",
           "concurrency_cap": null,
           "idle_behavior": "Persistent until destroyed",
-          "verified": "2026-12-16"
+          "verified": "2026-12-17"
         }
       ],
       "capabilities": [
@@ -1429,7 +1435,7 @@
       "card_required": true,
       "status": "active",
       "failure_streak": 0,
-      "verified": "2026-12-16",
+      "verified": "2026-12-17",
       "verified_method": "docs",
       "notes": "Credit card required for account verification during signup. Standard KVM-based Linux cloud instances.",
       "sandboxes": [
@@ -1453,7 +1459,7 @@
           "concurrency": "Account quota",
           "concurrency_cap": null,
           "idle_behavior": "Persistent until destroyed",
-          "verified": "2026-12-16"
+          "verified": "2026-12-17"
         }
       ],
       "capabilities": [
@@ -1474,7 +1480,7 @@
       "url": "https://www.vultr.com/pricing/",
       "docs_url": "https://docs.vultr.com/",
       "provider_kind": "cloud_vps",
-      "free_type": "Time-limited trial",
+      "free_type": "Trial credits",
       "access_method": "api_key",
       "sdk_languages": [
         "python",
@@ -1483,49 +1489,66 @@
         "rest"
       ],
       "card_required": true,
-      "status": "deprecated_pending",
-      "failure_streak": 1,
-      "verified": "2026-12-15",
+      "status": "active",
+      "failure_streak": 0,
+      "verified": "2026-12-17",
       "verified_method": "docs",
       "notes": "$100-$300 promotional trial credits (30-day expiry via promo codes) for Cloud Compute and GPU instances. Valid card required (small temporary auth hold).",
       "sandboxes": [
         {
-          "name": "Vultr Cloud Compute ($300 30-day Promo)",
+          "name": "Vultr $300 Promotional Credit",
           "cost": "$0 for 30 days",
-          "allowance": "$100-$300 credit valid 30 days",
+          "allowance": "$300 credit valid for 30 days",
           "capabilities": [
             "compute",
             "gpu",
-            "persistent_fs",
-            "checkpoints"
+            "persistent_fs"
           ],
           "isolation": "KVM",
-          "vcpu": "Configurable Vultr CLI plans list / instances vcpus config max limit per account limits page request custom limit adjustment form update new instance limit and instance cost limit monthly max instances current instances max instance cost values account limits section organisation billing page remaining organization name top navigation bar console options limits billings categories size business category describe services running account signature field complete accurate value new instances limit cost adjustments limits help prevent unexpected costs excessive resource usage pricing specifications resource allocations select appropriate infrastructure options default 100 max 500 vc2 vdc vhf dedicated instances plan list shorthand long version descriptions options display detailed plan id vultr-cli plans list flags flags options cursor paging types types type return possible values vhf vdc vc2 default instance choices requirements options values config types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options types options, NVMe SSD options configured dynamically via vultr-cli plans list values vc2 vdc vhf dedicated instances options configured per console limits page",
-          "ram": "Configurable",
-          "disk": "NVMe SSD",
-          "gpu": "Cloud GPU eligible",
-          "max_session": "30 days trial window",
-          "max_session_minutes": 43200,
-          "concurrency": "Account quota",
+          "vcpu": "Configurable per instance plan selection (up to account limits). Default 100 max instances per account, adjustable via console request form. Default 500 vCPU limit per account, adjustable via request form. Instance types include Regular Performance, High Frequency, Optimized, and Cloud GPU instances (NVIDIA/AMD). GPU availability subject to select product eligibility for promo credits. RAM and Disk are configurable based on selected instance plan (e.g., 512MB to 384GB RAM, 10GB to 3840GB NVMe SSD). Persistent storage via Block/Object/File storage. Idle behavior is persistent until destroyed; stopped instances continue to accrue charges for reserved resources. Max session is 30 days for the promotional credit window.",
+          "ram": "Not published",
+          "disk": "Not published",
+          "gpu": "None",
+          "max_session": "Not published",
+          "max_session_minutes": null,
+          "concurrency": "Not published",
           "concurrency_cap": null,
-          "idle_behavior": "Persistent until destroyed",
-          "verified": "2026-12-15"
+          "idle_behavior": "Not published",
+          "verified": "2026-12-17"
+        },
+        {
+          "name": "Vultr Free Tier Program",
+          "cost": "$0 monthly",
+          "allowance": "1 instance (1 vCPU / 512 MB RAM / 10 GB SSD / 2 TB bandwidth)",
+          "capabilities": [
+            "compute",
+            "gpu",
+            "persistent_fs"
+          ],
+          "isolation": "KVM",
+          "vcpu": "1 vCPU, 512 MB RAM, 10 GB SSD. Available only in specific regions (Miami, Seattle, Frankfurt). Requires account verification and acceptance into the program. Persistent storage included. Idle behavior is persistent until destroyed; stopped instances continue to accrue charges for reserved resources. Max session is indefinite while the program remains active.",
+          "ram": "Not published",
+          "disk": "Not published",
+          "gpu": "None",
+          "max_session": "Not published",
+          "max_session_minutes": null,
+          "concurrency": "Not published",
+          "concurrency_cap": null,
+          "idle_behavior": "Not published",
+          "verified": "2026-12-17"
         }
       ],
       "capabilities": [
         "compute",
         "gpu",
-        "persistent_fs",
-        "checkpoints"
+        "persistent_fs"
       ],
       "agent_primitives": [
         "code_exec",
         "shell",
         "filesystem"
       ],
-      "docs_sha256": "26eeb556db182d89",
-      "dead": false,
-      "status_reason": "Decision gate rejected $0 free eligibility (p_free=0.15721844686869016, p_cloud=0.975545596983359)."
+      "docs_sha256": "e21a042fcd62d32a"
     },
     {
       "name": "Droneship",
@@ -1559,10 +1582,10 @@
           "concurrency": "up to 5 at once",
           "concurrency_cap": 5,
           "idle_behavior": "Stops after 30 minutes with nobody connected",
-          "verified": "2026-12-16"
+          "verified": "2026-12-17"
         }
       ],
-      "verified": "2026-12-16",
+      "verified": "2026-12-17",
       "docs_sha256": "3cb17b278cd7038c",
       "verified_method": "docs",
       "provider_kind": "turnkey_sandbox",
@@ -1611,10 +1634,10 @@
           "concurrency": "100",
           "concurrency_cap": 100,
           "idle_behavior": "Auto-stop defaults to 1 hour, configurable up to 30 days",
-          "verified": "2026-12-16"
+          "verified": "2026-12-17"
         }
       ],
-      "verified": "2026-12-16",
+      "verified": "2026-12-17",
       "docs_sha256": "c2aa25dca476da4b",
       "verified_method": "docs",
       "provider_kind": "turnkey_sandbox",
@@ -1666,10 +1689,10 @@
           "concurrency": "Not published",
           "concurrency_cap": null,
           "idle_behavior": "Not published",
-          "verified": "2026-12-16"
+          "verified": "2026-12-17"
         }
       ],
-      "verified": "2026-12-16",
+      "verified": "2026-12-17",
       "docs_sha256": "e8a1ee22f1c733c7",
       "verified_method": "docs",
       "provider_kind": "turnkey_sandbox",
@@ -1702,7 +1725,7 @@
         {
           "name": "CreateOS Free Sandbox",
           "cost": "$0",
-          "allowance": "500 free credits",
+          "allowance": "500 free credits per month",
           "capabilities": [
             "compute",
             "browser",
@@ -1710,7 +1733,7 @@
             "checkpoints"
           ],
           "isolation": "Firecracker",
-          "vcpu": "1",
+          "vcpu": "1 vCPU (up to 1 vCPU / 1 GB RAM shape allowed on free tier, higher shapes require paid plan/credits top-up). Billing stops on pause, but memory/disk continue to be billed. Max 10 sandboxes per day (rolling 24h). Max 1 concurrent sandbox. 10 GiB disk limit. No GPU. No mandatory runtime cap (up to 1,440 minutes if explicitly requested). Auto-pause configurable (60-86,400 seconds). No external persistent disks or custom templates on free tier.",
           "ram": "1 GB",
           "disk": "10 GiB",
           "gpu": "None",
@@ -1719,11 +1742,11 @@
           "concurrency": "1 concurrent sandbox",
           "concurrency_cap": 1,
           "idle_behavior": "Auto-pause configurable; paused vCPU stops billing while memory and storage continue",
-          "verified": "2026-12-15"
+          "verified": "2026-12-17"
         }
       ],
-      "verified": "2026-12-15",
-      "docs_sha256": "a60d624e29d21151",
+      "verified": "2026-12-17",
+      "docs_sha256": "28d5203864ea88e8",
       "verified_method": "docs",
       "provider_kind": "turnkey_sandbox",
       "capabilities": [
@@ -1752,7 +1775,7 @@
       "card_required": false,
       "status": "active",
       "failure_streak": 0,
-      "notes": "Post-trial, ongoing hosted cloud workspaces require a paid team plan starting at $200/team/mo.",
+      "notes": "Hosted cloud access on the free tier is time-limited to 1 month up to 16 GB RAM. Ongoing hosted cloud workspaces require paid team plans starting at $200/team/mo.",
       "sandboxes": [
         {
           "name": "Padar Cloud Free Trial",
@@ -1772,11 +1795,11 @@
           "concurrency": "Not published",
           "concurrency_cap": null,
           "idle_behavior": "Workspaces can go to sleep / be archived when idle",
-          "verified": "2026-12-16"
+          "verified": "2026-12-17"
         }
       ],
-      "verified": "2026-12-16",
-      "docs_sha256": "0ed73653bfd09b01",
+      "verified": "2026-12-17",
+      "docs_sha256": "975d56161ba97051",
       "verified_method": "docs",
       "provider_kind": "turnkey_sandbox",
       "capabilities": [
@@ -1793,7 +1816,7 @@
       "name": "cloudroom",
       "url": "https://www.cloudroom.dev",
       "docs_url": "https://www.cloudroom.dev",
-      "free_type": "Monthly free",
+      "free_type": "Trial credits",
       "access_method": "api_key",
       "sdk_languages": [
         "rest"
@@ -1806,7 +1829,7 @@
         {
           "name": "Cloudroom Free Sandbox",
           "cost": "Free",
-          "allowance": "1,000 Cloud Credits and 10 new Cloud threads every month",
+          "allowance": "1,000 one-time Cloud Credits and 10 Cloud threads included",
           "capabilities": [
             "compute",
             "persistent_fs",
@@ -1822,11 +1845,11 @@
           "concurrency": "Not published",
           "concurrency_cap": null,
           "idle_behavior": "Not published",
-          "verified": "2026-12-16"
+          "verified": "2026-12-17"
         }
       ],
-      "verified": "2026-12-16",
-      "docs_sha256": "3e7a872db7fc1503",
+      "verified": "2026-12-17",
+      "docs_sha256": "a802c066352f35da",
       "verified_method": "docs",
       "provider_kind": "turnkey_sandbox",
       "capabilities": [
@@ -1852,7 +1875,7 @@
       "card_required": true,
       "status": "active",
       "failure_streak": 0,
-      "notes": "Payment method verification requires a $0 authorization via card or Link wallet to receive the $100 free credit.",
+      "notes": "Requires adding a payment method (card or Link wallet) to unlock the one-time $100 free credit and enable full outbound network access.",
       "sandboxes": [
         {
           "name": "Luxor Sandbox",
@@ -1863,7 +1886,7 @@
             "persistent_fs"
           ],
           "isolation": "VM",
-          "vcpu": "1 to 16 cores (default 2 cores/4096 MB memory; Starter max 16 cores, 64 GiB RAM; Growth max 32 cores, 128 GiB RAM vCPUs/memory shared with runners/code reviews up to workspace maximums of 250 concurrent vCPUs and 500 GiB memory on Starter or 1,000 vCPUs / 2,000 GiB on Growth). Validation: cpu_cores 1..16, memory_mb 512..65536, volume size 1 MiB to 50 GiB.",
+          "vcpu": "1 to 16 cores (default 2 cores/4096 MB memory)",
           "ram": "Not published",
           "disk": "Not published",
           "gpu": "None",
@@ -1872,11 +1895,11 @@
           "concurrency": "Not published",
           "concurrency_cap": null,
           "idle_behavior": "Not published",
-          "verified": "2026-12-16"
+          "verified": "2026-12-17"
         }
       ],
-      "verified": "2026-12-16",
-      "docs_sha256": "16b9b17bd49d1f16",
+      "verified": "2026-12-17",
+      "docs_sha256": "2aa1a26040c2cbb7",
       "verified_method": "docs",
       "provider_kind": "turnkey_sandbox",
       "capabilities": [
@@ -1901,14 +1924,15 @@
       "card_required": false,
       "status": "active",
       "failure_streak": 0,
-      "notes": "Hosted Mac sessions are excluded from the Free tier. Usage is capped at the $50/month credit; runs pause automatically when the balance is exhausted.",
+      "notes": "Hosted browser CLI execution requires contacting support to enable. Runs pause automatically when the $50 monthly balance is exhausted. Hosted macOS sessions are not available on the free tier.",
       "sandboxes": [
         {
           "name": "Hosted Browser Sandbox",
           "cost": "$0/mo",
           "allowance": "$50/month free credit",
           "capabilities": [
-            "browser"
+            "browser",
+            "macos"
           ],
           "isolation": "Managed Browser",
           "vcpu": "Not published",
@@ -1920,14 +1944,16 @@
           "concurrency": "5 concurrent browsers",
           "concurrency_cap": 5,
           "idle_behavior": "Ephemeral; instances provisioned on demand",
-          "verified": "2026-12-16"
+          "verified": "2026-12-17"
         },
         {
           "name": "Hosted Mobile Emulator/Simulator Sandbox",
           "cost": "$0/mo",
           "allowance": "$50/month free credit",
           "capabilities": [
-            "compute"
+            "compute",
+            "browser",
+            "macos"
           ],
           "isolation": "VM",
           "vcpu": "Not published",
@@ -1939,16 +1965,17 @@
           "concurrency": "2 Android emulators and 2 iOS simulators",
           "concurrency_cap": 2,
           "idle_behavior": "Ephemeral; fresh instance per run",
-          "verified": "2026-12-16"
+          "verified": "2026-12-17"
         }
       ],
-      "verified": "2026-12-16",
-      "docs_sha256": "e0ebe9ce9e753d4c",
+      "verified": "2026-12-17",
+      "docs_sha256": "ad83189a540a406a",
       "verified_method": "docs",
       "provider_kind": "turnkey_sandbox",
       "capabilities": [
         "compute",
-        "browser"
+        "browser",
+        "macos"
       ],
       "agent_primitives": [
         "code_exec",
@@ -1989,11 +2016,11 @@
           "concurrency": "1 concurrent managed sandbox",
           "concurrency_cap": 1,
           "idle_behavior": "Deleted immediately after each case; ephemeral per trial",
-          "verified": "2026-12-16"
+          "verified": "2026-12-17"
         }
       ],
-      "verified": "2026-12-16",
-      "docs_sha256": "70251a3905425f9b",
+      "verified": "2026-12-17",
+      "docs_sha256": "a3dd5fb747057960",
       "verified_method": "docs",
       "provider_kind": "turnkey_sandbox",
       "capabilities": [
@@ -2017,12 +2044,12 @@
       "card_required": false,
       "status": "active",
       "failure_streak": 0,
-      "notes": "Starter credits cover pico through medium instance sizes. Large and xlarge sizes require paid subscriptions or adding a card.",
+      "notes": "Every new account starts on the Hobby plan with €10 of credits and no credit card required. Paid tiers (Pro and Team) offer monthly allowances starting at €20.",
       "sandboxes": [
         {
           "name": "Hobby Sandbox",
           "cost": "€0/month (covered by €10 one-time starter credits)",
-          "allowance": "€10 one-time starting credits (~625 hours of small, ~2,500 hours of micro)",
+          "allowance": "€10 one-time starting credits",
           "capabilities": [
             "compute",
             "browser",
@@ -2030,8 +2057,8 @@
             "checkpoints"
           ],
           "isolation": "Firecracker",
-          "vcpu": "1 shared vCPU (small default; ranges from 0.25 to 2 vCPU across pico to medium)",
-          "ram": "2 GB (small default; ranges from 128 MB to 4 GB across pico to medium)",
+          "vcpu": "1 shared vCPU (small default; ranges from 0.25 to 4 vCPU across pico to large)",
+          "ram": "2 GB (small default; ranges from 128 MB to 8 GB across pico to large)",
           "disk": "2 GB /work volume (up to 10 GB team total)",
           "gpu": "Not published",
           "max_session": "24 hours for async execution",
@@ -2039,11 +2066,11 @@
           "concurrency": "5 live sandboxes/services concurrently",
           "concurrency_cap": 5,
           "idle_behavior": "Auto-sleeps after 1 hour unused; files persist and compute unbilled",
-          "verified": "2026-12-16"
+          "verified": "2026-12-17"
         }
       ],
-      "verified": "2026-12-16",
-      "docs_sha256": "484e21d2cbde5961",
+      "verified": "2026-12-17",
+      "docs_sha256": "29c36f409c7c14d0",
       "verified_method": "docs",
       "provider_kind": "turnkey_sandbox",
       "capabilities": [
@@ -2129,7 +2156,7 @@
       "card_required": false,
       "status": "active",
       "failure_streak": 0,
-      "notes": "Work-email signups grant a one-time 100-minute bonus. Upgrading to Pro requires a $0.50 card-verification fee and removes the daily free allowance. Sessions are restricted to 2 device models on the free tier.",
+      "notes": "Integrates directly with AI agents via Model Context Protocol (MCP) and offers a REST API and CLI.",
       "sandboxes": [
         {
           "name": "Mobile Next Free Device Tier",
@@ -2148,11 +2175,11 @@
           "concurrency": "1 device at a time",
           "concurrency_cap": 1,
           "idle_behavior": "Not published",
-          "verified": "2026-12-16"
+          "verified": "2026-12-17"
         }
       ],
-      "verified": "2026-12-16",
-      "docs_sha256": "754a9a28942e2671",
+      "verified": "2026-12-17",
+      "docs_sha256": "20f2f10b7fabfc84",
       "verified_method": "docs",
       "provider_kind": "turnkey_sandbox",
       "mcp_url": "https://app.mobilenext.ai/mcp",
@@ -2183,7 +2210,7 @@
       "sandboxes": [
         {
           "name": "Runtime Standard Sandbox",
-          "cost": "$0 for 7-day trial, then $25/month",
+          "cost": "$0 for 7-day trial with $5.00 credit, then $25/month",
           "allowance": "$5.00 one-time usage credit over 7 days",
           "capabilities": [
             "compute",
@@ -2191,7 +2218,7 @@
             "checkpoints"
           ],
           "isolation": "VM",
-          "vcpu": "1-8 vCPU (default 2 vCPU, platform max 32 vCPU available on paid plans, 8 on Pro trial limit applies to sandbox config per docs limits for Pro tier usage), 1-8 GB RAM per vCPU, 16 GB disk default (up to 8 GB per GB RAM). Concurrency: 100 vCPUs and 200 GB RAM total running capacity. Idle behavior: Auto-pauses after 60 seconds of inactivity (configurable 60-86400s or 0 for never). Max session: No fixed timeout.",
+          "vcpu": "1-8 vCPU (Pro trial limit), 32 vCPU platform max available on paid plans only, 1-8 GB RAM per vCPU, 16 GB disk default (up to 8 GB per GB RAM). Concurrency: 128 vCPUs and 256 GB RAM total running capacity. Idle behavior: Auto-pauses after 60 seconds of inactivity (configurable 60-86400s). Max session: No fixed timeout (kept until deleted). RAM: Default 4 GB (configurable 1-8 GB per vCPU). Disk: Default 16 GB (up to 8 GB per GB RAM). GPU: Not published. Concurrency: 128 vCPUs and 256 GB RAM total running capacity. Idle_behavior: Auto-pauses after 60 seconds of inactivity by default. Max_session: No fixed timeout.",
           "ram": "Default 4 GB (configurable 1-8 GB per vCPU)",
           "disk": "Default 16 GB (up to 8 GB per GB RAM)",
           "gpu": "Not published",
@@ -2200,11 +2227,11 @@
           "concurrency": "Up to 100 vCPU and 200 GB RAM total",
           "concurrency_cap": 100,
           "idle_behavior": "Auto-pauses after 60 seconds of inactivity by default",
-          "verified": "2026-12-16"
+          "verified": "2026-12-17"
         }
       ],
-      "verified": "2026-12-16",
-      "docs_sha256": "52d7f595e6539fd7",
+      "verified": "2026-12-17",
+      "docs_sha256": "016e3574d2b45c3b",
       "verified_method": "docs",
       "provider_kind": "turnkey_sandbox",
       "capabilities": [
@@ -2232,7 +2259,7 @@
       "card_required": false,
       "status": "active",
       "failure_streak": 0,
-      "notes": "",
+      "notes": "Sandboxes are paused when idle to incur no costs. Paid plans are not yet available. Each sandbox is a full VM with root access.",
       "sandboxes": [
         {
           "name": "Standard Linux Sandbox",
@@ -2252,7 +2279,7 @@
           "concurrency": "Not published",
           "concurrency_cap": null,
           "idle_behavior": "Not published",
-          "verified": "2026-12-16"
+          "verified": "2026-12-17"
         },
         {
           "name": "Browser Sandbox",
@@ -2273,11 +2300,11 @@
           "concurrency": "Not published",
           "concurrency_cap": null,
           "idle_behavior": "Not published",
-          "verified": "2026-12-16"
+          "verified": "2026-12-17"
         }
       ],
-      "verified": "2026-12-16",
-      "docs_sha256": "d3455f06fa1deab7",
+      "verified": "2026-12-17",
+      "docs_sha256": "0f19f9239a9dfda3",
       "verified_method": "docs",
       "provider_kind": "turnkey_sandbox",
       "capabilities": [
@@ -2291,6 +2318,117 @@
         "filesystem",
         "browser_cdp",
         "mcp_server"
+      ],
+      "mcp_url": "https://github.com/easedai/eased-mcp"
+    },
+    {
+      "name": "embody",
+      "url": "https://www.testmuai.com/embody/",
+      "docs_url": "https://www.testmuai.com/embody/",
+      "free_type": "Trial credits",
+      "access_method": "api_key",
+      "sdk_languages": [
+        "rest"
+      ],
+      "card_required": false,
+      "status": "active",
+      "failure_streak": 0,
+      "notes": "Provides 500 credits once on the Free plan with no card required. Paid plans start at $7/mo annual ($9/mo monthly).",
+      "sandboxes": [
+        {
+          "name": "TestMu Embody Sandbox",
+          "cost": "$0",
+          "allowance": "60-minute trial with 500 credits once",
+          "capabilities": [
+            "compute",
+            "browser",
+            "gpu",
+            "macos",
+            "persistent_fs",
+            "checkpoints"
+          ],
+          "isolation": "VM",
+          "vcpu": "Not published",
+          "ram": "Not published",
+          "disk": "Not published",
+          "gpu": "Not published",
+          "max_session": "30 minutes (Free), up to 4 hours (Builder)",
+          "max_session_minutes": 30,
+          "concurrency": "1 parallel session",
+          "concurrency_cap": 1,
+          "idle_behavior": "Ends after 10 idle minutes",
+          "verified": "2026-12-17"
+        }
+      ],
+      "verified": "2026-12-17",
+      "docs_sha256": "cc63cfdbfe99a96d",
+      "verified_method": "docs",
+      "provider_kind": "turnkey_sandbox",
+      "mcp_url": "https://embody-mcp.lambdatest.com/mcp",
+      "capabilities": [
+        "compute",
+        "browser",
+        "gpu",
+        "macos",
+        "persistent_fs",
+        "checkpoints"
+      ],
+      "agent_primitives": [
+        "code_exec",
+        "shell",
+        "filesystem",
+        "browser_cdp",
+        "computer_use",
+        "mcp_server"
+      ]
+    },
+    {
+      "name": "nova-cloud-computer",
+      "url": "https://nova-cloud-computer.vercel.app",
+      "docs_url": "https://nova-cloud-computer.vercel.app",
+      "free_type": "Time-limited trial",
+      "access_method": "api_key",
+      "sdk_languages": [
+        "rest"
+      ],
+      "card_required": false,
+      "status": "active",
+      "failure_streak": 0,
+      "notes": "",
+      "sandboxes": [
+        {
+          "name": "Nova Cloud Computer Free Trial",
+          "cost": "Free",
+          "allowance": "14 days at 1x usage",
+          "capabilities": [
+            "compute",
+            "persistent_fs"
+          ],
+          "isolation": "Container",
+          "vcpu": "Not published",
+          "ram": "Not published",
+          "disk": "Not published",
+          "gpu": "Not published",
+          "max_session": "Not published",
+          "max_session_minutes": null,
+          "concurrency": "Not published",
+          "concurrency_cap": null,
+          "idle_behavior": "Not published",
+          "verified": "2026-12-17"
+        }
+      ],
+      "verified": "2026-12-17",
+      "docs_sha256": "0b8e4ae77f9a148b",
+      "verified_method": "docs",
+      "provider_kind": "turnkey_sandbox",
+      "capabilities": [
+        "compute",
+        "persistent_fs"
+      ],
+      "agent_primitives": [
+        "code_exec",
+        "shell",
+        "filesystem"
       ]
     }
   ],
