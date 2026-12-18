@@ -2,7 +2,7 @@
 name: free-sandboxes
 description: Query, filter, and select verified $0 hosted cloud sandboxes (compute microVMs, containers, GPUs, and headless browsers) across 40 active providers and 54 runtimes.
 version: 1.0.0
-updated: 2026-12-17
+updated: 2026-12-18
 homepage: https://freesandboxes.com
 update_url: https://freesandboxes.com/skills/free-sandboxes/SKILL.md
 short_url: https://freesandboxes.com/skill.md
@@ -20,7 +20,7 @@ sandboxes_url: https://freesandboxes.com/v1/sandboxes
 - **Upstash Box**: Monthly free (No card) — `Standard Box` · 5 CPU hours per month · Isolation: Unknown · Docs: https://upstash.com/docs/box/overall/pricing
 - **Tensorlake**: Monthly free (No card) — `Tensorlake Free Sandbox` · 1 concurrent sandbox, 2-hour max session · Isolation: Firecracker · Docs: https://docs.tensorlake.ai
 - **Vercel Sandbox**: Monthly free (No card) — `Vercel Sandbox` · 5 hours/mo Active CPU, 420 GB-hrs/mo Provisioned Memory, 5,000 creations/mo, 20 GB/mo Data Transfer · Isolation: Firecracker · Docs: https://vercel.com/docs/vercel-sandbox
-- **Railway Sandboxes**: Monthly free (No card) — `Railway Sandbox` · $5 monthly credit · Isolation: VM · Docs: https://docs.railway.com
+- **Railway Sandboxes**: Monthly free (No card) — `Railway Sandbox` · $5 monthly credit ($5 one-time 30-day trial grant for new accounts) · Isolation: VM · Docs: https://docs.railway.com
 
 ### B. One-Time Trial Credits / Evaluation Windows (No Card)
 - **Daytona**: Trial credits (No card) — `Container Sandbox` · $200 in free compute · Isolation: Container · Docs: https://www.daytona.io/docs
@@ -33,7 +33,7 @@ sandboxes_url: https://freesandboxes.com/v1/sandboxes
 - **Upstash Box**: Monthly free (No card) — `Standard Box` · 5 CPU hours per month · Isolation: Unknown · Docs: https://upstash.com/docs/box/overall/pricing
 - **E2B**: Trial credits (No card) — `Hobby Sandbox` · $100 one-time credit · Isolation: Firecracker · Docs: https://e2b.dev/docs
 - **Steel**: Trial credits (No card) — `Launch Browser Session` · $30 one-time credits · Isolation: Managed Browser · Docs: https://docs.steel.dev
-- **Browserbase**: Monthly free (No card) — `Managed Browser Session` · 1 browser hour · Isolation: Managed Browser · Docs: https://docs.browserbase.com
+- **Browserbase**: Monthly free (No card) — `Managed Browser Session` · 60 browser minutes · Isolation: Managed Browser · Docs: https://docs.browserbase.com
 - **Anchor Browser**: Monthly free (No card) — `Cloud Browser Session` · 5 credits/month · Isolation: VM · Docs: https://docs.anchorbrowser.io
 
 ### D. Credit Card Policy

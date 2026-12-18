@@ -128,8 +128,8 @@
     "source": "llms_cross_link",
     "discovered_on": "2026-12-14",
     "status": "pending",
-    "evaluated_on": "2026-12-17",
-    "summary": "web acquisition failed (AGENT_INCOMPLETE): "
+    "evaluated_on": "2026-12-18",
+    "summary": "web acquisition failed (AGENT_TIMEOUT): "
   },
   {
     "name": "CreateOS",
@@ -320,5 +320,15 @@
     "status": "promoted",
     "evaluated_on": "2026-12-17",
     "summary": "Nova Cloud Computer provides a 14-day time-limited free trial at 1x usage with no credit card required, running isolated execution via E2B."
+  },
+  {
+    "name": "confidential-agent-sandbox",
+    "url": "https://tinfoil.sh/bunkers",
+    "docs_url": "https://tinfoil.sh/bunkers",
+    "source": "github_search",
+    "discovered_on": "2026-12-18",
+    "status": "rejected",
+    "evaluated_on": "2026-12-18",
+    "summary": "Decision gate rejected $0 free eligibility (p_free=0.09321857604666928, p_cloud=0.975089887421475)."
   }
 ]
