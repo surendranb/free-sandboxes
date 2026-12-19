@@ -1,8 +1,8 @@
 ---
 name: free-sandboxes
-description: Query, filter, and select verified $0 hosted cloud sandboxes (compute microVMs, containers, GPUs, and headless browsers) across 40 active providers and 54 runtimes.
+description: Query, filter, and select verified $0 hosted cloud sandboxes (compute microVMs, containers, GPUs, and headless browsers) across 41 active providers and 56 runtimes.
 version: 1.0.0
-updated: 2026-12-18
+updated: 2026-12-19
 homepage: https://freesandboxes.com
 update_url: https://freesandboxes.com/skills/free-sandboxes/SKILL.md
 short_url: https://freesandboxes.com/skill.md
@@ -20,14 +20,14 @@ sandboxes_url: https://freesandboxes.com/v1/sandboxes
 - **Upstash Box**: Monthly free (No card) — `Standard Box` · 5 CPU hours per month · Isolation: Unknown · Docs: https://upstash.com/docs/box/overall/pricing
 - **Tensorlake**: Monthly free (No card) — `Tensorlake Free Sandbox` · 1 concurrent sandbox, 2-hour max session · Isolation: Firecracker · Docs: https://docs.tensorlake.ai
 - **Vercel Sandbox**: Monthly free (No card) — `Vercel Sandbox` · 5 hours/mo Active CPU, 420 GB-hrs/mo Provisioned Memory, 5,000 creations/mo, 20 GB/mo Data Transfer · Isolation: Firecracker · Docs: https://vercel.com/docs/vercel-sandbox
-- **Railway Sandboxes**: Monthly free (No card) — `Railway Sandbox` · $5 monthly credit ($5 one-time 30-day trial grant for new accounts) · Isolation: VM · Docs: https://docs.railway.com
+- **Browserbase**: Monthly free (No card) — `Managed Browser Session` · 60 browser minutes · Isolation: Managed Browser · Docs: https://docs.browserbase.com
 
 ### B. One-Time Trial Credits / Evaluation Windows (No Card)
+- **Railway Sandboxes**: Trial credits (No card) — `Railway Sandbox` · $5 one-time credit (30 days trial grant) or $5/month Free plan credit · Isolation: VM · Docs: https://docs.railway.com
 - **Daytona**: Trial credits (No card) — `Container Sandbox` · $200 in free compute · Isolation: Container · Docs: https://www.daytona.io/docs
 - **Blaxel**: Trial credits (No card) — `Blaxel Cloud Sandbox` · Up to $200 in free trial credits · Isolation: Firecracker · Docs: https://docs.blaxel.ai
 - **E2B**: Trial credits (No card) — `Hobby Sandbox` · $100 one-time credit · Isolation: Firecracker · Docs: https://e2b.dev/docs
 - **Fly.io Sprites**: Trial credits (No card) — `Fly.io Sprites` · $1 trial credit / $5 usage per month · Isolation: Firecracker · Docs: https://fly.io/docs/sprites/
-- **Steel**: Trial credits (No card) — `Launch Browser Session` · $30 one-time credits · Isolation: Managed Browser · Docs: https://docs.steel.dev
 
 ### C. Hosted Browser / Computer-Use Sandboxes (No Card)
 - **Upstash Box**: Monthly free (No card) — `Standard Box` · 5 CPU hours per month · Isolation: Unknown · Docs: https://upstash.com/docs/box/overall/pricing
@@ -37,8 +37,8 @@ sandboxes_url: https://freesandboxes.com/v1/sandboxes
 - **Anchor Browser**: Monthly free (No card) — `Cloud Browser Session` · 5 credits/month · Isolation: VM · Docs: https://docs.anchorbrowser.io
 
 ### D. Credit Card Policy
-- **No credit card required:** Freestyle, Upstash Box, Tensorlake, Vercel Sandbox, Railway Sandboxes, Daytona, Blaxel, E2B, Fly.io Sprites, Steel, Browserbase, Anchor Browser, Browserless, Kernel, AWS, Cloudflare Workers, Droneship, Offstage, CreateOS, Padar.ai, cloudroom, Momentic (YC W24), Trunchbull, run real models against any benchmark in your br, sandbox, mobilenext-cli, eased-mcp, embody, nova-cloud-computer
-- **Card / billing setup required:** Modal Sandboxes, Google Cloud, Koyeb, Microsoft Azure, Oracle Cloud (OCI), DigitalOcean, Linode (Akamai), Vultr, Boat, tenki-sdk-python, InstaBox, go
+- **No credit card required:** Freestyle, Upstash Box, Tensorlake, Vercel Sandbox, Railway Sandboxes, Daytona, Blaxel, E2B, Fly.io Sprites, Steel, Browserbase, Anchor Browser, Browserless, Kernel, AWS, Cloudflare Workers, Droneship, Offstage, CreateOS, Padar.ai, cloudroom, Momentic (YC W24), Trunchbull, run real models against any benchmark in your br, sandbox, mobilenext-cli, go, eased-mcp, embody, nova-cloud-computer
+- **Card / billing setup required:** Modal Sandboxes, Google Cloud, Koyeb, Microsoft Azure, Oracle Cloud (OCI), DigitalOcean, Linode (Akamai), Vultr, Boat, tenki-sdk-python, InstaBox, Tenki
 
 ## 2. Live Verification Step
 

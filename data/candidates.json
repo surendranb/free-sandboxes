@@ -127,9 +127,9 @@
     "docs_url": "https://tenki.dev",
     "source": "llms_cross_link",
     "discovered_on": "2026-12-14",
-    "status": "pending",
-    "evaluated_on": "2026-12-18",
-    "summary": "web acquisition failed (AGENT_TIMEOUT): "
+    "status": "promoted",
+    "evaluated_on": "2026-12-19",
+    "summary": "Tenki has rebranded to Luxor Agent Cloud (luxor.ai). The recurring monthly free tier was discontinued in favor of a one-time $100 free credit requiring a payment method on file."
   },
   {
     "name": "CreateOS",
@@ -330,5 +330,25 @@
     "status": "rejected",
     "evaluated_on": "2026-12-18",
     "summary": "Decision gate rejected $0 free eligibility (p_free=0.09321857604666928, p_cloud=0.975089887421475)."
+  },
+  {
+    "name": "kumoba",
+    "url": "https://kumoba.dev",
+    "docs_url": "https://kumoba.dev",
+    "source": "github_search",
+    "discovered_on": "2026-12-19",
+    "status": "rejected",
+    "evaluated_on": "2026-12-19",
+    "summary": "Decision gate rejected $0 free eligibility (p_free=0.7204912772345397, p_cloud=0.03144259922706823)."
+  },
+  {
+    "name": "ComputeSDK",
+    "url": "https://computesdk.dev",
+    "docs_url": "https://computesdk.dev",
+    "source": "llms_cross_link",
+    "discovered_on": "2026-12-19",
+    "status": "rejected",
+    "evaluated_on": "2026-12-19",
+    "summary": "ComputeSDK acts as a router for agent sandboxes and GitHub Actions across various providers, billing from minute one with no free credits or allowances listed on their pricing page."
   }
 ]
