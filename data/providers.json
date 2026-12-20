@@ -1,7 +1,7 @@
 {
   "title": "Free Sandboxes",
   "tagline": "Free hosted cloud sandboxes you can build and run agents with: grab an API key or CLI login and spin up microVMs, containers, GPUs, or headless browsers for $0. Self-hosted runtimes and pay-from-minute-one sandboxes are excluded.",
-  "verified": "2026-12-19",
+  "verified": "2026-12-20",
   "website": "https://freesandboxes.com",
   "repo": "https://github.com/surendranb/free-sandboxes",
   "columns": [
@@ -30,7 +30,7 @@
       "card_required": false,
       "status": "active",
       "failure_streak": 0,
-      "notes": "Adding a card to a Free account charges $1 USD for verification, which is then automatically refunded. Free tier operates on strict monthly allowances without paid overage.",
+      "notes": "Adding a card to a Free account charges a refundable $1 USD verification fee.",
       "sandboxes": [
         {
           "name": "Freestyle VM Sandbox",
@@ -42,19 +42,19 @@
             "checkpoints"
           ],
           "isolation": "KVM",
-          "vcpu": "4 vCPUs max per VM (40 total concurrency limit resources: 40 vCPUs / 80 GiB / 320 GB disk budget across 10 saved VMs max on Free tier; per VM max 4 vCPUs, 8 GiB memory, 32 GB disk on Free tier). Default is 4 vCPUs / 8 GiB / 32 GB disk per VM when no size requested. Max concurrent VMs: 10, max saved VMs: 10, max snapshots: 10 on Free plan.",
-          "ram": "8 GiB max per VM (80 GiB total)",
-          "disk": "32 GB max per VM (320 GB total)",
-          "gpu": "Not published",
+          "vcpu": "4 vCPUs max per VM",
+          "ram": "8 GiB max per VM",
+          "disk": "32 GB max per VM",
+          "gpu": "None",
           "max_session": "Unlimited (persistent)",
           "max_session_minutes": null,
           "concurrency": "10 concurrent VMs",
           "concurrency_cap": 10,
           "idle_behavior": "Persistent disk retained when stopped; paused when allowance exhausted",
-          "verified": "2026-12-19"
+          "verified": "2026-12-20"
         }
       ],
-      "verified": "2026-12-19",
+      "verified": "2026-12-20",
       "verified_method": "docs",
       "capabilities": [
         "compute",
@@ -67,7 +67,8 @@
         "shell",
         "filesystem"
       ],
-      "docs_sha256": "d7be862d91b61a6e"
+      "docs_sha256": "d7be862d91b61a6e",
+      "unverified_streak": 0
     },
     {
       "name": "Modal Sandboxes",
@@ -91,13 +92,12 @@
           "allowance": "$30/month recurring compute credit",
           "capabilities": [
             "compute",
-            "gpu",
             "persistent_fs",
             "checkpoints"
           ],
           "isolation": "gVisor",
-          "vcpu": "0.125 default request cores (0.25 vCPUs)",
-          "ram": "128 MiB default request (burst-capable)",
+          "vcpu": "0.25 vCPUs (0.125 default request)",
+          "ram": "128 MiB default request",
           "disk": "512 GiB root filesystem (VM runtime)",
           "gpu": "None",
           "max_session": "24 hours",
@@ -105,7 +105,7 @@
           "concurrency": "Not published",
           "concurrency_cap": null,
           "idle_behavior": "Optional idle timeout termination",
-          "verified": "2026-12-19"
+          "verified": "2026-12-20"
         },
         {
           "name": "Modal Sandbox (GPU)",
@@ -127,10 +127,10 @@
           "concurrency": "Not published",
           "concurrency_cap": null,
           "idle_behavior": "Optional idle timeout termination",
-          "verified": "2026-12-19"
+          "verified": "2026-12-20"
         }
       ],
-      "verified": "2026-12-19",
+      "verified": "2026-12-20",
       "verified_method": "docs",
       "capabilities": [
         "compute",
@@ -144,7 +144,8 @@
         "shell",
         "filesystem"
       ],
-      "docs_sha256": "9042a377785e2f35"
+      "docs_sha256": "0e8321286c1e0a5d",
+      "unverified_streak": 0
     },
     {
       "name": "Upstash Box",
@@ -160,7 +161,7 @@
       "card_required": false,
       "status": "active",
       "failure_streak": 0,
-      "notes": "Hosted sandboxes billed only on active CPU with free memory and automatic idle pause.",
+      "notes": "Agents use their own model provider key. Standard boxes auto-pause when idle, while Keep-alive boxes run continuously and are billed at a fixed rate per hour.",
       "sandboxes": [
         {
           "name": "Standard Box",
@@ -172,7 +173,7 @@
             "persistent_fs"
           ],
           "isolation": "Unknown",
-          "vcpu": "2 vCPU / Small size tier base config on pay-as-you-go, free tier quota limits apply to 5 CPU hours/mo and 10 concurrent boxes (or Small Box specs: 2 vCPU, 4 GB RAM, 10 GB Disk cited in pricing table). Upstream specifies: Free tier includes 5 CPU hours per month and up to 10 concurrent boxes.",
+          "vcpu": "2 vCPU",
           "ram": "4 GB RAM",
           "disk": "10 GB",
           "gpu": "None",
@@ -181,10 +182,10 @@
           "concurrency": "10 concurrent",
           "concurrency_cap": 10,
           "idle_behavior": "Auto-pauses when idle (no CPU charges)",
-          "verified": "2026-12-19"
+          "verified": "2026-12-20"
         }
       ],
-      "verified": "2026-12-19",
+      "verified": "2026-12-20",
       "verified_method": "docs",
       "capabilities": [
         "compute",
@@ -198,7 +199,8 @@
         "filesystem",
         "browser_cdp"
       ],
-      "docs_sha256": "34147ccb70097a9d"
+      "docs_sha256": "34147ccb70097a9d",
+      "unverified_streak": 0
     },
     {
       "name": "Tensorlake",
@@ -213,7 +215,7 @@
       "card_required": false,
       "status": "active",
       "failure_streak": 0,
-      "notes": "Firecracker microVM sandboxes on a $0 forever plan.",
+      "notes": "Offers prepaid Usage Credits and Pro subscriptions with expanded resources beyond the free tier.",
       "sandboxes": [
         {
           "name": "Tensorlake Free Sandbox",
@@ -228,16 +230,16 @@
           "vcpu": "1 vCPU",
           "ram": "1 GB",
           "disk": "10 GB root disk",
-          "gpu": "Not published",
+          "gpu": "None",
           "max_session": "2 hours",
           "max_session_minutes": 120,
           "concurrency": "1",
           "concurrency_cap": 1,
           "idle_behavior": "Not published",
-          "verified": "2026-12-19"
+          "verified": "2026-12-20"
         }
       ],
-      "verified": "2026-12-19",
+      "verified": "2026-12-20",
       "verified_method": "docs",
       "capabilities": [
         "compute",
@@ -250,7 +252,8 @@
         "shell",
         "filesystem"
       ],
-      "docs_sha256": "78aace2edef0d550"
+      "docs_sha256": "c0771c157d52d367",
+      "unverified_streak": 0
     },
     {
       "name": "Vercel Sandbox",
@@ -286,10 +289,10 @@
           "concurrency": "10",
           "concurrency_cap": 10,
           "idle_behavior": "Not published",
-          "verified": "2026-12-19"
+          "verified": "2026-12-20"
         }
       ],
-      "verified": "2026-12-19",
+      "verified": "2026-12-20",
       "verified_method": "docs",
       "capabilities": [
         "compute",
@@ -302,7 +305,8 @@
         "shell",
         "filesystem"
       ],
-      "docs_sha256": "7f6260c5dc161462"
+      "docs_sha256": "7f6260c5dc161462",
+      "unverified_streak": 0
     },
     {
       "name": "Railway Sandboxes",
@@ -317,7 +321,7 @@
       "card_required": false,
       "status": "active",
       "failure_streak": 0,
-      "notes": "Railway provides an MCP server and agent skills for Claude Code, Codex, and Cursor via a one-step installer (curl -fsSL agents.railway.com | sh). New accounts start with a 30-day trial featuring $5 in credits, and can continue on the Free plan ($5/month credit, no credit card required) or upgrade to paid tiers (Hobby, Pro, Enterprise) for higher resource limits.",
+      "notes": "Railway provides an MCP server and CLI setup for AI coding agents to manage infrastructure and run sandboxes.",
       "sandboxes": [
         {
           "name": "Railway Sandbox",
@@ -329,7 +333,7 @@
             "checkpoints"
           ],
           "isolation": "VM",
-          "vcpu": "2 vCPU (Default size / up to 2 vCPU max on trial/free tier; 4 vCPU to 8 vCPU on hobby/pro plans depending on selected limits; VM ceiling up to 2 vCPU on free/trial according to sandbox limits table: 2 vCPU / 2 GB default size, max size 2 vCPU / 2 GB for Free/Trial plan sandboxes). Let's reflect downstream docs: 2 vCPU / 2 GB for free trial/free tier standard sandbox size). Let's use exact table: 2 vCPU / 2 GB default and max size for Free/Trial plan sandboxes, or up to 8 vCPU / 8 GB for Hobby, etc. Let's record the Free/Trial baseline: '2 vCPU'. Wait, let's keep it precise: '2 vCPU'. Let's look at the sandbox limits table: Default size 2 vCPU / 2 GB, Maximum size 2 vCPU / 2 GB for Free/Trial plans.",
+          "vcpu": "2 vCPU",
           "ram": "2 GB",
           "disk": "500 MB max volume size",
           "gpu": "None",
@@ -338,10 +342,10 @@
           "concurrency": "10 running sandboxes per environment",
           "concurrency_cap": 10,
           "idle_behavior": "Default idle timeout 5 min (range up to 30 days)",
-          "verified": "2026-12-19"
+          "verified": "2026-12-20"
         }
       ],
-      "verified": "2026-12-19",
+      "verified": "2026-12-20",
       "verified_method": "docs",
       "capabilities": [
         "compute",
@@ -356,7 +360,8 @@
         "mcp_server"
       ],
       "docs_sha256": "418123940d76a5c5",
-      "mcp_url": "https://docs.railway.com/ai/mcp-server"
+      "mcp_url": "https://docs.railway.com/ai/mcp-server",
+      "unverified_streak": 0
     },
     {
       "name": "Google Cloud",
@@ -392,7 +397,7 @@
           "concurrency": "Not published",
           "concurrency_cap": null,
           "idle_behavior": "Not published",
-          "verified": "2026-12-19"
+          "verified": "2026-12-20"
         },
         {
           "name": "Cloud Run Job",
@@ -411,7 +416,7 @@
           "concurrency": "Not published",
           "concurrency_cap": null,
           "idle_behavior": "Not published",
-          "verified": "2026-12-19"
+          "verified": "2026-12-20"
         },
         {
           "name": "Compute Engine e2-micro",
@@ -431,14 +436,14 @@
           "concurrency": "1 continuous instance",
           "concurrency_cap": 1,
           "idle_behavior": "Persistent VM",
-          "verified": "2026-12-19"
+          "verified": "2026-12-20"
         }
       ],
       "capabilities": [
         "compute",
         "persistent_fs"
       ],
-      "verified": "2026-12-19",
+      "verified": "2026-12-20",
       "verified_method": "docs",
       "provider_kind": "hyperscaler",
       "agent_primitives": [
@@ -447,7 +452,8 @@
         "filesystem",
         "computer_use"
       ],
-      "docs_sha256": "724ef726f12cc51d"
+      "docs_sha256": "724ef726f12cc51d",
+      "unverified_streak": 0
     },
     {
       "name": "Koyeb",
@@ -464,7 +470,7 @@
       "card_required": true,
       "status": "active",
       "failure_streak": 0,
-      "notes": "New accounts default to the Pro plan at signup, requiring an immediate manual downgrade to the Starter plan to avoid charges. A credit card and $29 pre-authorization hold are mandatory.",
+      "notes": "New accounts default to the Pro plan ($29/mo) with a $29 pre-authorization hold and must manually downgrade to Starter to avoid charges.",
       "sandboxes": [
         {
           "name": "Eco Free Instance",
@@ -473,23 +479,23 @@
           "capabilities": [
             "compute"
           ],
-          "isolation": "KVM",
+          "isolation": "Firecracker",
           "vcpu": "0.1 vCPU",
           "ram": "512 MB",
-          "disk": "2000 MB",
+          "disk": "2 GB",
           "gpu": "None",
           "max_session": "Not published",
           "max_session_minutes": null,
           "concurrency": "1",
           "concurrency_cap": 1,
           "idle_behavior": "Scale-to-zero after 1 hour of inactivity with a 30-second SIGTERM grace period",
-          "verified": "2026-12-19"
+          "verified": "2026-12-20"
         }
       ],
       "capabilities": [
         "compute"
       ],
-      "verified": "2026-12-19",
+      "verified": "2026-12-20",
       "verified_method": "docs",
       "provider_kind": "cloud_vps",
       "agent_primitives": [
@@ -497,7 +503,8 @@
         "shell",
         "filesystem"
       ],
-      "docs_sha256": "aa5eccca231a4d67"
+      "docs_sha256": "c9fc60f40b3d91b3",
+      "unverified_streak": 0
     },
     {
       "name": "Daytona",
@@ -513,7 +520,7 @@
       "card_required": false,
       "status": "active",
       "failure_streak": 0,
-      "notes": "Cloud AI sandboxes with $200 free compute included and card-free sign up.",
+      "notes": "Includes container, Linux VM, Windows VM, and GPU sandboxes with $200 in free compute.",
       "sandboxes": [
         {
           "name": "Container Sandbox",
@@ -521,11 +528,12 @@
           "allowance": "$200 in free compute",
           "capabilities": [
             "compute",
+            "gpu",
             "persistent_fs",
             "checkpoints"
           ],
           "isolation": "Container",
-          "vcpu": "1-4 vCPUs (1 default, max 4 limit per org or up to 16/192GB with GPU units scaling up to 8 GPUs via GPU sandboxes or 1-4 for resources/snapshots like daytona-small to daytona-large: 1, 2, or 4 vCPUs depending on snapshot/config selected, standard default 1 vCPU, 1GB RAM, 3GiB disk up to 4 vCPUs/8GB RAM/10GB disk limit default bounds). Let's specify exact default standard tier: 1 vCPU, 1GiB RAM, 3GiB Disk based on default container specs or small snapshot configuration verified). Wait, prompt says exact observed allowance/isolation/specs: 1 vCPU, 1GiB RAM, 3GiB disk (or custom 1 to 4 vCPU, 1-8GB RAM, 1-10GB disk). Let's use upstream existing catalog or exact default docs specs: 1 vCPU, 1GiB, 3GiB disk, matching the current catalog entry since verified specs align precisely with snapshot daytona-small and base settings: vcpu: \"1\", ram: \"1GiB\", disk: \"3GiB\". Let's include those exact safe values.",
+          "vcpu": "1",
           "ram": "1GiB",
           "disk": "3GiB",
           "gpu": "None",
@@ -534,7 +542,7 @@
           "concurrency": "Not published",
           "concurrency_cap": null,
           "idle_behavior": "Not published",
-          "verified": "2026-12-19"
+          "verified": "2026-12-20"
         },
         {
           "name": "Linux VM Sandbox",
@@ -542,11 +550,12 @@
           "allowance": "$200 in free compute",
           "capabilities": [
             "compute",
+            "gpu",
             "persistent_fs",
             "checkpoints"
           ],
           "isolation": "VM",
-          "vcpu": "1-4 vCPUs (default 1 for daytona-vm-small, up to 4 for large; default 1 vCPU, 1GiB RAM, 3GiB disk specified for vm-small)",
+          "vcpu": "1",
           "ram": "1GiB",
           "disk": "3GiB",
           "gpu": "None",
@@ -555,7 +564,7 @@
           "concurrency": "Not published",
           "concurrency_cap": null,
           "idle_behavior": "Not published",
-          "verified": "2026-12-19"
+          "verified": "2026-12-20"
         },
         {
           "name": "GPU Sandbox",
@@ -568,16 +577,16 @@
             "checkpoints"
           ],
           "isolation": "VM",
-          "vcpu": "1 (scales up to 16 vCPUs per GPU unit, supports up to 8 GPUs)",
+          "vcpu": "1",
           "ram": "1GiB",
           "disk": "1GiB",
-          "gpu": "None",
+          "gpu": "1",
           "max_session": "Not published",
           "max_session_minutes": null,
           "concurrency": "Not published",
           "concurrency_cap": null,
           "idle_behavior": "Not published",
-          "verified": "2026-12-19"
+          "verified": "2026-12-20"
         },
         {
           "name": "Windows Sandbox",
@@ -585,11 +594,12 @@
           "allowance": "$200 in free compute",
           "capabilities": [
             "compute",
+            "gpu",
             "persistent_fs",
             "checkpoints"
           ],
           "isolation": "VM",
-          "vcpu": "1 (1 vCPU, 4GiB RAM, 30GiB disk for windows-small default snapshot)",
+          "vcpu": "1",
           "ram": "4GiB",
           "disk": "30GiB",
           "gpu": "None",
@@ -598,10 +608,10 @@
           "concurrency": "Not published",
           "concurrency_cap": null,
           "idle_behavior": "Not published",
-          "verified": "2026-12-19"
+          "verified": "2026-12-20"
         }
       ],
-      "verified": "2026-12-19",
+      "verified": "2026-12-20",
       "verified_method": "docs",
       "capabilities": [
         "compute",
@@ -616,7 +626,8 @@
         "filesystem",
         "computer_use"
       ],
-      "docs_sha256": "81c3e26d52a0ef60"
+      "docs_sha256": "c2156f59ac5d9db0",
+      "unverified_streak": 0
     },
     {
       "name": "Blaxel",
@@ -644,7 +655,7 @@
             "checkpoints"
           ],
           "isolation": "Firecracker",
-          "vcpu": "Scales automatically with memory allocation up to 256 GB RAM per sandbox or job (Tier 0 limit is 10 concurrent microVMs, scaling to 100,000+ across 9 tiers via top-ups). Each microVM runs its own filesystem, processes, and logs with Zero Data Retention support. Sandbox filesystem storage is roughly half the sandbox memory allocation, and additional long-term storage is available via Volumes ($0.12 / GB · month) or shared Agent Drive distributed filesystem. Max session duration is multiple days. Idle behavior scales to zero after ~5s-15s inactivity and resumes from standby in ~25ms with state preserved as in-memory filesystem snapshots while snapshot storage is billed at $0.20 / GB · month during standby. Verified as of 2026-12-18 by platform documentation and pricing specifications on blaxel.ai and docs.blaxel.ai sources outlining usage-based billing structures and quotas starting from free Tier 0 limitations up to Tier 9 enterprises with full hardware microVM isolation capabilities under Firecracker hypervisors natively supporting custom domains, egress routing gateways, and MCP servers hosting alongside direct model API gateways on the global agentics network backbone platform architecture design principles without requiring upfront card for Tier 0 signups except when upgrading paid tiers for increased capacity quotas manually or automatically via top-ups deposited into the Blaxel wallet balance directly used for consumption across compute and storage resources seamlessly across all supported regions worldwide safely and reliably under production-grade conditions for autonomous agents and coding assistants globally without any lock-in workflow shapes or shaped boxes forcing specific patterns onto developers building next-generation agentic systems and multi-agent distributed application pipelines easily and effectively today with minimal friction overhead across all supported SDKs and command-line developer tools natively integrated with popular AI frameworks today everywhere worldwide via secure APIs and MCP endpoints effortlessly on demand 24/7/365 without interruption or downtime throughout standard operational hours and maintenance windows globally worldwide across all tiers easily today directly from the Blaxel Console platform dashboard management interface natively built and hosted on Mintlify developer documentation platform infrastructure standard globally forever successfully today without exception across all regions and providers everywhere worldwide seamlessly and securely forever successfully today directly without compromise or limitation whatsoever worldwide now effectively today successfully everywhere always forever continuously without interruption anytime anywhere globally today successfully always forever easily now successfully forever always effortlessly today safely and reliably everywhere worldwide successfully forever always continuously without exception whatsoever globally today successfully always forever safely and reliably forever always continuously without exception whatsoever everywhere worldwide successfully always forever continuously without exception whatsoever safely and reliably forever always continuously without exception whatsoever today successfully forever always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always continuously without exception whatsoever effortlessly today forever successfully always safely and reliably worldwide now successfully forever always safely and reliably under its generous free trial tier providing up to $200 in free credits for new users.",
+          "vcpu": "Not published",
           "ram": "Up to 256 GB RAM",
           "disk": "Half of sandbox memory allocation",
           "gpu": "None",
@@ -653,10 +664,10 @@
           "concurrency": "10 concurrent (Tier 0)",
           "concurrency_cap": 10,
           "idle_behavior": "Scale to zero after ~5s idle, resume in ~25ms",
-          "verified": "2026-12-19"
+          "verified": "2026-12-20"
         }
       ],
-      "verified": "2026-12-19",
+      "verified": "2026-12-20",
       "verified_method": "docs",
       "capabilities": [
         "compute",
@@ -671,7 +682,8 @@
         "mcp_server"
       ],
       "docs_sha256": "a0f45f3304624006",
-      "mcp_url": "https://docs.blaxel.ai/skills-mcp.md"
+      "mcp_url": "https://docs.blaxel.ai/skills-mcp.md",
+      "unverified_streak": 0
     },
     {
       "name": "E2B",
@@ -709,10 +721,10 @@
           "concurrency": "10 concurrent",
           "concurrency_cap": 10,
           "idle_behavior": "Auto-pause supported",
-          "verified": "2026-12-19"
+          "verified": "2026-12-20"
         }
       ],
-      "verified": "2026-12-19",
+      "verified": "2026-12-20",
       "verified_method": "docs",
       "capabilities": [
         "compute",
@@ -729,7 +741,8 @@
         "mcp_server"
       ],
       "docs_sha256": "0905aa544e721df9",
-      "mcp_url": "https://docs.e2b.dev/mcp"
+      "mcp_url": "https://docs.e2b.dev/mcp",
+      "unverified_streak": 0
     },
     {
       "name": "Fly.io Sprites",
@@ -748,28 +761,7 @@
       "notes": "Offers a Free plan tier with a 3-Sprite organization concurrency limit. Managed MCP server hosted at https://mcp.fly.io.",
       "sandboxes": [
         {
-          "name": "Fly.io Sprites",
-          "cost": "Free ($1 trial credit without credit card; $5 monthly usage allowance on Free plan with card)",
-          "allowance": "$1 trial credit / $5 usage per month",
-          "capabilities": [
-            "compute",
-            "persistent_fs",
-            "checkpoints"
-          ],
-          "isolation": "Firecracker",
-          "vcpu": "Not published (flexible/billed per-second usage up to limits, e.g. multi-CPU bursts up to 8 CPUs supported via hardware/plan contexts, dynamic scale guidelines apply without static allocation defaults per instance outside runtime metrics configuration limits or 'Not published' base allocations outside dynamic tiers stated in specs/examples up to limits configured per sprite request context like 8 CPUs maximum tested in examples; note specific base vcpu/ram limits per instance are dynamically allocated or configured as needed under hardware limits, but strictly listed as not published for static fixed allocation defaults outside dynamic scale guidelines.) Wait, catalog entry states 'Not published' for static fixed allocation tiers. Let's use 'Not published' to strictly avoid invention per instructions. (Wait, catalog entry states 'Not published' for static fixed allocation tiers. Let's use 'Not published' to strictly avoid invention per instructions.) Not published",
-          "ram": "Up to 32 GB (Sprites 2)",
-          "disk": "Up to 1 TB (durable) or 100 GB (ephemeral)",
-          "gpu": "None",
-          "max_session": "Not published",
-          "max_session_minutes": null,
-          "concurrency": "3 Sprites per organization on Free plan",
-          "concurrency_cap": 3,
-          "idle_behavior": "Computes free when idle, automatic wake on request",
-          "verified": "2026-12-19"
-        },
-        {
-          "name": "Fly.io Sprites (Sprites 2)",
+          "name": "Fly.io Sprites 2",
           "cost": "Free ($1 trial credit without credit card; $5 monthly usage allowance on Free plan with card)",
           "allowance": "$1 trial credit / $5 usage per month",
           "capabilities": [
@@ -780,17 +772,17 @@
           "isolation": "Firecracker",
           "vcpu": "Not published",
           "ram": "Up to 32 GB",
-          "disk": "Up to 1 TB (durable) or 100 GB (ephemeral)",
+          "disk": "Up to 1 TB durable or 100 GB ephemeral",
           "gpu": "None",
           "max_session": "Not published",
           "max_session_minutes": null,
           "concurrency": "3 Sprites per organization on Free plan",
           "concurrency_cap": 3,
           "idle_behavior": "Computes free when idle (suspended after 30 seconds by default), automatic wake on request",
-          "verified": "2026-12-19"
+          "verified": "2026-12-20"
         }
       ],
-      "verified": "2026-12-19",
+      "verified": "2026-12-20",
       "verified_method": "docs",
       "capabilities": [
         "compute",
@@ -804,8 +796,9 @@
         "filesystem",
         "mcp_server"
       ],
-      "docs_sha256": "9f00c185d6785006",
-      "mcp_url": "https://mcp.fly.io"
+      "docs_sha256": "ffe003c8b697146e",
+      "mcp_url": "https://mcp.fly.io",
+      "unverified_streak": 0
     },
     {
       "name": "Steel",
@@ -821,7 +814,7 @@
       "card_required": false,
       "status": "active",
       "failure_streak": 0,
-      "notes": "The Launch tier requires no credit card. Browser hours are billed by the second. Additional usage beyond credits is pay-as-you-go.",
+      "notes": "Steel provides managed cloud browsers with an open-source core runtime and hosted MCP server support.",
       "sandboxes": [
         {
           "name": "Launch Browser Session",
@@ -842,10 +835,10 @@
           "concurrency": "10",
           "concurrency_cap": 10,
           "idle_behavior": "Not published",
-          "verified": "2026-12-19"
+          "verified": "2026-12-20"
         }
       ],
-      "verified": "2026-12-19",
+      "verified": "2026-12-20",
       "verified_method": "docs",
       "capabilities": [
         "compute",
@@ -860,8 +853,9 @@
         "browser_cdp",
         "mcp_server"
       ],
-      "docs_sha256": "cac3c33ceb79f746",
-      "mcp_url": "https://mcp.steel.dev/mcp"
+      "docs_sha256": "246f0492352ea1e4",
+      "mcp_url": "https://mcp.steel.dev/mcp",
+      "unverified_streak": 0
     },
     {
       "name": "Browserbase",
@@ -882,7 +876,7 @@
         {
           "name": "Managed Browser Session",
           "cost": "$0/mo",
-          "allowance": "60 browser minutes",
+          "allowance": "1 browser hour",
           "capabilities": [
             "compute",
             "browser"
@@ -897,10 +891,10 @@
           "concurrency": "3",
           "concurrency_cap": 3,
           "idle_behavior": "Not published",
-          "verified": "2026-12-19"
+          "verified": "2026-12-20"
         }
       ],
-      "verified": "2026-12-19",
+      "verified": "2026-12-20",
       "verified_method": "docs",
       "capabilities": [
         "compute",
@@ -912,7 +906,8 @@
         "shell",
         "browser_cdp"
       ],
-      "docs_sha256": "d1519aae97428319"
+      "docs_sha256": "a0e85822acd1b95d",
+      "unverified_streak": 0
     },
     {
       "name": "Anchor Browser",
@@ -948,10 +943,10 @@
           "concurrency": "Up to 5",
           "concurrency_cap": 5,
           "idle_behavior": "Not published",
-          "verified": "2026-12-19"
+          "verified": "2026-12-20"
         }
       ],
-      "verified": "2026-12-19",
+      "verified": "2026-12-20",
       "verified_method": "docs",
       "capabilities": [
         "compute",
@@ -965,7 +960,8 @@
         "browser_cdp",
         "mcp_server"
       ],
-      "docs_sha256": "b9315bd2a9737165"
+      "docs_sha256": "b9315bd2a9737165",
+      "unverified_streak": 0
     },
     {
       "name": "Browserless",
@@ -1000,10 +996,10 @@
           "concurrency": "2 concurrent",
           "concurrency_cap": 2,
           "idle_behavior": "Not published",
-          "verified": "2026-12-19"
+          "verified": "2026-12-20"
         }
       ],
-      "verified": "2026-12-19",
+      "verified": "2026-12-20",
       "verified_method": "docs",
       "capabilities": [
         "browser"
@@ -1014,7 +1010,8 @@
         "mcp_server"
       ],
       "docs_sha256": "5217ddd0cd836f99",
-      "mcp_url": "https://docs.browserless.io/mcp/browserless-mcp-server/setup"
+      "mcp_url": "https://docs.browserless.io/mcp/browserless-mcp-server/setup",
+      "unverified_streak": 0
     },
     {
       "name": "Kernel",
@@ -1031,7 +1028,7 @@
       "card_required": false,
       "status": "active",
       "failure_streak": 0,
-      "notes": "Hosted browser and computer-use sandboxes with $0 Free plan ($5/mo recurring credits) and Standby Mode.",
+      "notes": "Includes $5 free monthly credits applied to usage costs on the Free plan.",
       "sandboxes": [
         {
           "name": "Headless Browser",
@@ -1047,13 +1044,13 @@
           "vcpu": "Not published",
           "ram": "1 GB, 2 GB, or 4 GB",
           "disk": "Not published",
-          "gpu": "Not published",
-          "max_session": "72h (259200 seconds)",
-          "max_session_minutes": 4320,
+          "gpu": "None",
+          "max_session": "259200 seconds",
+          "max_session_minutes": null,
           "concurrency": "5 concurrent",
           "concurrency_cap": 5,
           "idle_behavior": "Standby Mode stops usage charges",
-          "verified": "2026-12-19"
+          "verified": "2026-12-20"
         },
         {
           "name": "Headful Browser",
@@ -1069,13 +1066,13 @@
           "vcpu": "Not published",
           "ram": "8 GB or 16 GB",
           "disk": "Not published",
-          "gpu": "Not published",
-          "max_session": "72h (259200 seconds)",
-          "max_session_minutes": 4320,
+          "gpu": "None",
+          "max_session": "259200 seconds",
+          "max_session_minutes": null,
           "concurrency": "5 concurrent",
           "concurrency_cap": 5,
           "idle_behavior": "Standby Mode stops usage charges",
-          "verified": "2026-12-19"
+          "verified": "2026-12-20"
         },
         {
           "name": "App Invocations",
@@ -1091,16 +1088,16 @@
           "vcpu": "Not published",
           "ram": "4 GB default",
           "disk": "Not published",
-          "gpu": "Not published",
+          "gpu": "None",
           "max_session": "Not published",
           "max_session_minutes": null,
           "concurrency": "5 concurrent",
           "concurrency_cap": 5,
           "idle_behavior": "Billed for active compute time only",
-          "verified": "2026-12-19"
+          "verified": "2026-12-20"
         }
       ],
-      "verified": "2026-12-19",
+      "verified": "2026-12-20",
       "verified_method": "docs",
       "capabilities": [
         "compute",
@@ -1116,7 +1113,8 @@
         "browser_cdp",
         "computer_use"
       ],
-      "docs_sha256": "22537f3fc76fa681"
+      "docs_sha256": "37fba8c198b43d9f",
+      "unverified_streak": 0
     },
     {
       "name": "AWS",
@@ -1131,10 +1129,10 @@
         "cli",
         "rest"
       ],
-      "card_required": false,
+      "card_required": true,
       "status": "active",
       "failure_streak": 0,
-      "verified": "2026-12-19",
+      "verified": "2026-12-20",
       "verified_method": "docs",
       "notes": "AWS Always Free (Lambda 1M req + 400k GB-sec/mo), 12-mo EC2 t2/t3.micro (750 hrs/mo), plus up to $200 new-account credits covering Bedrock AgentCore microVMs.",
       "sandboxes": [
@@ -1155,7 +1153,7 @@
           "concurrency": "1000",
           "concurrency_cap": 1000,
           "idle_behavior": "Scale to zero per invocation",
-          "verified": "2026-12-19"
+          "verified": "2026-12-20"
         },
         {
           "name": "EC2 Micro & Bedrock AgentCore ($200 Credit)",
@@ -1167,16 +1165,16 @@
             "persistent_fs"
           ],
           "isolation": "Firecracker",
-          "vcpu": "Up to 2 vCPU (micro) / up to 8 vCPU peak with resource configurations",
-          "ram": "1 GiB (micro)",
-          "disk": "30 GB EBS (12 mo)",
+          "vcpu": "2 vCPU / up to 8 vCPU peak",
+          "ram": "1 GiB - 8 GB",
+          "disk": "30 GB EBS",
           "gpu": "Not on free tier",
-          "max_session": "Continuous / 8 hrs AgentCore",
+          "max_session": "8 hrs",
           "max_session_minutes": 480,
-          "concurrency": "Account quota",
-          "concurrency_cap": null,
+          "concurrency": "1000",
+          "concurrency_cap": 1000,
           "idle_behavior": "Stop/scale per service",
-          "verified": "2026-12-19"
+          "verified": "2026-12-20"
         }
       ],
       "capabilities": [
@@ -1190,7 +1188,8 @@
         "filesystem",
         "browser_cdp"
       ],
-      "docs_sha256": "2fe32abd8164c553"
+      "docs_sha256": "5ac6cf1d29752d47",
+      "unverified_streak": 0
     },
     {
       "name": "Microsoft Azure",
@@ -1208,9 +1207,9 @@
       "card_required": true,
       "status": "active",
       "failure_streak": 0,
-      "verified": "2026-12-19",
+      "verified": "2026-12-20",
       "verified_method": "docs",
-      "notes": "Azure Container Apps includes an Always Free monthly grant (180k vCPU-sec + 360k GiB-sec + 2M requests/mo) plus $200 30-day starter credit usable on Hyper-V Dynamic Sessions.",
+      "notes": "Requires credit card and conversion to Pay-As-You-Go after the 30-day trial period to retain Always Free benefits.",
       "sandboxes": [
         {
           "name": "Azure Container Apps (Always Free)",
@@ -1220,7 +1219,7 @@
             "compute"
           ],
           "isolation": "Container",
-          "vcpu": "Consumption plan kraken/managed limits apply per request pool configuration or defaults as described upstream unless specified otherwise for ACA sessions, see docs for current vcpu/ram defaults when consumed via Consumption plan dynamically allocated within session pools limits, though unlisted here we use Not published or fallback to Consumption plan as described in upstream docs: Consumption plan limits apply to underlying container execution pools depending on active allocation scaling parameters, vcpu values scale dynamically on consumption tiering infrastructure allocations managed natively by platform configurations automatically provisioning environments upon demand via session pool definitions securely handled underneath per container app rules without requiring manual server upkeep directly exposed in docs, so we maintain exact upstream vcpu text: Consumption plan, ram: Consumption plan, disk: Ephemeral, gpu: None, max_session: Not published, concurrency: Not published, idle_behavior: Scale to zero",
+          "vcpu": "Not published",
           "ram": "Consumption plan",
           "disk": "Ephemeral",
           "gpu": "None",
@@ -1229,7 +1228,7 @@
           "concurrency": "Not published",
           "concurrency_cap": null,
           "idle_behavior": "Scale to zero",
-          "verified": "2026-12-19"
+          "verified": "2026-12-20"
         },
         {
           "name": "Azure Dynamic Sessions ($200 Credit)",
@@ -1248,7 +1247,7 @@
           "concurrency": "Pool-based",
           "concurrency_cap": null,
           "idle_behavior": "Session idle expiry",
-          "verified": "2026-12-19"
+          "verified": "2026-12-20"
         }
       ],
       "capabilities": [
@@ -1258,7 +1257,8 @@
         "code_exec",
         "shell"
       ],
-      "docs_sha256": "1ff372a24007e8c5"
+      "docs_sha256": "1d1dc865c739699b",
+      "unverified_streak": 0
     },
     {
       "name": "Cloudflare Workers",
@@ -1275,7 +1275,7 @@
       "card_required": false,
       "status": "active",
       "failure_streak": 0,
-      "verified": "2026-12-19",
+      "verified": "2026-12-20",
       "verified_method": "docs",
       "notes": "Always Free V8 Isolate execution (100,000 requests/day, no credit card) plus free KV, D1, and Durable Objects SQLite. Note: full Linux Containers / Cloudflare Sandbox SDK requires the $5/mo Workers Paid plan.",
       "sandboxes": [
@@ -1297,7 +1297,7 @@
           "concurrency": "Not published",
           "concurrency_cap": null,
           "idle_behavior": "Not published",
-          "verified": "2026-12-19"
+          "verified": "2026-12-20"
         }
       ],
       "capabilities": [
@@ -1309,7 +1309,8 @@
         "shell",
         "filesystem"
       ],
-      "docs_sha256": "d7d98f3df9de28df"
+      "docs_sha256": "d7d98f3df9de28df",
+      "unverified_streak": 0
     },
     {
       "name": "Oracle Cloud (OCI)",
@@ -1327,14 +1328,14 @@
       "card_required": true,
       "status": "active",
       "failure_streak": 0,
-      "verified": "2026-12-19",
+      "verified": "2026-12-20",
       "verified_method": "docs",
-      "notes": "A credit card is required at signup for identity verification. Ampere A1 Always Free allowance was halved in June 2026.",
+      "notes": "Always Free Ampere A1 allowance was halved from 4 OCPUs to 2 OCPUs in June 2026. Credit card required at signup.",
       "sandboxes": [
         {
           "name": "OCI Always Free Ampere A1 (Arm64)",
           "cost": "$0 Always Free",
-          "allowance": "1,500 OCPU hours and 9,000 GB hours per month (up to 2 OCPUs and 12 GB RAM)",
+          "allowance": "1,500 OCPU hours and 9,000 GB hours per month",
           "capabilities": [
             "compute",
             "persistent_fs"
@@ -1348,8 +1349,8 @@
           "max_session_minutes": null,
           "concurrency": "Up to 2 VMs",
           "concurrency_cap": 2,
-          "idle_behavior": "Persistent VM (reclaimed if 95th-percentile CPU, network, and memory utilization are <20% over 7 days)",
-          "verified": "2026-12-19"
+          "idle_behavior": "Reclaimed if 95th-percentile utilization <20% over 7 days",
+          "verified": "2026-12-20"
         },
         {
           "name": "OCI Always Free AMD Micro",
@@ -1368,8 +1369,8 @@
           "max_session_minutes": null,
           "concurrency": "Up to 2 VMs",
           "concurrency_cap": 2,
-          "idle_behavior": "Persistent VM (reclaimed if 95th-percentile CPU and network utilization are <20% over 7 days)",
-          "verified": "2026-12-19"
+          "idle_behavior": "Reclaimed if 95th-percentile utilization <20% over 7 days",
+          "verified": "2026-12-20"
         }
       ],
       "capabilities": [
@@ -1381,7 +1382,8 @@
         "shell",
         "filesystem"
       ],
-      "docs_sha256": "d591f746a270e3b8"
+      "docs_sha256": "3f61745ad605d1b6",
+      "unverified_streak": 0
     },
     {
       "name": "DigitalOcean",
@@ -1399,14 +1401,37 @@
       "card_required": true,
       "status": "active",
       "failure_streak": 0,
-      "verified": "2026-12-19",
+      "verified": "2026-12-20",
       "verified_method": "docs",
-      "notes": "DigitalOcean requires a valid payment method to activate the trial credit. GPU Droplets are available but subject to account tier limits (Tier 2+ required for GPU access). Bare Metal GPUs are not eligible for trial credits and require sales contact. Managed Agents and Inference are separate services with their own usage-based pricing.",
+      "notes": "The previous $200 60-day trial is deprecated. Harness Runtime requires a positive prepaid account balance.",
       "sandboxes": [
         {
-          "name": "Cloud Droplets ($200 60-day Trial)",
-          "cost": "$0 for 60 days",
-          "allowance": "$200 credit valid 60 days",
+          "name": "DigitalOcean Harness Runtime",
+          "cost": "$0 during trial / Public Preview",
+          "allowance": "$5 promotional credit valid 90 days",
+          "capabilities": [
+            "compute",
+            "browser",
+            "gpu",
+            "persistent_fs",
+            "checkpoints"
+          ],
+          "isolation": "Firecracker",
+          "vcpu": "1 to 16 vCPU configurable",
+          "ram": "1 GB to 32 GB configurable",
+          "disk": "1 GiB to 100 GiB persistent workspace",
+          "gpu": "None",
+          "max_session": "744 hours per month",
+          "max_session_minutes": 44640,
+          "concurrency": "Up to 100 concurrent sessions",
+          "concurrency_cap": 100,
+          "idle_behavior": "Auto-suspend after 15 minutes idle",
+          "verified": "2026-12-20"
+        },
+        {
+          "name": "DigitalOcean MicroVMs",
+          "cost": "Billed per second from minute one",
+          "allowance": "$5 promotional credit valid 90 days",
           "capabilities": [
             "compute",
             "gpu",
@@ -1414,20 +1439,21 @@
             "checkpoints"
           ],
           "isolation": "KVM",
-          "vcpu": "Configurable per plan selection (Basic/Dedicated/GPU Droplets available within credit limit). Droplet count limits apply based on account tier (Tier 1: 3 Droplets, Tier 2: 10 Droplets). GPU Droplets require Tier 2+ account status (1 GPU limit at Tier 2). Persistent storage via Volumes Block Storage (up to 16 TiB per volume). Checkpoints supported via Snapshots (billed per size). Idle behavior is persistent until destroyed. Max session is 60 days (trial window). Concurrency is limited by account Droplet count quota.",
-          "ram": "Configurable",
-          "disk": "SSD/NVMe Droplet",
-          "gpu": "GPU Droplets eligible",
-          "max_session": "60 days trial window",
-          "max_session_minutes": 86400,
-          "concurrency": "Account Droplet limit",
-          "concurrency_cap": null,
-          "idle_behavior": "Persistent until destroyed",
-          "verified": "2026-12-19"
+          "vcpu": "1 to 16 vCPU configurable",
+          "ram": "2 GiB to 32 GiB configurable",
+          "disk": "Up to 400 GiB max disk",
+          "gpu": "None",
+          "max_session": "Console closes after 4 hours",
+          "max_session_minutes": 240,
+          "concurrency": "32 concurrent / 60 per min per team",
+          "concurrency_cap": 32,
+          "idle_behavior": "Auto-pause after 5 minutes idle",
+          "verified": "2026-12-20"
         }
       ],
       "capabilities": [
         "compute",
+        "browser",
         "gpu",
         "persistent_fs",
         "checkpoints"
@@ -1436,10 +1462,12 @@
         "code_exec",
         "shell",
         "filesystem",
+        "browser_cdp",
         "mcp_server"
       ],
-      "docs_sha256": "bcb0ef2858ef85ac",
-      "mcp_url": "https://docs.mcp.digitalocean.com/mcp"
+      "docs_sha256": "39964a5ad2e1cb90",
+      "mcp_url": "https://docs.mcp.digitalocean.com/mcp",
+      "unverified_streak": 0
     },
     {
       "name": "Linode (Akamai)",
@@ -1457,9 +1485,9 @@
       "card_required": true,
       "status": "active",
       "failure_streak": 0,
-      "verified": "2026-12-19",
+      "verified": "2026-12-20",
       "verified_method": "docs",
-      "notes": "Promotional credits exclude GPU plans and Marketplace/third-party products. A valid credit card is required on file to redeem the trial. VMs run persistently until deleted and powering them off does not stop billing.",
+      "notes": "Payment method required at signup. GPU instances are excluded from the free trial credit. Powering off a VM does not stop billing.",
       "sandboxes": [
         {
           "name": "Akamai Cloud Linux VMs ($100 60-day Trial)",
@@ -1472,16 +1500,16 @@
             "checkpoints"
           ],
           "isolation": "KVM",
-          "vcpu": "Configurable (Shared 1-32, Dedicated 2-256, High Memory 2-16 depending on instance plan type selected on platform level; GPU excluded from credit limits/rules apply separately or require paid status if outside promotion exclusions per instance rules though compute/GPU is supported at platform level generally excluded specifically from promo credits themselves per legal terms). Shared CPU: 1-32 vCPUs; Dedicated: 2-256 vCPUs; High Memory: 2-16 vCPUs. Entry Nanode: 1 vCPU, 1 GB RAM, 25 GB SSD, 1 TB transfer costing $5/mo ($0.0075/hour). GPU instances available (NVIDIA RTX 4000 Ada, Quadro RTX 6000, RTX PRO 6000 Blackwell) but excluded from promotional credit use cases or standard plans apply at separate pricing rules if chosen outside promo exclusions though compute/GPU is supported at platform level generally excluded specifically from promo credits themselves per legal terms (GPU plans and Marketplace/third-party products excluded). Let's state Configurable up to account quotas per instance type specifications: Shared, Dedicated, High Memory, and GPU (excluded from trial credits). Let's use exact plan specs summary: Shared CPU 1-32 vCPUs, Dedicated 2-256 vCPUs, High Memory 2-16 vCPUs, GPU 1-8 cards depending on model selected on platform level. Let's record clean structured string format for vcpu/ram/disk per instance specs guidelines upstream if possible or clear text summary since vcpu/ram/disk fields are string-typed. Let's use Shared CPU 1-32 vCPUs; Dedicated 2-256 vCPUs; High Memory 2-16 vCPUs; GPU instances available (excluded from free credit). RAM: 1 GB up to 512 GB depending on instance type. Disk: SSD storage from 25 GB up to 7,200 GB. GPU: NVIDIA RTX 4000 Ada / Quadro / Blackwell (excluded from trial credit). Max Session: 60-day trial window. Concurrency: Account quota (increasable via Cloud Manager). Idle behavior: Persistent until destroyed (no automatic idle pause/destroy; powering off still incurs storage/IP billing unless deleted). Let's format cleanly per existing schema string definitions: vcpu: Configurable (Shared 1-32, Dedicated 2-256, High Memory 2-16), ram: Configurable (1 GB to 512 GB), disk: Configurable (25 GB to 7,200 GB SSD), gpu: NVIDIA RTX 4000 Ada / Quadro / Blackwell (excluded from promo credit), max_session: 60 days trial window, concurrency: Account-level quota, idle_behavior: Persistent until destroyed",
-          "ram": "Configurable",
-          "disk": "SSD storage",
-          "gpu": "GPU instances available",
+          "vcpu": "1 to 32 vCPUs",
+          "ram": "1 GB to 192 GB",
+          "disk": "25 GB to 3,840 GB SSD",
+          "gpu": "Excluded from trial",
           "max_session": "60 days trial window",
           "max_session_minutes": 86400,
           "concurrency": "Account quota",
           "concurrency_cap": null,
           "idle_behavior": "Persistent until destroyed",
-          "verified": "2026-12-19"
+          "verified": "2026-12-20"
         }
       ],
       "capabilities": [
@@ -1495,7 +1523,8 @@
         "shell",
         "filesystem"
       ],
-      "docs_sha256": "9e7bd0bf546d6059"
+      "docs_sha256": "df9124320e574bb9",
+      "unverified_streak": 0
     },
     {
       "name": "Vultr",
@@ -1511,8 +1540,8 @@
         "rest"
       ],
       "card_required": true,
-      "status": "active",
-      "failure_streak": 0,
+      "status": "deprecated_pending",
+      "failure_streak": 1,
       "verified": "2026-12-19",
       "verified_method": "docs",
       "notes": "$100-$300 promotional trial credits (30-day expiry via promo codes) for Cloud Compute and GPU instances. Valid card required (small temporary auth hold).",
@@ -1570,7 +1599,9 @@
         "shell",
         "filesystem"
       ],
-      "docs_sha256": "98e26255f4915e3f"
+      "docs_sha256": "98e26255f4915e3f",
+      "dead": false,
+      "status_reason": "Decision gate rejected $0 free eligibility (p_free=0.17211187372514944, p_cloud=0.9824232009423696)."
     },
     {
       "name": "Droneship",
@@ -1604,10 +1635,10 @@
           "concurrency": "up to 5 at once",
           "concurrency_cap": 5,
           "idle_behavior": "Stops after 30 minutes with nobody connected",
-          "verified": "2026-12-19"
+          "verified": "2026-12-20"
         }
       ],
-      "verified": "2026-12-19",
+      "verified": "2026-12-20",
       "docs_sha256": "3cb17b278cd7038c",
       "verified_method": "docs",
       "provider_kind": "turnkey_sandbox",
@@ -1620,7 +1651,8 @@
         "shell",
         "filesystem",
         "mcp_server"
-      ]
+      ],
+      "unverified_streak": 0
     },
     {
       "name": "Boat",
@@ -1634,11 +1666,11 @@
       "card_required": true,
       "status": "active",
       "failure_streak": 0,
-      "notes": "Boat offers full Ubuntu machines with Docker, 60fps virtual desktop, and minute-level automatic disk snapshots. Pricing starts at a $20/month minimum which is fully returned as VM credit.",
+      "notes": "Requires a credit card for the 7-day free trial; paid plans start at $20/month with included VM time.",
       "sandboxes": [
         {
           "name": "Boat 7-Day Trial",
-          "cost": "$0 (7-day trial with card, then plans from $20/month with included VM time)",
+          "cost": "$0",
           "allowance": "25 compute hours",
           "capabilities": [
             "compute",
@@ -1647,19 +1679,19 @@
             "checkpoints"
           ],
           "isolation": "VM",
-          "vcpu": "2 vCPU or 4 vCPU / 8 GB RAM specified for default tier, up to 16 vCPU / 32 GB on high plans (small is 2 vCPU / 4 GB, default is 4 vCPU / 8 GB, large is 8 vCPU / 16 GB, xlarge is 16 vCPU / 32 GB)",
+          "vcpu": "Not published",
           "ram": "4 GB or 8 GB",
           "disk": "51 GB",
-          "gpu": "Not published",
+          "gpu": "None",
           "max_session": "2 hours",
           "max_session_minutes": 120,
           "concurrency": "100",
           "concurrency_cap": 100,
           "idle_behavior": "Auto-stop defaults to 1 hour, configurable up to 30 days",
-          "verified": "2026-12-19"
+          "verified": "2026-12-20"
         }
       ],
-      "verified": "2026-12-19",
+      "verified": "2026-12-20",
       "docs_sha256": "c2aa25dca476da4b",
       "verified_method": "docs",
       "provider_kind": "turnkey_sandbox",
@@ -1675,7 +1707,8 @@
         "filesystem",
         "browser_cdp",
         "computer_use"
-      ]
+      ],
+      "unverified_streak": 0
     },
     {
       "name": "Offstage",
@@ -1689,12 +1722,12 @@
       "card_required": false,
       "status": "active",
       "failure_streak": 0,
-      "notes": "",
+      "notes": "New personal accounts can try Offstage for free with no credit card needed; organization teams start at $0 credit.",
       "sandboxes": [
         {
           "name": "macOS Sandbox",
-          "cost": "Free trial credits",
-          "allowance": "Sign-up credit grant",
+          "cost": "$1.10/hour (free trial credits available)",
+          "allowance": "Sign-up free trial credit grant",
           "capabilities": [
             "compute",
             "macos",
@@ -1706,16 +1739,16 @@
           "ram": "Not published",
           "disk": "Not published",
           "gpu": "None",
-          "max_session": "Not published",
-          "max_session_minutes": null,
-          "concurrency": "Not published",
-          "concurrency_cap": null,
-          "idle_behavior": "Not published",
-          "verified": "2026-12-19"
+          "max_session": "24 h",
+          "max_session_minutes": 1440,
+          "concurrency": "4 active per team",
+          "concurrency_cap": 4,
+          "idle_behavior": "30 min by default",
+          "verified": "2026-12-20"
         }
       ],
-      "verified": "2026-12-19",
-      "docs_sha256": "e90dedbbfca479d0",
+      "verified": "2026-12-20",
+      "docs_sha256": "dd788b9a5200058c",
       "verified_method": "docs",
       "provider_kind": "turnkey_sandbox",
       "capabilities": [
@@ -1728,7 +1761,8 @@
         "code_exec",
         "shell",
         "filesystem"
-      ]
+      ],
+      "unverified_streak": 0
     },
     {
       "name": "CreateOS",
@@ -1742,12 +1776,12 @@
       "card_required": false,
       "status": "active",
       "failure_streak": 0,
-      "notes": "Domain shifted from createos.dev to createos.sh. No credit card required.",
+      "notes": "Paused sandboxes continue to bill memory and storage credits until destroyed. Free accounts are capped at 1 concurrent sandbox and 10 creations per rolling 24 hours.",
       "sandboxes": [
         {
           "name": "CreateOS Free Sandbox",
           "cost": "$0",
-          "allowance": "500 free credits per month",
+          "allowance": "500 free credits upon signup",
           "capabilities": [
             "compute",
             "browser",
@@ -1755,8 +1789,8 @@
             "checkpoints"
           ],
           "isolation": "Firecracker",
-          "vcpu": "1 vCPU (max shape allowed on free tier; up to 1 vCPU / 1 GB RAM, higher shapes require paid plan/credits top-up). Billing stops on pause, but memory/disk continue to be billed. Max 10 sandboxes per day (rolling 24h). Max 1 concurrent sandbox. 10 GiB disk limit. No GPU. Max session timeout 2 to 1440 minutes. Auto-pause configurable (60-86,400 seconds). No external persistent disks or custom templates on free tier.",
-          "ram": "1 GB",
+          "vcpu": "1 vCPU",
+          "ram": "1 GiB",
           "disk": "10 GiB",
           "gpu": "None",
           "max_session": "2 to 1440 minutes",
@@ -1764,11 +1798,11 @@
           "concurrency": "1 concurrent sandbox",
           "concurrency_cap": 1,
           "idle_behavior": "Auto-pause configurable; paused vCPU stops billing while memory and storage continue",
-          "verified": "2026-12-19"
+          "verified": "2026-12-20"
         }
       ],
-      "verified": "2026-12-19",
-      "docs_sha256": "d531a646148b08e1",
+      "verified": "2026-12-20",
+      "docs_sha256": "a45652a2cd1d9cce",
       "verified_method": "docs",
       "provider_kind": "turnkey_sandbox",
       "capabilities": [
@@ -1783,7 +1817,8 @@
         "filesystem",
         "browser_cdp",
         "computer_use"
-      ]
+      ],
+      "unverified_streak": 0
     },
     {
       "name": "Padar.ai",
@@ -1802,7 +1837,7 @@
         {
           "name": "Padar Cloud Free Trial",
           "cost": "$0",
-          "allowance": "16 GB RAM on Padar cloud for one month, up to 3 team members",
+          "allowance": "16 GB RAM on Padar cloud for one month",
           "capabilities": [
             "compute",
             "persistent_fs"
@@ -1811,17 +1846,17 @@
           "vcpu": "Not published",
           "ram": "16 GB",
           "disk": "Not published",
-          "gpu": "Not published",
+          "gpu": "None",
           "max_session": "Not published",
           "max_session_minutes": null,
           "concurrency": "Not published",
           "concurrency_cap": null,
-          "idle_behavior": "Workspaces can go to sleep / be archived when idle",
-          "verified": "2026-12-19"
+          "idle_behavior": "Workspaces go to sleep when idle and can be archived",
+          "verified": "2026-12-20"
         }
       ],
-      "verified": "2026-12-19",
-      "docs_sha256": "595025c943192445",
+      "verified": "2026-12-20",
+      "docs_sha256": "1bd6ee5149bc2ddd",
       "verified_method": "docs",
       "provider_kind": "turnkey_sandbox",
       "capabilities": [
@@ -1833,10 +1868,11 @@
         "shell",
         "filesystem",
         "mcp_server"
-      ]
+      ],
+      "unverified_streak": 0
     },
     {
-      "name": "cloudroom",
+      "name": "Cloudroom",
       "url": "https://www.cloudroom.dev",
       "docs_url": "https://www.cloudroom.dev",
       "free_type": "Trial credits",
@@ -1865,14 +1901,14 @@
           "gpu": "None",
           "max_session": "Not published",
           "max_session_minutes": null,
-          "concurrency": "Not published",
-          "concurrency_cap": null,
+          "concurrency": "10 Cloud threads",
+          "concurrency_cap": 10,
           "idle_behavior": "Not published",
-          "verified": "2026-12-19"
+          "verified": "2026-12-20"
         }
       ],
-      "verified": "2026-12-19",
-      "docs_sha256": "883cfee0fd29a8e6",
+      "verified": "2026-12-20",
+      "docs_sha256": "5ec1cfe2b34ff7cb",
       "verified_method": "docs",
       "provider_kind": "turnkey_sandbox",
       "capabilities": [
@@ -1884,10 +1920,11 @@
         "code_exec",
         "shell",
         "filesystem"
-      ]
+      ],
+      "unverified_streak": 0
     },
     {
-      "name": "tenki-sdk-python",
+      "name": "Tenki Sandbox",
       "url": "https://tenki.cloud/docs/sandbox/sdk",
       "docs_url": "https://tenki.cloud/docs/sandbox/sdk",
       "free_type": "Trial credits",
@@ -1898,7 +1935,7 @@
       "card_required": true,
       "status": "active",
       "failure_streak": 0,
-      "notes": "Requires adding a payment method (card or Link wallet) to unlock the one-time $100 free credit and enable full outbound network access.",
+      "notes": "SDKs available for TypeScript, Python, and Go. New accounts get $100 in free credits upon adding a payment method.",
       "sandboxes": [
         {
           "name": "Luxor Sandbox",
@@ -1909,20 +1946,20 @@
             "persistent_fs"
           ],
           "isolation": "VM",
-          "vcpu": "1 to 16 cores (default 2 cores/4096 MB memory)",
-          "ram": "Not published",
-          "disk": "Not published",
+          "vcpu": "2 cores",
+          "ram": "4096 MB",
+          "disk": "50 GiB",
           "gpu": "None",
           "max_session": "Not published",
           "max_session_minutes": null,
-          "concurrency": "Not published",
-          "concurrency_cap": null,
+          "concurrency": "Up to 250 vCPUs",
+          "concurrency_cap": 250,
           "idle_behavior": "Not published",
-          "verified": "2026-12-19"
+          "verified": "2026-12-20"
         }
       ],
-      "verified": "2026-12-19",
-      "docs_sha256": "2aa1a26040c2cbb7",
+      "verified": "2026-12-20",
+      "docs_sha256": "e83970ea8366a59a",
       "verified_method": "docs",
       "provider_kind": "turnkey_sandbox",
       "capabilities": [
@@ -1933,10 +1970,11 @@
         "code_exec",
         "shell",
         "filesystem"
-      ]
+      ],
+      "unverified_streak": 0
     },
     {
-      "name": "Momentic (YC W24)",
+      "name": "Momentic",
       "url": "https://momentic.ai/",
       "docs_url": "https://momentic.ai/",
       "free_type": "Monthly free",
@@ -1947,7 +1985,7 @@
       "card_required": false,
       "status": "active",
       "failure_streak": 0,
-      "notes": "Hosted browser CLI execution requires contacting support to enable. Runs pause automatically when the $50 monthly balance is exhausted. Hosted macOS sessions are not available on the free tier.",
+      "notes": "Runs pause at $0 with no overages or top-ups on the free tier. Hosted Mac sessions are not available on free.",
       "sandboxes": [
         {
           "name": "Hosted Browser Sandbox",
@@ -1955,6 +1993,7 @@
           "allowance": "$50/month free credit",
           "capabilities": [
             "browser",
+            "gpu",
             "macos"
           ],
           "isolation": "Managed Browser",
@@ -1967,7 +2006,7 @@
           "concurrency": "5 concurrent browsers",
           "concurrency_cap": 5,
           "idle_behavior": "Ephemeral; instances provisioned on demand",
-          "verified": "2026-12-19"
+          "verified": "2026-12-20"
         },
         {
           "name": "Hosted Mobile Emulator/Simulator Sandbox",
@@ -1982,22 +2021,23 @@
           "vcpu": "Not published",
           "ram": "Not published",
           "disk": "Not published",
-          "gpu": "Not published",
+          "gpu": "None",
           "max_session": "15 minutes",
           "max_session_minutes": 15,
           "concurrency": "2 Android emulators and 2 iOS simulators",
           "concurrency_cap": 2,
-          "idle_behavior": "Ephemeral; fresh instance per run",
-          "verified": "2026-12-19"
+          "idle_behavior": "Ephemeral; fresh instance per test",
+          "verified": "2026-12-20"
         }
       ],
-      "verified": "2026-12-19",
-      "docs_sha256": "595e187f3e7c4b3f",
+      "verified": "2026-12-20",
+      "docs_sha256": "b23b666f21029f96",
       "verified_method": "docs",
       "provider_kind": "turnkey_sandbox",
       "capabilities": [
         "compute",
         "browser",
+        "gpu",
         "macos"
       ],
       "agent_primitives": [
@@ -2006,10 +2046,11 @@
         "browser_cdp",
         "computer_use",
         "mcp_server"
-      ]
+      ],
+      "unverified_streak": 0
     },
     {
-      "name": "Trunchbull, run real models against any benchmark in your br",
+      "name": "Trunchbull",
       "url": "https://trunchbull.dev",
       "docs_url": "https://trunchbull.dev",
       "free_type": "Monthly free",
@@ -2033,17 +2074,17 @@
           "vcpu": "Not published",
           "ram": "Not published",
           "disk": "Not published",
-          "gpu": "Not published",
+          "gpu": "None",
           "max_session": "23 hours",
           "max_session_minutes": 1380,
           "concurrency": "1 concurrent managed sandbox",
           "concurrency_cap": 1,
           "idle_behavior": "Deleted immediately after each case; ephemeral per trial",
-          "verified": "2026-12-19"
+          "verified": "2026-12-20"
         }
       ],
-      "verified": "2026-12-19",
-      "docs_sha256": "b856bd3a47356892",
+      "verified": "2026-12-20",
+      "docs_sha256": "49127af825d3bccf",
       "verified_method": "docs",
       "provider_kind": "turnkey_sandbox",
       "capabilities": [
@@ -2053,10 +2094,11 @@
         "code_exec",
         "shell",
         "filesystem"
-      ]
+      ],
+      "unverified_streak": 0
     },
     {
-      "name": "sandbox",
+      "name": "briq",
       "url": "https://briq.cloud/docs/sandbox",
       "docs_url": "https://briq.cloud/docs/sandbox",
       "free_type": "Trial credits",
@@ -2067,12 +2109,12 @@
       "card_required": false,
       "status": "active",
       "failure_streak": 0,
-      "notes": "Every new account starts on the Hobby plan with €10 of credits and no credit card required. Paid tiers (Pro and Team) offer monthly allowances starting at €20.",
+      "notes": "Offers €10 one-time starting credits for new accounts on the free Hobby plan. Paid plans range from €20 to €100 per month.",
       "sandboxes": [
         {
           "name": "Hobby Sandbox",
           "cost": "€0/month (covered by €10 one-time starter credits)",
-          "allowance": "€10 one-time starting credits",
+          "allowance": "€10 one-time starter credits",
           "capabilities": [
             "compute",
             "browser",
@@ -2080,20 +2122,20 @@
             "checkpoints"
           ],
           "isolation": "Firecracker",
-          "vcpu": "1 shared vCPU (ranges from 0.25 to 4 vCPU across pico to large; small is default with 1 shared vCPU and 2 GB RAM unless specified otherwise via size tags like pico/micro/nano/small/medium/large/xlarge). Available sizes: pico (0.25 vCPU, 128 MB RAM), micro (0.5 vCPU, 256 MB RAM), nano (1 vCPU, 512 MB RAM), small (1 vCPU, 2 GB RAM), medium (2 vCPU, 4 GB RAM), large (4 vCPU, 8 GB RAM). Note: desktop and full tags available via images like ghcr.io/briq-cloud/sandbox:full or desktop (including Chromium, Playwright, VNC/MCP for screen). Sizes depend on quotas and image tag requirements (e.g., pico/micro have memory limits; node toolchain needs micro+; language/static/nginx need nano+). Disks: 2 GB volume at /work by default (up to 10 GB team total for hobby plan). Idle: Auto-sleeps after 1 hour unused; files persist and compute unbilled. Concurrency: 5 live sandboxes/services concurrently on Hobby tier. Max session: up to 24 hours for async execution.",
-          "ram": "2 GB (small default; ranges from 128 MB to 8 GB across pico to large)",
-          "disk": "2 GB /work volume (up to 10 GB team total)",
-          "gpu": "Not published",
-          "max_session": "24 hours for async execution",
+          "vcpu": "shared 1",
+          "ram": "2 GB",
+          "disk": "2 GB",
+          "gpu": "None",
+          "max_session": "24 hours",
           "max_session_minutes": 1440,
-          "concurrency": "5 live sandboxes/services concurrently",
+          "concurrency": "5 concurrent sandboxes",
           "concurrency_cap": 5,
-          "idle_behavior": "Auto-sleeps after 1 hour unused; files persist and compute unbilled",
-          "verified": "2026-12-19"
+          "idle_behavior": "Auto-sleeps after 1 hour unused",
+          "verified": "2026-12-20"
         }
       ],
-      "verified": "2026-12-19",
-      "docs_sha256": "fa03092658c34615",
+      "verified": "2026-12-20",
+      "docs_sha256": "0bc2ae6a867efc2e",
       "verified_method": "docs",
       "provider_kind": "turnkey_sandbox",
       "capabilities": [
@@ -2109,7 +2151,8 @@
         "browser_cdp",
         "computer_use",
         "mcp_server"
-      ]
+      ],
+      "unverified_streak": 0
     },
     {
       "name": "InstaBox",
@@ -2123,12 +2166,12 @@
       "card_required": true,
       "status": "active",
       "failure_streak": 0,
-      "notes": "Legacy 5-sandbox free allowance ended on December 1, 2026. Free tier is strictly limited to 1 running machine at once with 50 starts/hour and 100 GiB monthly egress.",
+      "notes": "Card on file is enforced for free workspaces via payment_method_required (HTTP 402). Early accounts' 5-sandbox free allowance ended on December 1, 2026.",
       "sandboxes": [
         {
           "name": "InstaBox Free Workspace",
           "cost": "$0",
-          "allowance": "1 running machine at once, 4 vCPU / 8 GiB RAM, 20 GiB persistent disk, 100 GiB egress/month, 50 starts/hour",
+          "allowance": "1 running machine, 4 vCPU / 8 GiB RAM, 20 GiB disk, 100 GiB egress/mo",
           "capabilities": [
             "compute",
             "browser",
@@ -2139,17 +2182,17 @@
           "vcpu": "4 vCPU",
           "ram": "8 GiB",
           "disk": "20 GiB persistent disk",
-          "gpu": "Not available",
+          "gpu": "None",
           "max_session": "120 to 480 minutes per run",
           "max_session_minutes": 480,
           "concurrency": "1 running machine, 32 concurrent exec requests",
           "concurrency_cap": 1,
           "idle_behavior": "30-minute idle auto-pause preserving /data disk",
-          "verified": "2026-12-15"
+          "verified": "2026-12-20"
         }
       ],
-      "verified": "2026-12-15",
-      "docs_sha256": "0b5fa18e098d1da9",
+      "verified": "2026-12-20",
+      "docs_sha256": "a0394780d22d6510",
       "verified_method": "docs",
       "provider_kind": "turnkey_sandbox",
       "capabilities": [
@@ -2165,10 +2208,11 @@
         "browser_cdp",
         "computer_use",
         "mcp_server"
-      ]
+      ],
+      "unverified_streak": 0
     },
     {
-      "name": "mobilenext-cli",
+      "name": "Mobile Next",
       "url": "https://mobilenext.ai",
       "docs_url": "https://mobilenext.ai",
       "free_type": "Monthly free",
@@ -2179,12 +2223,12 @@
       "card_required": false,
       "status": "active",
       "failure_streak": 0,
-      "notes": "Mac build sandboxes are paid-only and require contact with support. Adding a credit card converts the account to a pay-as-you-go Pro tier which permanently replaces the daily free allowance.",
+      "notes": "Integrates via remote MCP server for agentic device testing.",
       "sandboxes": [
         {
           "name": "Mobile Next Hobby Plan",
           "cost": "$0",
-          "allowance": "Monthly recurring device minutes (exact quota not specified, metered via billing API)",
+          "allowance": "Monthly recurring device minutes on real iOS and Android devices",
           "capabilities": [
             "compute",
             "gpu"
@@ -2193,17 +2237,17 @@
           "vcpu": "Not published",
           "ram": "Not published",
           "disk": "Not published",
-          "gpu": "Not published",
+          "gpu": "None",
           "max_session": "Not published",
           "max_session_minutes": null,
           "concurrency": "Not published",
           "concurrency_cap": null,
           "idle_behavior": "Not published",
-          "verified": "2026-12-19"
+          "verified": "2026-12-20"
         }
       ],
-      "verified": "2026-12-19",
-      "docs_sha256": "c98160fbac8a2e2f",
+      "verified": "2026-12-20",
+      "docs_sha256": "253b36cb03ebe806",
       "verified_method": "docs",
       "provider_kind": "turnkey_sandbox",
       "mcp_url": "https://app.mobilenext.ai/mcp",
@@ -2218,10 +2262,11 @@
         "browser_cdp",
         "computer_use",
         "mcp_server"
-      ]
+      ],
+      "unverified_streak": 0
     },
     {
-      "name": "go",
+      "name": "Runtime",
       "url": "https://withruntime.com/docs/go",
       "docs_url": "https://withruntime.com/docs/go",
       "free_type": "Time-limited trial",
@@ -2229,7 +2274,7 @@
       "sdk_languages": [
         "rest"
       ],
-      "card_required": false,
+      "card_required": true,
       "status": "active",
       "failure_streak": 0,
       "notes": "Outside the 88 eligible countries, adding a card immediately starts and charges the $25/month Pro plan. Sandboxes support snapshots, persistent volumes, and auto-wake on request.",
@@ -2237,7 +2282,7 @@
         {
           "name": "Runtime Standard Sandbox",
           "cost": "$0 for 7-day trial with $5.00 credit in 88 eligible countries, then $25/month",
-          "allowance": "$5.00 one-time usage credit over 7 days (7-day Pro trial)",
+          "allowance": "$5.00 one-time usage credit over 7 days",
           "capabilities": [
             "compute",
             "browser",
@@ -2245,20 +2290,20 @@
             "checkpoints"
           ],
           "isolation": "VM",
-          "vcpu": "Default 2 vCPUs (max 8 vCPUs per sandbox on Pro trial locator style config options available via API/SDK spec generation mapping to 1-8 GB per vCPU RAM rules respectively up to available capacities limits matching existing constraints where explicit references occur or defaulting to standard published profile terms safely mapped from upstream metadata docs). Default 2 vCPUs (max 8 vCPUs per sandbox on Pro trial specs standard format). Wait, keeping strict standard string matching original: Default 2 vCPUs (max 8 vCPUs per sandbox on Pro trial). Let's use exact from catalog entry: Default 2 vCPUs (max 8 vCPUs per sandbox on Pro trial). Or concise matching format safely preserved exactly as upstream description text provided above verbatim or cleaned cleanly structurally matching strict schema bounds without duplication risk variations or speculative values where unspecified: Default 2 vCPUs (max 8 vCPUs per sandbox on Pro trial)",
-          "ram": "Default 4 GB (configurable 1-8 GB per vCPU)",
-          "disk": "Default 16 GB (up to 8 GB per GB RAM)",
-          "gpu": "Not published",
+          "vcpu": "2 vCPUs default (up to 8 vCPU)",
+          "ram": "4 GB default (1-8 GB per vCPU)",
+          "disk": "16 GB default (up to 8 GB per GB RAM)",
+          "gpu": "None",
           "max_session": "No fixed max session timeout",
           "max_session_minutes": null,
           "concurrency": "128 vCPUs and 256 GB RAM total running capacity",
           "concurrency_cap": 128,
           "idle_behavior": "Auto-pauses after 60 seconds of inactivity by default",
-          "verified": "2026-12-19"
+          "verified": "2026-12-20"
         }
       ],
-      "verified": "2026-12-19",
-      "docs_sha256": "08c6f6b95025a6b1",
+      "verified": "2026-12-20",
+      "docs_sha256": "bb4fb2be91690483",
       "verified_method": "docs",
       "provider_kind": "turnkey_sandbox",
       "capabilities": [
@@ -2274,10 +2319,11 @@
         "browser_cdp",
         "computer_use",
         "mcp_server"
-      ]
+      ],
+      "unverified_streak": 0
     },
     {
-      "name": "eased-mcp",
+      "name": "Eased",
       "url": "https://eased.ai",
       "docs_url": "https://eased.ai",
       "free_type": "Promo free (limited time)",
@@ -2293,7 +2339,7 @@
         {
           "name": "Standard Linux Sandbox",
           "cost": "$0",
-          "allowance": "Not published",
+          "allowance": "See pricing",
           "capabilities": [
             "compute",
             "persistent_fs"
@@ -2303,17 +2349,17 @@
           "ram": "Not published",
           "disk": "Not published",
           "gpu": "None",
-          "max_session": "Not published",
-          "max_session_minutes": null,
+          "max_session": "1 hour",
+          "max_session_minutes": 60,
           "concurrency": "Not published",
           "concurrency_cap": null,
-          "idle_behavior": "Not published",
-          "verified": "2026-12-19"
+          "idle_behavior": "Auto-sleep / pause on idle",
+          "verified": "2026-12-20"
         },
         {
           "name": "Browser Sandbox",
           "cost": "$0",
-          "allowance": "Not published",
+          "allowance": "See pricing",
           "capabilities": [
             "compute",
             "browser",
@@ -2321,19 +2367,19 @@
           ],
           "isolation": "VM",
           "vcpu": "4 vCPU",
-          "ram": "Not published",
+          "ram": "4 GB",
           "disk": "Not published",
           "gpu": "None",
-          "max_session": "Not published",
-          "max_session_minutes": null,
+          "max_session": "1 hour",
+          "max_session_minutes": 60,
           "concurrency": "Not published",
           "concurrency_cap": null,
-          "idle_behavior": "Not published",
-          "verified": "2026-12-19"
+          "idle_behavior": "Auto-sleep / pause on idle",
+          "verified": "2026-12-20"
         }
       ],
-      "verified": "2026-12-19",
-      "docs_sha256": "0f19f9239a9dfda3",
+      "verified": "2026-12-20",
+      "docs_sha256": "4990073f7b7b832d",
       "verified_method": "docs",
       "provider_kind": "turnkey_sandbox",
       "capabilities": [
@@ -2348,10 +2394,11 @@
         "browser_cdp",
         "mcp_server"
       ],
-      "mcp_url": "https://github.com/easedai/eased-mcp"
+      "mcp_url": "https://github.com/easedai/eased-mcp",
+      "unverified_streak": 0
     },
     {
-      "name": "embody",
+      "name": "TestMu Embody",
       "url": "https://www.testmuai.com/embody/",
       "docs_url": "https://www.testmuai.com/embody/",
       "free_type": "Trial credits",
@@ -2362,7 +2409,7 @@
       "card_required": false,
       "status": "active",
       "failure_streak": 0,
-      "notes": "The free trial is a one-time 500-credit allowance. Paid plans (Starter, Builder, Team) range from $7 to $149/month and offer higher credit allowances, parallel sessions, and longer session durations.",
+      "notes": "Paid plans range from Starter $9/mo to Team $149/mo, billing machine time by the minute in credits.",
       "sandboxes": [
         {
           "name": "TestMu Embody Free Sandbox",
@@ -2386,10 +2433,10 @@
           "concurrency": "1",
           "concurrency_cap": 1,
           "idle_behavior": "Ends after 10 idle minutes",
-          "verified": "2026-12-19"
+          "verified": "2026-12-20"
         }
       ],
-      "verified": "2026-12-19",
+      "verified": "2026-12-20",
       "docs_sha256": "4493ad869ccdbd27",
       "verified_method": "docs",
       "provider_kind": "turnkey_sandbox",
@@ -2409,10 +2456,11 @@
         "browser_cdp",
         "computer_use",
         "mcp_server"
-      ]
+      ],
+      "unverified_streak": 0
     },
     {
-      "name": "nova-cloud-computer",
+      "name": "Nova Cloud Computer",
       "url": "https://nova-cloud-computer.vercel.app",
       "docs_url": "https://nova-cloud-computer.vercel.app",
       "free_type": "Time-limited trial",
@@ -2423,7 +2471,7 @@
       "card_required": false,
       "status": "active",
       "failure_streak": 0,
-      "notes": "Paid tiers include Plus ($7.49/month for 1.5x usage), Pro ($9.98/month for 2x usage), and a one-time $4.99 priority queue placement.",
+      "notes": "Paid upgrades include Plus ($7.49/mo) and Pro ($9.98/mo). Connects with BYOK for unlimited usage.",
       "sandboxes": [
         {
           "name": "Nova Cloud Computer Free Trial",
@@ -2437,17 +2485,17 @@
           "vcpu": "Not published",
           "ram": "Not published",
           "disk": "Not published",
-          "gpu": "Not published",
+          "gpu": "None",
           "max_session": "Not published",
           "max_session_minutes": null,
           "concurrency": "Not published",
           "concurrency_cap": null,
           "idle_behavior": "Not published",
-          "verified": "2026-12-19"
+          "verified": "2026-12-20"
         }
       ],
-      "verified": "2026-12-19",
-      "docs_sha256": "f7955c1cf3d7ddeb",
+      "verified": "2026-12-20",
+      "docs_sha256": "11cb5a0675899e3b",
       "verified_method": "docs",
       "provider_kind": "turnkey_sandbox",
       "capabilities": [
@@ -2458,7 +2506,8 @@
         "code_exec",
         "shell",
         "filesystem"
-      ]
+      ],
+      "unverified_streak": 0
     },
     {
       "name": "Tenki",
@@ -2472,11 +2521,11 @@
       "card_required": true,
       "status": "active",
       "failure_streak": 0,
-      "notes": "Adding a payment method triggers a $0 verification hold and enables auto-reload by default ($20 charge when balance drops below $5). Outbound network access is restricted to developer services until a paid credit purchase is made.",
+      "notes": "Tenki.dev has rebranded to Luxor Agent Cloud (luxor.ai). Payment method required to claim the $100 trial credit; auto-reload is enabled by default. Outbound network access is restricted until a paid top-up occurs.",
       "sandboxes": [
         {
           "name": "Luxor Starter Sandbox",
-          "cost": "$0 base plan, paid per second from credits",
+          "cost": "$0 base plan, paid per second from trial credits",
           "allowance": "$100 one-time credit with payment method",
           "capabilities": [
             "compute",
@@ -2484,21 +2533,21 @@
             "persistent_fs",
             "checkpoints"
           ],
-          "isolation": "Firecracker",
+          "isolation": "VM",
           "vcpu": "2 vCPU (scalable up to 16 vCPU)",
           "ram": "4 GiB (scalable up to 64 GiB)",
           "disk": "5 GiB free root disk (up to 100 GiB)",
           "gpu": "Not supported",
-          "max_session": "24 hours per session (extendable)",
+          "max_session": "24 hours per session",
           "max_session_minutes": 1440,
           "concurrency": "250 vCPUs, 500 GiB RAM workspace limit",
           "concurrency_cap": 250,
           "idle_behavior": "Paused when lifetime expires, billing stops immediately",
-          "verified": "2026-12-19"
+          "verified": "2026-12-20"
         }
       ],
-      "verified": "2026-12-19",
-      "docs_sha256": "7af74d3a35548e4d",
+      "verified": "2026-12-20",
+      "docs_sha256": "44b46f59519ce749",
       "verified_method": "docs",
       "provider_kind": "turnkey_sandbox",
       "capabilities": [
@@ -2513,7 +2562,8 @@
         "filesystem",
         "browser_cdp",
         "computer_use"
-      ]
+      ],
+      "unverified_streak": 0
     }
   ],
   "ga_measurement_id": "G-QT6F2KRZ15",

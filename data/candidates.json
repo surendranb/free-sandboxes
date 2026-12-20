@@ -350,5 +350,15 @@
     "status": "rejected",
     "evaluated_on": "2026-12-19",
     "summary": "ComputeSDK acts as a router for agent sandboxes and GitHub Actions across various providers, billing from minute one with no free credits or allowances listed on their pricing page."
+  },
+  {
+    "name": "build-my-software-factory",
+    "url": "https://buildsoftwarefactory.com",
+    "docs_url": "https://buildsoftwarefactory.com",
+    "source": "github_search",
+    "discovered_on": "2026-12-20",
+    "status": "rejected",
+    "evaluated_on": "2026-12-20",
+    "summary": "Decision gate rejected $0 free eligibility (p_free=0.449272547381593, p_cloud=0.0597825904672554)."
   }
 ]
