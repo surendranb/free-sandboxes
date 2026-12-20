@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import copy
 from datetime import date, datetime, timezone
 import json
 import os
@@ -13,8 +14,10 @@ import time
 import uuid
 
 from core.catalog_schema import enrich_catalog_types
+from core.contracts import sanitize_catalog
 from core.discover import discover_candidates
 from core.evaluate import audit_catalog_quality, evaluate_all
+from core.judge import judge_night, update_verification_streaks
 from core.model import MODEL_CASCADE, get_api_key
 from core.slack import notify_job_completed, notify_job_failed, notify_job_started
 from core.telemetry import tracer
@@ -95,6 +98,8 @@ def main() -> None:
     trace_id = tracer.start_trace("freesandboxes.run", run_id=run_id, entry_point=entry_point)
 
     catalog = load_catalog()
+    # Last night's catalog, kept untouched: the judge compares tonight's result with it.
+    previous_catalog = copy.deepcopy(catalog)
     initial_prov_count = len(catalog.get("providers", []))
     flags = " ".join(sys.argv[1:])
     print(f"=== FreeSandboxes 3-Stage Engine (run_id={run_id}, entry={entry_point}, catalog={initial_prov_count} providers) ===")
@@ -146,6 +151,38 @@ def main() -> None:
             for q in quality_issues[:15]:
                 print(f"  - {q}")
 
+        night = None
+        if args.apply and run_evaluate:
+            today = date.today().isoformat()
+            # A stored value that still breaks the contract after tonight's read
+            # is replaced by the placeholder: it is not published again.
+            cleaned = sanitize_catalog(catalog)
+            for line in cleaned[:20]:
+                print(f"  [contract] cleaned {line[:140]}")
+            newly_stale = update_verification_streaks(catalog, results)
+            for name in newly_stale:
+                print(f"  [stale] {name}: not verified for several nights in a row")
+            night = judge_night(previous_catalog, catalog, results, today=today)
+            night["cleaned_fields"] = len(cleaned)
+            night["newly_stale"] = newly_stale
+            m = night["metrics"]
+            print(
+                f"\nNight verdict: {night['verdict'].upper()} · coverage {m['coverage_48h']:.0%} "
+                f"({m['providers_verified_48h']}/{m['providers_active']} active providers verified in 48h) · "
+                f"inconclusive {m['inconclusive']} · browser {m['browser_ok']}/{m['browser_attempts']} · "
+                f"oldest active row {m['oldest_active_verified']}"
+            )
+            for w in night["warnings"]:
+                print(f"::warning::{w}")
+            if night["verdict"] == "failed":
+                for b in night["blocking"]:
+                    print(f"::error::{b}")
+                # Keep last night's catalog: nothing is written.
+                raise RuntimeError(
+                    "Night failed the data checks; last night's catalog is kept. "
+                    + " | ".join(night["blocking"][:4])
+                )
+
         if args.apply and (run_evaluate or run_discover):
             active_dates = [
                 p.get("verified", "")
@@ -170,6 +207,7 @@ def main() -> None:
                     "promoted": len(promoted),
                     "routes": _summarize_routes(results),
                     "contradictions": contradictions,
+                    "night": night,
                     "results": results,
                 }
                 save_json_atomic(SUMMARY_PATH, summary)

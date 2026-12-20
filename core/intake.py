@@ -32,6 +32,8 @@ ANTIGRAVITY_AGENT = "antigravity-preview-09-2026"
 MAX_TOTAL_TOKENS = 80000
 MAX_DOCS_CHARS = 120000
 _CHROME_SEMAPHORE = threading.Semaphore(2)
+CHROME_ATTEMPTS = 2
+CHROME_RETRYABLE = {"AGENT_TIMEOUT", "AGENT_INCOMPLETE", "AGENT_FAILED", "TIMEOUT", "AGENT_INIT_ERROR"}
 
 FEED_ENDPOINTS: Dict[str, str] = {}
 API_ENDPOINTS: Dict[str, str] = {}
@@ -373,9 +375,18 @@ def fetch_web_route_antigravity(
     gemini_key: Optional[str],
     timeout: int = 360,
 ) -> Dict[str, Any]:
-    """Route 3 (Website): Run Cloud Antigravity Client (real Chrome) with bounded concurrency."""
-    with _CHROME_SEMAPHORE:
-        return _run_antigravity_chrome(provider, gemini_key=gemini_key, timeout=timeout)
+    """Route 3 (Website): Run Cloud Antigravity Client (real Chrome) with bounded concurrency.
+
+    One retry is allowed after a timeout or a failed or incomplete run.
+    """
+    obs: Dict[str, Any] = {}
+    for attempt in range(CHROME_ATTEMPTS):
+        with _CHROME_SEMAPHORE:
+            obs = _run_antigravity_chrome(provider, gemini_key=gemini_key, timeout=timeout)
+        obs.setdefault("agent_meta", {})["attempts"] = attempt + 1
+        if obs.get("ok") or obs.get("error_code") not in CHROME_RETRYABLE:
+            break
+    return obs
 
 
 def _run_antigravity_chrome(
