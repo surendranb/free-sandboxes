@@ -339,5 +339,43 @@ class ApiBudgets(unittest.TestCase):
             self.assertEqual(limits._limits_for("agent")["tpm"], 100000)
 
 
+
+class FormerAddressesRedirect(unittest.TestCase):
+    """20 Dec: /providers/go/ returned 404 after the engine renamed "go" to "Runtime"."""
+
+    def test_rename_keeps_the_former_name(self):
+        from core.evaluate import remember_former_name
+        p = {"name": "Runtime"}
+        remember_former_name(p, "go")
+        remember_former_name(p, "go")
+        remember_former_name(p, "Runtime")
+        self.assertEqual(p["former_names"], ["go"])
+
+    def test_retired_duplicate_hands_its_names_to_the_kept_entry(self):
+        from core.evaluate import retire_duplicates
+        cat = {"providers": [
+            {"name": "Tenki", "status": "active"},
+            {"name": "tenki", "status": "active", "former_names": ["tenki-sdk-python"]},
+        ]}
+        self.assertTrue(retire_duplicates(cat))
+        self.assertEqual(cat["providers"][0]["former_names"], ["tenki", "tenki-sdk-python"])
+        self.assertTrue(cat["providers"][1]["dead"])
+
+    def test_build_redirects_former_addresses(self):
+        from unittest import mock
+        import build
+        rows = [
+            {"name": "Runtime", "status": "active", "former_names": ["go", "Runtime"]},
+            {"name": "briq", "status": "active", "former_names": ["Runtime"]},
+        ]
+        with mock.patch.object(build, "ROWS", rows):
+            out = build.build_redirects()
+        self.assertIn("/providers/go/ /providers/runtime/ 301", out)
+        self.assertIn("/providers/go/index.md /providers/runtime/index.md 301", out)
+        self.assertIn("/data/go.json /data/runtime.json 301", out)
+        # An address that a listed provider uses is never redirected away.
+        self.assertNotIn("/providers/runtime/ /providers/briq/", out)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

@@ -1678,6 +1678,32 @@ Subscribe via POST `{WEBSITE}/api/subscribe` with `{{"email": "you@example.com"}
     (news_dir / "index.md").write_text(md_out)
 
 
+def build_redirects() -> str:
+    """Permanent redirects from every former provider address to the current one.
+
+    A provider page address comes from the provider name. When the engine
+    renames a provider, the old address must keep working for people, search
+    engines and agents that hold it.
+    """
+    live = {slug(p["name"]) for p in ROWS}
+    lines: list[str] = []
+    seen: set[str] = set()
+    for p in active_providers():
+        new = slug(p["name"])
+        for old_name in p.get("former_names") or []:
+            old = slug(str(old_name))
+            if not old or old == new or old in live or old in seen:
+                continue
+            seen.add(old)
+            lines += [
+                f"/providers/{old} /providers/{new}/ 301",
+                f"/providers/{old}/ /providers/{new}/ 301",
+                f"/providers/{old}/index.md /providers/{new}/index.md 301",
+                f"/data/{old}.json /data/{new}.json 301",
+            ]
+    return "\n".join(lines) + ("\n" if lines else "")
+
+
 def build_readme() -> str:
     act = active_providers()
     lines = [
@@ -1803,6 +1829,7 @@ def main() -> None:
         + f"# LLMs: {WEBSITE}/llms.txt\n"
         + f"Sitemap: {WEBSITE}/sitemap.xml\n"
     )
+    (DIST / "_redirects").write_text(build_redirects())
     (DIST / "_headers").write_text(
         f"""/*
   X-Data-Version: {DATA_VERSION}

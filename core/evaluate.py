@@ -439,6 +439,7 @@ def apply_write_gate(
         and new_name != provider.get("name")
     ):
         outcome["renamed_from"] = provider.get("name", "")
+        remember_former_name(provider, provider.get("name", ""))
         provider["name"] = new_name
 
     if verdict.get("provider_kind"):
@@ -644,13 +645,30 @@ def evaluate_entity(
     }
 
 
+def remember_former_name(provider: dict, old_name: Any) -> None:
+    """Keep every name a provider was published under.
+
+    The page address comes from the name. The build redirects each former
+    address to the current one. Seen on 20 Dec: the engine renamed "go" to
+    "Runtime" and crawlers got 404 on /providers/go/.
+    """
+    old_name = str(old_name or "").strip()
+    if not old_name or old_name == provider.get("name"):
+        return
+    names = provider.setdefault("former_names", [])
+    if old_name not in names:
+        names.append(old_name)
+
+
 def retire_duplicates(catalog_data: dict) -> List[str]:
     """Two live entries for one provider: keep the first, retire the later one.
 
     Seen on 19 Dec: "Tenki" and "tenki-sdk-python" were both listed.
+    The kept entry takes over the names of the retired one, so the retired
+    address redirects to it.
     """
     retired: List[str] = []
-    first: Dict[str, str] = {}
+    first: Dict[str, dict] = {}
     for p in catalog_data.get("providers", []):
         if p.get("dead") or p.get("status") == "deprecated":
             continue
@@ -658,13 +676,16 @@ def retire_duplicates(catalog_data: dict) -> List[str]:
         if not k:
             continue
         if k in first:
+            keep = first[k]
+            for old in [p.get("name")] + list(p.get("former_names") or []):
+                remember_former_name(keep, old)
             p["status"] = "deprecated"
             p["dead"] = True
-            p["status_reason"] = f"Duplicate of {first[k]}."
+            p["status_reason"] = f"Duplicate of {keep.get('name', '')}."
             p["name"] = f"{p['name']} (duplicate entry)"
-            retired.append(f"{p['name']} -> duplicate of {first[k]}")
+            retired.append(f"{p['name']} -> duplicate of {keep.get('name', '')}")
         else:
-            first[k] = p.get("name", "")
+            first[k] = p
     return retired
 
 

@@ -1921,7 +1921,10 @@
         "shell",
         "filesystem"
       ],
-      "unverified_streak": 0
+      "unverified_streak": 0,
+      "former_names": [
+        "cloudroom"
+      ]
     },
     {
       "name": "Tenki Sandbox",
@@ -1971,7 +1974,10 @@
         "shell",
         "filesystem"
       ],
-      "unverified_streak": 0
+      "unverified_streak": 0,
+      "former_names": [
+        "tenki-sdk-python"
+      ]
     },
     {
       "name": "Momentic",
@@ -2047,7 +2053,10 @@
         "computer_use",
         "mcp_server"
       ],
-      "unverified_streak": 0
+      "unverified_streak": 0,
+      "former_names": [
+        "Momentic (YC W24)"
+      ]
     },
     {
       "name": "Trunchbull",
@@ -2095,7 +2104,10 @@
         "shell",
         "filesystem"
       ],
-      "unverified_streak": 0
+      "unverified_streak": 0,
+      "former_names": [
+        "Trunchbull, run real models against any benchmark in your br"
+      ]
     },
     {
       "name": "briq",
@@ -2152,7 +2164,10 @@
         "computer_use",
         "mcp_server"
       ],
-      "unverified_streak": 0
+      "unverified_streak": 0,
+      "former_names": [
+        "sandbox"
+      ]
     },
     {
       "name": "InstaBox",
@@ -2263,7 +2278,10 @@
         "computer_use",
         "mcp_server"
       ],
-      "unverified_streak": 0
+      "unverified_streak": 0,
+      "former_names": [
+        "mobilenext-cli"
+      ]
     },
     {
       "name": "Runtime",
@@ -2320,7 +2338,10 @@
         "computer_use",
         "mcp_server"
       ],
-      "unverified_streak": 0
+      "unverified_streak": 0,
+      "former_names": [
+        "go"
+      ]
     },
     {
       "name": "Eased",
@@ -2395,7 +2416,10 @@
         "mcp_server"
       ],
       "mcp_url": "https://github.com/easedai/eased-mcp",
-      "unverified_streak": 0
+      "unverified_streak": 0,
+      "former_names": [
+        "eased-mcp"
+      ]
     },
     {
       "name": "TestMu Embody",
@@ -2457,7 +2481,10 @@
         "computer_use",
         "mcp_server"
       ],
-      "unverified_streak": 0
+      "unverified_streak": 0,
+      "former_names": [
+        "embody"
+      ]
     },
     {
       "name": "Nova Cloud Computer",
@@ -2507,7 +2534,10 @@
         "shell",
         "filesystem"
       ],
-      "unverified_streak": 0
+      "unverified_streak": 0,
+      "former_names": [
+        "nova-cloud-computer"
+      ]
     },
     {
       "name": "Tenki",
