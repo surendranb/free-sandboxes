@@ -18,6 +18,7 @@ from core.contracts import sanitize_catalog
 from core.discover import discover_candidates
 from core.evaluate import audit_catalog_quality, evaluate_all
 from core.judge import judge_night, update_verification_streaks
+from core.limits import usage_snapshot
 from core.model import MODEL_CASCADE, get_api_key
 from core.slack import notify_job_completed, notify_job_failed, notify_job_started
 from core.telemetry import tracer
@@ -164,6 +165,13 @@ def main() -> None:
                 print(f"  [stale] {name}: not verified for several nights in a row")
             night = judge_night(previous_catalog, catalog, results, today=today)
             night["cleaned_fields"] = len(cleaned)
+            night["api_budgets"] = usage_snapshot()
+            for bname, b in night["api_budgets"].items():
+                print(
+                    f"  [budget] {bname}: {b['requests']} requests, {b['tokens']:,} tokens, "
+                    f"peak {b['peak_tokens_per_minute']:,}/min of {b['limits']['tpm']:,}, "
+                    f"waited {b['waited_s']}s, throttled by API {b['throttled_by_api']}x"
+                )
             night["newly_stale"] = newly_stale
             m = night["metrics"]
             print(

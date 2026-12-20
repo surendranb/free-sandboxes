@@ -2,6 +2,10 @@
 
 from __future__ import annotations
 
+import os
+# These tests mock the network: lift the API budgets so they do not wait on real minutes.
+os.environ.setdefault("ENGINE_LIMITS", '{"text": {"rpm": 100000, "tpm": 1000000000, "rpd": 1000000}, "decision": {"rpm": 100000, "tpm": 1000000000, "rpd": 1000000}, "agent": {"rpm": 100000, "tpm": 1000000000, "rpd": 1000000}}')
+
 import json
 from pathlib import Path
 import tempfile

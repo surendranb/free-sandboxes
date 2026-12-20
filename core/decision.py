@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from core.limits import BudgetExhausted, estimate_tokens, get_budget, order_by_room
+
 import json
 import random
 import threading
@@ -13,6 +15,7 @@ import urllib.request
 from core.model import get_api_key
 
 DECISION_MODEL = "gemini-decision-1"
+DECISION_MODELS = [DECISION_MODEL, "gemini-decision-2"]
 DECISIONS_URL = "https://generativelanguage.googleapis.com/v1beta/decisions"
 _DEC_LOCK = threading.Lock()
 _NEXT_DEC_AT = 0.0
@@ -46,14 +49,20 @@ def query_decisions(
     if not api_key or not input_text.strip() or not isinstance(questions, dict) or not questions:
         return None
 
-    payload = json.dumps({
-        "model": DECISION_MODEL,
-        "input": input_text[:60000],
-        "questions": questions,
-    }).encode("utf-8")
-
+    est_tokens = estimate_tokens(input_text[:60000]) + estimate_tokens(json.dumps(questions))
     for attempt in range(3):
-        _dec_pace_wait()
+        # Each decision model has its own quota: use the one with room now.
+        dec_model = order_by_room("decision", DECISION_MODELS, est_tokens)[attempt % len(DECISION_MODELS)]
+        budget = get_budget("decision", dec_model)
+        payload = json.dumps({
+            "model": dec_model,
+            "input": input_text[:60000],
+            "questions": questions,
+        }).encode("utf-8")
+        try:
+            budget.acquire(est_tokens)
+        except BudgetExhausted:
+            continue
         req = urllib.request.Request(
             f"{DECISIONS_URL}?key={api_key}",
             data=payload,
@@ -62,10 +71,12 @@ def query_decisions(
         )
         try:
             with urllib.request.urlopen(req, timeout=timeout) as r:
-                return json.load(r)
+                res = json.load(r)
+            budget.add_tokens(int((res.get("usage") or {}).get("total_tokens") or 0) - est_tokens)
+            return res
         except urllib.error.HTTPError as e:
             if e.code in (429, 500, 502, 503, 504) and attempt < 2:
-                time.sleep((2 ** (attempt + 1)) + random.uniform(0.3, 1.0))
+                budget.cooldown((2 ** (attempt + 2)) + random.uniform(0.3, 1.0))
                 continue
             return None
         except Exception:
