@@ -2,7 +2,7 @@
 
 > Free hosted cloud sandboxes you can build and run agents with: grab an API key or CLI login and spin up microVMs, containers, GPUs, or headless browsers for $0. Self-hosted runtimes and pay-from-minute-one sandboxes are excluded.
 
-Verified `2026-12-20` · `41` active providers · `56` active runtimes.
+Verified `2026-12-21` · `41` active providers · `56` active runtimes.
 
 | Provider | Free type | Capabilities | Isolation | Headline allowance | Max session | Concurrency | Card? |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -17,33 +17,33 @@ Verified `2026-12-20` · `41` active providers · `56` active runtimes.
 | [Daytona](https://www.daytona.io/pricing) | Trial credits | compute, gpu, persistent_fs, checkpoints | Container | $200 in free compute | Not published | Not published | No card |
 | [Blaxel](https://blaxel.ai/pricing) | Trial credits | compute, persistent_fs, checkpoints | Firecracker | Up to $200 in free trial credits | Multiple days | 10 concurrent (Tier 0) | No card |
 | [E2B](https://e2b.dev/pricing) | Trial credits | compute, browser, persistent_fs, checkpoints | Firecracker | $100 one-time credit | 1 hour | 10 concurrent | No card |
-| [Fly.io Sprites](https://sprites.dev) | Trial credits | compute, persistent_fs, checkpoints | Firecracker | $1 trial credit / $5 usage per month | Not published | 3 Sprites per organization on Free plan | No card |
+| [Fly.io Sprites](https://sprites.dev) | Monthly free | compute, persistent_fs, checkpoints | Firecracker | $1 trial credit / $5 usage per month | Not published | 3 Sprites per organization on Free plan | No card |
 | [Steel](https://steel.dev/pricing) | Trial credits | compute, browser, persistent_fs | Managed Browser | $30 one-time credits | 15 minutes | 10 | No card |
 | [Browserbase](https://www.browserbase.com/pricing) | Monthly free | compute, browser | Managed Browser | 1 browser hour | 15 minutes | 3 | No card |
 | [Anchor Browser](https://anchorbrowser.io/pricing) | Monthly free | compute, browser | VM | 5 credits/month | Not published | Up to 5 | No card |
 | [Browserless](https://www.browserless.io/pricing) | Monthly free | browser | Managed Browser | 1,000 units/mo | 2 min | 2 concurrent | No card |
 | [Kernel](https://www.onkernel.com/pricing) | Monthly free | compute, browser, persistent_fs, checkpoints | VM | $5 credit/mo | 259200 seconds | 5 concurrent | No card |
 | [AWS](https://aws.amazon.com/free/) | Trial credits | compute, browser, persistent_fs | Firecracker | 1M requests + 400,000 GB-sec/mo forever | 15 min | 1000 | Card required |
-| [Microsoft Azure](https://azure.microsoft.com/en-us/free/) | Monthly free | compute | Container | 180,000 vCPU-sec + 360,000 GiB-sec + 2M requests/mo | Not published | Not published | Card required |
+| [Microsoft Azure](https://azure.microsoft.com/en-us/free/) | Trial credits | compute | Container | 180,000 vCPU-sec + 360,000 GiB-sec + 2M requests/mo | Not published | Not published | Card required |
 | [Cloudflare Workers](https://developers.cloudflare.com/workers/platform/pricing/) | Monthly free | compute, persistent_fs | V8 Isolate | 100,000 requests/day, 10ms CPU time per invocation, 128MB RAM, 1GB Workers KV stored data | Not published | Not published | No card |
 | [Oracle Cloud (OCI)](https://www.oracle.com/cloud/free/) | Monthly free | compute, persistent_fs | VM | 1,500 OCPU hours and 9,000 GB hours per month | Always-on | Up to 2 VMs | Card required |
 | [DigitalOcean](https://www.digitalocean.com/pricing) | Trial credits | compute, browser, gpu, persistent_fs, checkpoints | Firecracker | $5 promotional credit valid 90 days | 744 hours per month | Up to 100 concurrent sessions | Card required |
 | [Linode (Akamai)](https://www.linode.com/pricing/) | Trial credits | compute, gpu, persistent_fs, checkpoints | KVM | $100 promotional credit valid for 60 days | 60 days trial window | Account quota | Card required |
 | [Vultr](https://www.vultr.com/pricing/) | Trial credits | compute, gpu, persistent_fs | KVM | 1 instance (1 vCPU / 512 MB RAM / 10 GB SSD / 2 TB bandwidth) | Not published | Not published | Card required |
 | [Droneship](https://droneship.run/) | Monthly free | compute, persistent_fs | gVisor | 30 sandbox hours a month | 8 hour cap | up to 5 at once | No card |
-| [Boat](https://boat.dev) | Time-limited trial | compute, browser, persistent_fs, checkpoints | VM | 25 compute hours | 2 hours | 100 | Card required |
+| [Boat](https://boat.dev) | Time-limited trial | compute, browser, persistent_fs, checkpoints | VM | 25 compute hours | 2 hours | 2 | Card required |
 | [Offstage](https://offstage.cloud/) | Trial credits | compute, macos, persistent_fs, checkpoints | VM | Sign-up free trial credit grant | 24 h | 4 active per team | No card |
-| [CreateOS](https://createos.dev) | Monthly free | compute, browser, persistent_fs, checkpoints | Firecracker | 500 free credits upon signup | 2 to 1440 minutes | 1 concurrent sandbox | No card |
+| [CreateOS](https://createos.dev) | Trial credits | compute, browser, persistent_fs, checkpoints | Firecracker | 500 free credits | 2 to 1440 minutes | 1 concurrent sandbox | No card |
 | [Padar.ai](https://www.padar.ai/) | Time-limited trial | compute, persistent_fs | VM | 16 GB RAM on Padar cloud for one month | Not published | Not published | No card |
 | [Cloudroom](https://www.cloudroom.dev) | Trial credits | compute, persistent_fs, checkpoints | Container | 1,000 one-time Cloud Credits and 10 Cloud threads included | Not published | 10 Cloud threads | No card |
 | [Tenki Sandbox](https://tenki.cloud/docs/sandbox/sdk) | Trial credits | compute, persistent_fs | VM | $100 one-time credit upon adding a payment method | Not published | Up to 250 vCPUs | Card required |
-| [Momentic](https://momentic.ai/) | Monthly free | compute, browser, gpu, macos | Managed Browser | $50/month free credit | Not published | 5 concurrent browsers | No card |
+| [Momentic](https://momentic.ai/) | Monthly free | compute, browser, gpu | Managed Browser | $50/month free credit | Not published | 5 concurrent browsers | No card |
 | [Trunchbull](https://trunchbull.dev) | Monthly free | compute | Container | 1 managed sandbox hour per month and 1,000 run cases per month | 23 hours | 1 concurrent managed sandbox | No card |
 | [briq](https://briq.cloud/docs/sandbox) | Trial credits | compute, browser, persistent_fs, checkpoints | Firecracker | €10 one-time starter credits | 24 hours | 5 concurrent sandboxes | No card |
-| [InstaBox](https://instabox.dev) | Monthly free | compute, browser, persistent_fs, checkpoints | Firecracker | 1 running machine, 4 vCPU / 8 GiB RAM, 20 GiB disk, 100 GiB egress/mo | 120 to 480 minutes per run | 1 running machine, 32 concurrent exec requests | Card required |
+| [InstaBox](https://instabox.dev) | Monthly free | compute, browser, persistent_fs, checkpoints | KVM | 1 running machine, 4 vCPU / 8 GiB RAM, 20 GiB disk, 100 GiB egress/mo | 120 to 480 minutes per run | 1 running machine, 32 concurrent exec requests | No card |
 | [Mobile Next](https://mobilenext.ai) | Monthly free | compute, gpu | VM | Monthly recurring device minutes on real iOS and Android devices | Not published | Not published | No card |
-| [Runtime](https://withruntime.com/docs/go) | Time-limited trial | compute, browser, persistent_fs, checkpoints | VM | $5.00 one-time usage credit over 7 days | No fixed max session timeout | 128 vCPUs and 256 GB RAM total running capacity | Card required |
-| [Eased](https://eased.ai) | Promo free (limited time) | compute, browser, persistent_fs | VM | See pricing | 1 hour | Not published | No card |
+| [Runtime](https://withruntime.com/docs/go) | Time-limited trial | compute, browser, persistent_fs, checkpoints | VM | $5.00 usage credit over 7 days | No fixed max session timeout | 128 vCPUs and 256 GB RAM capacity | Card required |
+| [Eased](https://eased.ai) | Promo free (limited time) | compute, browser, persistent_fs | VM | Early access open sign-up with no paid plans yet | 1 hour | Not published | No card |
 | [TestMu Embody](https://www.testmuai.com/embody/) | Trial credits | compute, browser, gpu, macos, persistent_fs, checkpoints | VM | 500 credits once (60-minute trial), no card required | 30 minutes | 1 | No card |
 | [Nova Cloud Computer](https://nova-cloud-computer.vercel.app) | Time-limited trial | compute, persistent_fs | Container | 14 days at 1x daily usage | Not published | Not published | No card |
 | [Tenki](https://tenki.dev) | Trial credits | compute, browser, persistent_fs, checkpoints | VM | $100 one-time credit with payment method | 24 hours per session | 250 vCPUs, 500 GiB RAM workspace limit | Card required |

@@ -1,15 +1,17 @@
 {
-  "run_id": "a9fe7f422081",
-  "timestamp": "2026-12-20T05:10:14.780042+00:00",
-  "entry_point": "manual_route",
+  "run_id": "4ce7ce48310a",
+  "timestamp": "2026-12-21T11:50:40.854626+00:00",
+  "entry_point": "nightly_ci",
   "model_cascade": [
     "gemini-3.5-flash-lite",
     "gemini-3.1-flash-lite",
+    "gemma-4-26b-a4b-it",
+    "gemma-4-31b-it",
     "gemini-3.6-flash",
     "gemini-2.5-flash"
   ],
-  "audited": 5,
-  "active": 5,
+  "audited": 41,
+  "active": 41,
   "changed": 0,
   "deprecated": 0,
   "inconclusive": 0,
@@ -17,8 +19,8 @@
   "promoted": 0,
   "routes": {
     "web": {
-      "audited": 5,
-      "active": 5,
+      "audited": 41,
+      "active": 41,
       "changed": 0,
       "deprecated": 0,
       "inconclusive": 0
@@ -33,19 +35,127 @@
       "providers_active": 41,
       "providers_verified_48h": 41,
       "coverage_48h": 1.0,
-      "oldest_active_verified": "2026-12-19",
-      "oldest_active_age_days": 1,
-      "audited": 5,
+      "oldest_active_verified": "2026-12-21",
+      "oldest_active_age_days": 0,
+      "audited": 41,
       "inconclusive": 0,
       "inconclusive_providers": [],
-      "browser_attempts": 0,
-      "browser_ok": 0,
+      "browser_attempts": 14,
+      "browser_ok": 14,
       "stale_providers": [],
-      "renamed": [
-        "briq"
-      ]
+      "renamed": []
     },
     "cleaned_fields": 0,
+    "api_budgets": {
+      "agent": {
+        "limits": {
+          "rpm": 54,
+          "tpm": 90000,
+          "rpd": 100
+        },
+        "requests": 22,
+        "tokens": 3083759,
+        "peak_tokens_per_minute": 241761,
+        "waited_s": 74.6,
+        "throttled_by_api": 0
+      },
+      "decision:gemini-decision-1": {
+        "limits": {
+          "rpm": 180,
+          "tpm": 45000,
+          "rpd": 10000
+        },
+        "requests": 60,
+        "tokens": 320099,
+        "peak_tokens_per_minute": 47761,
+        "waited_s": 1059.7,
+        "throttled_by_api": 0
+      },
+      "decision:gemini-decision-2": {
+        "limits": {
+          "rpm": 180,
+          "tpm": 45000,
+          "rpd": 10000
+        },
+        "requests": 15,
+        "tokens": 154742,
+        "peak_tokens_per_minute": 45051,
+        "waited_s": 18.9,
+        "throttled_by_api": 8
+      },
+      "gemma:gemma-4-26b-a4b-it": {
+        "limits": {
+          "rpm": 27,
+          "tpm": 14400,
+          "rpd": 14400
+        },
+        "requests": 0,
+        "tokens": 0,
+        "peak_tokens_per_minute": 0,
+        "waited_s": 0.0,
+        "throttled_by_api": 0
+      },
+      "gemma:gemma-4-31b-it": {
+        "limits": {
+          "rpm": 27,
+          "tpm": 14400,
+          "rpd": 14400
+        },
+        "requests": 0,
+        "tokens": 0,
+        "peak_tokens_per_minute": 0,
+        "waited_s": 0.0,
+        "throttled_by_api": 0
+      },
+      "text:gemini-2.5-flash": {
+        "limits": {
+          "rpm": 13,
+          "tpm": 225000,
+          "rpd": 500
+        },
+        "requests": 0,
+        "tokens": 0,
+        "peak_tokens_per_minute": 0,
+        "waited_s": 0.0,
+        "throttled_by_api": 0
+      },
+      "text:gemini-3.1-flash-lite": {
+        "limits": {
+          "rpm": 13,
+          "tpm": 225000,
+          "rpd": 500
+        },
+        "requests": 0,
+        "tokens": 0,
+        "peak_tokens_per_minute": 0,
+        "waited_s": 0.0,
+        "throttled_by_api": 0
+      },
+      "text:gemini-3.5-flash-lite": {
+        "limits": {
+          "rpm": 13,
+          "tpm": 225000,
+          "rpd": 500
+        },
+        "requests": 34,
+        "tokens": 291151,
+        "peak_tokens_per_minute": 82840,
+        "waited_s": 0.0,
+        "throttled_by_api": 2
+      },
+      "text:gemini-3.6-flash": {
+        "limits": {
+          "rpm": 13,
+          "tpm": 225000,
+          "rpd": 500
+        },
+        "requests": 0,
+        "tokens": 0,
+        "peak_tokens_per_minute": 0,
+        "waited_s": 0.0,
+        "throttled_by_api": 0
+      }
+    },
     "newly_stale": []
   },
   "results": [
@@ -57,7 +167,7 @@
       "status": "active",
       "is_free_active": true,
       "summary": "Live docs hash unchanged; verified active with zero generative calls.",
-      "duration_s": 1.62,
+      "duration_s": 0.62,
       "write_applied": true,
       "review_required": false,
       "review_reason": "",
@@ -66,14 +176,14 @@
       "renamed_from": ""
     },
     {
-      "provider": "Vercel Sandbox",
+      "provider": "Freestyle",
       "route": "web",
       "acquisition_mode": "llms_md:hash_match",
       "ok": true,
       "status": "active",
       "is_free_active": true,
       "summary": "Live docs hash unchanged; verified active with zero generative calls.",
-      "duration_s": 4.67,
+      "duration_s": 1.18,
       "write_applied": true,
       "review_required": false,
       "review_reason": "",
@@ -82,34 +192,46 @@
       "renamed_from": ""
     },
     {
-      "provider": "briq",
-      "route": "web",
-      "acquisition_mode": "llms_md",
-      "ok": true,
-      "status": "active",
-      "is_free_active": true,
-      "summary": "briq provides secure Firecracker-isolated sandboxes with a €10 one-time starter credit on the Hobby plan. Sandboxes support up to 24 hours per session, persistent file volumes, and auto-sleep after 1 hour of inactivity.",
-      "duration_s": 7.82,
-      "error_code": null,
-      "agent_meta": {
-        "acquisition_mode": "llms_md"
-      },
-      "write_applied": true,
-      "review_required": false,
-      "review_reason": "",
-      "sandboxes_before": 1,
-      "sandboxes_after": 1,
-      "renamed_from": "sandbox"
-    },
-    {
-      "provider": "Tenki Sandbox",
+      "provider": "Upstash Box",
       "route": "web",
       "acquisition_mode": "llms_md:hash_match",
       "ok": true,
       "status": "active",
       "is_free_active": true,
       "summary": "Live docs hash unchanged; verified active with zero generative calls.",
-      "duration_s": 8.63,
+      "duration_s": 1.56,
+      "write_applied": true,
+      "review_required": false,
+      "review_reason": "",
+      "sandboxes_before": 1,
+      "sandboxes_after": 1,
+      "renamed_from": ""
+    },
+    {
+      "provider": "Google Cloud",
+      "route": "web",
+      "acquisition_mode": "llms_md:hash_match",
+      "ok": true,
+      "status": "active",
+      "is_free_active": true,
+      "summary": "Live docs hash unchanged; verified active with zero generative calls.",
+      "duration_s": 1.82,
+      "write_applied": true,
+      "review_required": false,
+      "review_reason": "",
+      "sandboxes_before": 3,
+      "sandboxes_after": 3,
+      "renamed_from": ""
+    },
+    {
+      "provider": "Tensorlake",
+      "route": "web",
+      "acquisition_mode": "llms_md:hash_match",
+      "ok": true,
+      "status": "active",
+      "is_free_active": true,
+      "summary": "Live docs hash unchanged; verified active with zero generative calls.",
+      "duration_s": 2.89,
       "write_applied": true,
       "review_required": false,
       "review_reason": "",
@@ -124,8 +246,8 @@
       "ok": true,
       "status": "active",
       "is_free_active": true,
-      "summary": "Modal provides serverless gVisor containers and microVM sandboxes with elastic resource bursting, billed at max(request, actual) with a $30/month recurring compute credit.",
-      "duration_s": 27.62,
+      "summary": "Modal Sandboxes offer isolated gVisor container environments with elastic bursting and a $30/month recurring compute credit allowance on pay-as-you-go plans.",
+      "duration_s": 3.38,
       "error_code": null,
       "agent_meta": {
         "acquisition_mode": "llms_md"
@@ -135,6 +257,706 @@
       "review_reason": "",
       "sandboxes_before": 2,
       "sandboxes_after": 2,
+      "renamed_from": ""
+    },
+    {
+      "provider": "E2B",
+      "route": "web",
+      "acquisition_mode": "llms_md:hash_match",
+      "ok": true,
+      "status": "active",
+      "is_free_active": true,
+      "summary": "Live docs hash unchanged; verified active with zero generative calls.",
+      "duration_s": 58.27,
+      "write_applied": true,
+      "review_required": false,
+      "review_reason": "",
+      "sandboxes_before": 1,
+      "sandboxes_after": 1,
+      "renamed_from": ""
+    },
+    {
+      "provider": "Steel",
+      "route": "web",
+      "acquisition_mode": "llms_md:hash_match",
+      "ok": true,
+      "status": "active",
+      "is_free_active": true,
+      "summary": "Live docs hash unchanged; verified active with zero generative calls.",
+      "duration_s": 1.05,
+      "write_applied": true,
+      "review_required": false,
+      "review_reason": "",
+      "sandboxes_before": 1,
+      "sandboxes_after": 1,
+      "renamed_from": ""
+    },
+    {
+      "provider": "Fly.io Sprites",
+      "route": "web",
+      "acquisition_mode": "llms_md",
+      "ok": true,
+      "status": "active",
+      "is_free_active": true,
+      "summary": "Fly.io Sprites provide persistent hardware-isolated Linux microVMs for AI agents and code execution, offering a $1 free trial credit without a credit card and a $5 monthly usage allowance on the Free plan.",
+      "duration_s": 59.34,
+      "error_code": null,
+      "agent_meta": {
+        "acquisition_mode": "llms_md"
+      },
+      "write_applied": true,
+      "review_required": false,
+      "review_reason": "",
+      "sandboxes_before": 1,
+      "sandboxes_after": 1,
+      "renamed_from": ""
+    },
+    {
+      "provider": "Daytona",
+      "route": "web",
+      "acquisition_mode": "llms_md",
+      "ok": true,
+      "status": "active",
+      "is_free_active": true,
+      "summary": "Daytona offers secure infrastructure and instant sandboxes for AI agents with $200 in free compute included upon sign-up.",
+      "duration_s": 64.08,
+      "error_code": null,
+      "agent_meta": {
+        "acquisition_mode": "llms_md"
+      },
+      "write_applied": true,
+      "review_required": false,
+      "review_reason": "",
+      "sandboxes_before": 4,
+      "sandboxes_after": 4,
+      "renamed_from": ""
+    },
+    {
+      "provider": "Vercel Sandbox",
+      "route": "web",
+      "acquisition_mode": "llms_md",
+      "ok": true,
+      "status": "active",
+      "is_free_active": true,
+      "summary": "Vercel Sandbox provides secure isolated Linux microVMs via Firecracker, offering a monthly Hobby allowance of 5 hours of Active CPU and 420 GB-hours of provisioned memory.",
+      "duration_s": 67.23,
+      "error_code": null,
+      "agent_meta": {
+        "acquisition_mode": "llms_md"
+      },
+      "write_applied": true,
+      "review_required": false,
+      "review_reason": "",
+      "sandboxes_before": 1,
+      "sandboxes_after": 1,
+      "renamed_from": ""
+    },
+    {
+      "provider": "Browserless",
+      "route": "web",
+      "acquisition_mode": "llms_md:hash_match",
+      "ok": true,
+      "status": "active",
+      "is_free_active": true,
+      "summary": "Live docs hash unchanged; verified active with zero generative calls.",
+      "duration_s": 56.8,
+      "write_applied": true,
+      "review_required": false,
+      "review_reason": "",
+      "sandboxes_before": 1,
+      "sandboxes_after": 1,
+      "renamed_from": ""
+    },
+    {
+      "provider": "Blaxel",
+      "route": "web",
+      "acquisition_mode": "llms_md",
+      "ok": true,
+      "status": "active",
+      "is_free_active": true,
+      "summary": "Blaxel provides perpetual sandboxes powered by Firecracker microVMs with automatic scale-to-zero and instant resume, offering up to $200 in free trial credits for new accounts.",
+      "duration_s": 121.75,
+      "error_code": null,
+      "agent_meta": {
+        "acquisition_mode": "llms_md"
+      },
+      "write_applied": true,
+      "review_required": false,
+      "review_reason": "",
+      "sandboxes_before": 1,
+      "sandboxes_after": 1,
+      "renamed_from": ""
+    },
+    {
+      "provider": "Browserbase",
+      "route": "web",
+      "acquisition_mode": "llms_md:hash_match",
+      "ok": true,
+      "status": "active",
+      "is_free_active": true,
+      "summary": "Live docs hash unchanged; verified active with zero generative calls.",
+      "duration_s": 63.12,
+      "write_applied": true,
+      "review_required": false,
+      "review_reason": "",
+      "sandboxes_before": 1,
+      "sandboxes_after": 1,
+      "renamed_from": ""
+    },
+    {
+      "provider": "Kernel",
+      "route": "web",
+      "acquisition_mode": "llms_md",
+      "ok": true,
+      "status": "active",
+      "is_free_active": true,
+      "summary": "Kernel provides browser sandboxes and app invocations with a Free plan including $5 in monthly usage credits and a concurrency limit of 5.",
+      "duration_s": 59.05,
+      "error_code": null,
+      "agent_meta": {
+        "acquisition_mode": "llms_md"
+      },
+      "write_applied": true,
+      "review_required": false,
+      "review_reason": "",
+      "sandboxes_before": 3,
+      "sandboxes_after": 3,
+      "renamed_from": ""
+    },
+    {
+      "provider": "Koyeb",
+      "route": "web",
+      "acquisition_mode": "antigravity_chrome",
+      "ok": true,
+      "status": "active",
+      "is_free_active": true,
+      "summary": "Koyeb provides a recurring free tier featuring one Eco Web Service (0.1 vCPU, 512 MB RAM, 2 GB disk) and a free Serverless Postgres database with 5 active hours per month, requiring a credit card with a $29 pre-authorization hold.",
+      "duration_s": 135.43,
+      "error_code": null,
+      "agent_meta": {
+        "acquisition_mode": "antigravity_chrome",
+        "steps": 19,
+        "attempts": 1
+      },
+      "write_applied": true,
+      "review_required": false,
+      "review_reason": "",
+      "sandboxes_before": 1,
+      "sandboxes_after": 1,
+      "renamed_from": ""
+    },
+    {
+      "provider": "Anchor Browser",
+      "route": "web",
+      "acquisition_mode": "llms_md",
+      "ok": true,
+      "status": "active",
+      "is_free_active": true,
+      "summary": "Anchor Browser provides cloud browser infrastructure with a free tier offering 5 credits per month, supporting browser automation over CDP, REST, and a hosted MCP server.",
+      "duration_s": 121.03,
+      "error_code": null,
+      "agent_meta": {
+        "acquisition_mode": "llms_md"
+      },
+      "write_applied": true,
+      "review_required": false,
+      "review_reason": "",
+      "sandboxes_before": 1,
+      "sandboxes_after": 1,
+      "renamed_from": ""
+    },
+    {
+      "provider": "Cloudflare Workers",
+      "route": "web",
+      "acquisition_mode": "llms_md",
+      "ok": true,
+      "status": "active",
+      "is_free_active": true,
+      "summary": "Cloudflare Workers provides an Always Free tier offering 100,000 requests per day, 10ms CPU time per invocation, 128MB RAM, and 1GB of Workers KV storage using V8 Isolate isolation.",
+      "duration_s": 63.39,
+      "error_code": null,
+      "agent_meta": {
+        "acquisition_mode": "llms_md"
+      },
+      "write_applied": true,
+      "review_required": false,
+      "review_reason": "",
+      "sandboxes_before": 1,
+      "sandboxes_after": 1,
+      "renamed_from": ""
+    },
+    {
+      "provider": "Oracle Cloud (OCI)",
+      "route": "web",
+      "acquisition_mode": "antigravity_chrome",
+      "ok": true,
+      "status": "active",
+      "is_free_active": true,
+      "summary": "Oracle Cloud offers an Always Free tier featuring up to 2 Arm Ampere A1 OCPUs with 12 GB RAM and two AMD Micro VMs, alongside 200 GB of total block storage and 10 TB monthly outbound data transfer.",
+      "duration_s": 118.6,
+      "error_code": null,
+      "agent_meta": {
+        "acquisition_mode": "antigravity_chrome",
+        "steps": 12,
+        "attempts": 1
+      },
+      "write_applied": true,
+      "review_required": false,
+      "review_reason": "",
+      "sandboxes_before": 2,
+      "sandboxes_after": 2,
+      "renamed_from": ""
+    },
+    {
+      "provider": "Droneship",
+      "route": "web",
+      "acquisition_mode": "llms_md:hash_match",
+      "ok": true,
+      "status": "active",
+      "is_free_active": true,
+      "summary": "Live docs hash unchanged; verified active with zero generative calls.",
+      "duration_s": 0.81,
+      "write_applied": true,
+      "review_required": false,
+      "review_reason": "",
+      "sandboxes_before": 1,
+      "sandboxes_after": 1,
+      "renamed_from": ""
+    },
+    {
+      "provider": "AWS",
+      "route": "web",
+      "acquisition_mode": "llms_md",
+      "ok": true,
+      "status": "active",
+      "is_free_active": true,
+      "summary": "AWS offers new customers up to $200 in free trial credits over 6 months alongside an Always Free tier providing 1M Lambda requests monthly and Bedrock AgentCore microVM runtimes supporting up to 8 vCPU and 32 GB RAM.",
+      "duration_s": 123.27,
+      "error_code": null,
+      "agent_meta": {
+        "acquisition_mode": "llms_md"
+      },
+      "write_applied": true,
+      "review_required": false,
+      "review_reason": "",
+      "sandboxes_before": 2,
+      "sandboxes_after": 2,
+      "renamed_from": ""
+    },
+    {
+      "provider": "Offstage",
+      "route": "web",
+      "acquisition_mode": "llms_md",
+      "ok": true,
+      "status": "active",
+      "is_free_active": true,
+      "summary": "Offstage offers macOS cloud sandboxes billed per second at $1.10 per hour, with free sign-up trial credits available and no credit card required for new accounts.",
+      "duration_s": 7.82,
+      "error_code": null,
+      "agent_meta": {
+        "acquisition_mode": "llms_md"
+      },
+      "write_applied": true,
+      "review_required": false,
+      "review_reason": "",
+      "sandboxes_before": 1,
+      "sandboxes_after": 1,
+      "renamed_from": ""
+    },
+    {
+      "provider": "Microsoft Azure",
+      "route": "web",
+      "acquisition_mode": "llms_md",
+      "ok": true,
+      "status": "active",
+      "is_free_active": true,
+      "summary": "Microsoft Azure provides free allowances including Azure Container Apps Always Free tiers (180,000 vCPU-sec and 360,000 GiB-sec monthly) and $200 in trial credits for Hyper-V isolated dynamic sessions.",
+      "duration_s": 235.37,
+      "error_code": null,
+      "agent_meta": {
+        "acquisition_mode": "llms_md"
+      },
+      "write_applied": true,
+      "review_required": false,
+      "review_reason": "",
+      "sandboxes_before": 2,
+      "sandboxes_after": 2,
+      "renamed_from": ""
+    },
+    {
+      "provider": "DigitalOcean",
+      "route": "web",
+      "acquisition_mode": "llms_then_chrome",
+      "ok": true,
+      "status": "active",
+      "is_free_active": true,
+      "summary": "DigitalOcean provides a $5 promotional credit valid for 90 days for new accounts applicable to Harness Runtime and MicroVMs. Both products subsequently bill per second for compute and storage without a recurring monthly free allowance.",
+      "duration_s": 361.89,
+      "error_code": null,
+      "agent_meta": {
+        "acquisition_mode": "antigravity_chrome",
+        "steps": 14,
+        "attempts": 2
+      },
+      "write_applied": true,
+      "review_required": false,
+      "review_reason": "",
+      "sandboxes_before": 2,
+      "sandboxes_after": 2,
+      "renamed_from": ""
+    },
+    {
+      "provider": "Cloudroom",
+      "route": "web",
+      "acquisition_mode": "llms_md",
+      "ok": true,
+      "status": "active",
+      "is_free_active": true,
+      "summary": "Cloudroom offers a free tier with 1,000 one-time Cloud Credits and 10 Cloud threads included for running cloud sandboxes.",
+      "duration_s": 2.53,
+      "error_code": null,
+      "agent_meta": {
+        "acquisition_mode": "llms_md"
+      },
+      "write_applied": true,
+      "review_required": false,
+      "review_reason": "",
+      "sandboxes_before": 1,
+      "sandboxes_after": 1,
+      "renamed_from": ""
+    },
+    {
+      "provider": "Tenki Sandbox",
+      "route": "web",
+      "acquisition_mode": "llms_md:hash_match",
+      "ok": true,
+      "status": "active",
+      "is_free_active": true,
+      "summary": "Live docs hash unchanged; verified active with zero generative calls.",
+      "duration_s": 2.4,
+      "write_applied": true,
+      "review_required": false,
+      "review_reason": "",
+      "sandboxes_before": 1,
+      "sandboxes_after": 1,
+      "renamed_from": ""
+    },
+    {
+      "provider": "Vultr",
+      "route": "web",
+      "acquisition_mode": "llms_md",
+      "ok": true,
+      "status": "active",
+      "is_free_active": true,
+      "summary": "Vultr provides cloud VPS instances via a free tier program offering 1 instance with 1 vCPU, 512 MB RAM, 10 GB SSD, and 2 TB bandwidth, along with promotional credits up to $300 valid for 30 days.",
+      "duration_s": 434.83,
+      "error_code": null,
+      "agent_meta": {
+        "acquisition_mode": "llms_md"
+      },
+      "write_applied": true,
+      "review_required": false,
+      "review_reason": "",
+      "sandboxes_before": 2,
+      "sandboxes_after": 2,
+      "renamed_from": ""
+    },
+    {
+      "provider": "CreateOS",
+      "route": "web",
+      "acquisition_mode": "antigravity_chrome",
+      "ok": true,
+      "status": "active",
+      "is_free_active": true,
+      "summary": "CreateOS offers a Free plan providing 500 initial credits for Firecracker microVM sandboxes supporting up to 1 vCPU, 1 GiB RAM, and 10 GiB disk.",
+      "duration_s": 559.29,
+      "error_code": null,
+      "agent_meta": {
+        "acquisition_mode": "antigravity_chrome",
+        "steps": 14,
+        "attempts": 2
+      },
+      "write_applied": true,
+      "review_required": false,
+      "review_reason": "",
+      "sandboxes_before": 1,
+      "sandboxes_after": 1,
+      "renamed_from": ""
+    },
+    {
+      "provider": "briq",
+      "route": "web",
+      "acquisition_mode": "llms_md",
+      "ok": true,
+      "status": "active",
+      "is_free_active": true,
+      "summary": "briq provides turnkey Firecracker microVM sandboxes with €10 of one-time starter credits on the Hobby plan. Sandboxes support up to 24-hour sessions, persistent storage, and browser automation capabilities.",
+      "duration_s": 6.11,
+      "error_code": null,
+      "agent_meta": {
+        "acquisition_mode": "llms_md"
+      },
+      "write_applied": true,
+      "review_required": false,
+      "review_reason": "",
+      "sandboxes_before": 1,
+      "sandboxes_after": 1,
+      "renamed_from": ""
+    },
+    {
+      "provider": "Boat",
+      "route": "web",
+      "acquisition_mode": "llms_then_chrome",
+      "ok": true,
+      "status": "active",
+      "is_free_active": true,
+      "summary": "Boat offers an active time-limited trial providing 25 compute hours over 7 days across up to 2 concurrent Ubuntu VMs, requiring a credit card and auto-converting to a paid plan starting at $20/mo.",
+      "duration_s": 711.62,
+      "error_code": null,
+      "agent_meta": {
+        "acquisition_mode": "antigravity_chrome",
+        "steps": 13,
+        "attempts": 1
+      },
+      "write_applied": true,
+      "review_required": false,
+      "review_reason": "",
+      "sandboxes_before": 1,
+      "sandboxes_after": 1,
+      "renamed_from": ""
+    },
+    {
+      "provider": "Mobile Next",
+      "route": "web",
+      "acquisition_mode": "llms_md",
+      "ok": true,
+      "status": "active",
+      "is_free_active": true,
+      "summary": "Mobile Next provides real-device iOS and Android cloud environments accessible via MCP and API, featuring a free hobby plan with monthly recurring device minutes.",
+      "duration_s": 6.74,
+      "error_code": null,
+      "agent_meta": {
+        "acquisition_mode": "llms_md"
+      },
+      "write_applied": true,
+      "review_required": false,
+      "review_reason": "",
+      "sandboxes_before": 1,
+      "sandboxes_after": 1,
+      "renamed_from": ""
+    },
+    {
+      "provider": "Momentic",
+      "route": "web",
+      "acquisition_mode": "llms_then_chrome",
+      "ok": true,
+      "status": "active",
+      "is_free_active": true,
+      "summary": "Momentic provides a $50/month recurring free credit allowance covering up to 5 concurrent hosted browsers and 2 Android/iOS virtual device emulators without requiring a credit card.",
+      "duration_s": 489.33,
+      "error_code": null,
+      "agent_meta": {
+        "acquisition_mode": "antigravity_chrome",
+        "steps": 12,
+        "attempts": 1
+      },
+      "write_applied": true,
+      "review_required": false,
+      "review_reason": "",
+      "sandboxes_before": 2,
+      "sandboxes_after": 2,
+      "renamed_from": ""
+    },
+    {
+      "provider": "Linode (Akamai)",
+      "route": "web",
+      "acquisition_mode": "llms_then_chrome",
+      "ok": true,
+      "status": "active",
+      "is_free_active": true,
+      "summary": "Linode offers a $100 promotional credit valid for 60 days on KVM Linux virtual machines for new accounts, requiring a valid payment method on file.",
+      "duration_s": 882.25,
+      "error_code": null,
+      "agent_meta": {
+        "acquisition_mode": "antigravity_chrome",
+        "steps": 22,
+        "attempts": 1
+      },
+      "write_applied": true,
+      "review_required": false,
+      "review_reason": "",
+      "sandboxes_before": 1,
+      "sandboxes_after": 1,
+      "renamed_from": ""
+    },
+    {
+      "provider": "TestMu Embody",
+      "route": "web",
+      "acquisition_mode": "llms_md:hash_match",
+      "ok": true,
+      "status": "active",
+      "is_free_active": true,
+      "summary": "Live docs hash unchanged; verified active with zero generative calls.",
+      "duration_s": 0.64,
+      "write_applied": true,
+      "review_required": false,
+      "review_reason": "",
+      "sandboxes_before": 1,
+      "sandboxes_after": 1,
+      "renamed_from": ""
+    },
+    {
+      "provider": "Trunchbull",
+      "route": "web",
+      "acquisition_mode": "antigravity_chrome",
+      "ok": true,
+      "status": "active",
+      "is_free_active": true,
+      "summary": "Trunchbull provides a Free tier offering 1 managed sandbox hour and 1,000 run cases per month with no credit card required.",
+      "duration_s": 706.65,
+      "error_code": null,
+      "agent_meta": {
+        "acquisition_mode": "antigravity_chrome",
+        "steps": 10,
+        "attempts": 1
+      },
+      "write_applied": true,
+      "review_required": false,
+      "review_reason": "",
+      "sandboxes_before": 1,
+      "sandboxes_after": 1,
+      "renamed_from": ""
+    },
+    {
+      "provider": "Padar.ai",
+      "route": "web",
+      "acquisition_mode": "llms_then_chrome",
+      "ok": true,
+      "status": "active",
+      "is_free_active": true,
+      "summary": "Padar.ai provides a $0 free trial offering 16 GB RAM on Padar cloud for one month with isolated microVM execution and persistent volumes.",
+      "duration_s": 1045.13,
+      "error_code": null,
+      "agent_meta": {
+        "acquisition_mode": "antigravity_chrome",
+        "steps": 19,
+        "attempts": 1
+      },
+      "write_applied": true,
+      "review_required": false,
+      "review_reason": "",
+      "sandboxes_before": 1,
+      "sandboxes_after": 1,
+      "renamed_from": ""
+    },
+    {
+      "provider": "InstaBox",
+      "route": "web",
+      "acquisition_mode": "antigravity_chrome",
+      "ok": true,
+      "status": "active",
+      "is_free_active": true,
+      "summary": "InstaBox offers an active recurring $0/month free tier with 1 running KVM microVM featuring 4 vCPU, 8 GiB RAM, 20 GiB disk, and 100 GiB monthly egress without requiring a payment method.",
+      "duration_s": 903.71,
+      "error_code": null,
+      "agent_meta": {
+        "acquisition_mode": "antigravity_chrome",
+        "steps": 24,
+        "attempts": 2
+      },
+      "write_applied": true,
+      "review_required": false,
+      "review_reason": "",
+      "sandboxes_before": 1,
+      "sandboxes_after": 1,
+      "renamed_from": ""
+    },
+    {
+      "provider": "Eased",
+      "route": "web",
+      "acquisition_mode": "llms_then_chrome",
+      "ok": true,
+      "status": "active",
+      "is_free_active": true,
+      "summary": "Eased provides free early access to full VM Linux and browser sandboxes with auto-sleep capabilities, currently operating without paid plans.",
+      "duration_s": 820.09,
+      "error_code": null,
+      "agent_meta": {
+        "acquisition_mode": "antigravity_chrome",
+        "steps": 18,
+        "attempts": 1
+      },
+      "write_applied": true,
+      "review_required": false,
+      "review_reason": "",
+      "sandboxes_before": 2,
+      "sandboxes_after": 2,
+      "renamed_from": ""
+    },
+    {
+      "provider": "Nova Cloud Computer",
+      "route": "web",
+      "acquisition_mode": "antigravity_chrome",
+      "ok": true,
+      "status": "active",
+      "is_free_active": true,
+      "summary": "Nova Cloud Computer offers a free 14-day trial providing 1x daily usage for cloud workspaces and inference without requiring a credit card.",
+      "duration_s": 792.34,
+      "error_code": null,
+      "agent_meta": {
+        "acquisition_mode": "antigravity_chrome",
+        "steps": 11,
+        "attempts": 1
+      },
+      "write_applied": true,
+      "review_required": false,
+      "review_reason": "",
+      "sandboxes_before": 1,
+      "sandboxes_after": 1,
+      "renamed_from": ""
+    },
+    {
+      "provider": "Tenki",
+      "route": "web",
+      "acquisition_mode": "antigravity_chrome",
+      "ok": true,
+      "status": "active",
+      "is_free_active": true,
+      "summary": "Luxor Agent Cloud offers a Starter tier with a $100 one-time trial credit upon adding a valid payment method. Sandboxes feature full hardware-isolated VMs with up to 16 vCPU and 64 GiB RAM.",
+      "duration_s": 687.05,
+      "error_code": null,
+      "agent_meta": {
+        "acquisition_mode": "antigravity_chrome",
+        "steps": 23,
+        "attempts": 2
+      },
+      "write_applied": true,
+      "review_required": false,
+      "review_reason": "",
+      "sandboxes_before": 1,
+      "sandboxes_after": 1,
+      "renamed_from": ""
+    },
+    {
+      "provider": "Runtime",
+      "route": "web",
+      "acquisition_mode": "llms_then_chrome",
+      "ok": true,
+      "status": "active",
+      "is_free_active": true,
+      "summary": "Runtime offers a 7-day Pro trial with a $5.00 usage allowance and no permanent free tier. A credit card on file is required to run sandboxes.",
+      "duration_s": 1171.84,
+      "error_code": null,
+      "agent_meta": {
+        "acquisition_mode": "antigravity_chrome",
+        "steps": 14,
+        "attempts": 1
+      },
+      "write_applied": true,
+      "review_required": false,
+      "review_reason": "",
+      "sandboxes_before": 1,
+      "sandboxes_after": 1,
       "renamed_from": ""
     }
   ]
