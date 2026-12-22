@@ -2,7 +2,7 @@
 name: free-sandboxes
 description: Query, filter, and select verified $0 hosted cloud sandboxes (compute microVMs, containers, GPUs, and headless browsers) across 41 active providers and 56 runtimes.
 version: 1.0.0
-updated: 2026-12-21
+updated: 2026-12-22
 homepage: https://freesandboxes.com
 update_url: https://freesandboxes.com/skills/free-sandboxes/SKILL.md
 short_url: https://freesandboxes.com/skill.md
