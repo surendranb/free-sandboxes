@@ -294,7 +294,7 @@ def build_og_image(dist: Path) -> None:
     draw_text(92, 506, "HOSTED $0 TIERS", 3, muted)
 
     draw_text(458, 462, f"{s_count} RUNTIMES", 4, ink)
-    draw_text(458, 506, "AGENT /V1/SANDBOXES", 3, dark)
+    draw_text(458, 506, "/V1/SANDBOXES", 3, dark)
 
     draw_text(824, 462, VERIFIED_MAX, 4, white)
     draw_text(824, 506, "VERIFIED NIGHTLY", 3, (190, 190, 190, 255))
