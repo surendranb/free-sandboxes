@@ -108,15 +108,46 @@ def card_label(p: dict) -> str:
     return "Card required" if p.get("card_required") else "No card"
 
 
+# --- Telemetry Standard v1 (docs/telemetry.md) — keep identical across all five sites. ---
+TELEMETRY_SITE_ID = "free-sandboxes"
+TELEMETRY_JS = """<script>
+(function(){
+  var SITE="free-sandboxes";
+  window.siteTrack=function(event,props){
+    props=Object.assign({site:SITE,surface:"web"},props||{});
+    try{if(typeof window.gtag==="function")window.gtag("event",event,props);}catch(e){}
+  };
+  document.addEventListener("click",function(e){
+    try{
+      var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;
+      if(!a)return;
+      var u=new URL(a.href,location.href);
+      if(u.protocol!=="http:"&&u.protocol!=="https:")return;
+      if(u.host===location.host)return;
+      window.siteTrack("outbound_click",{target_host:u.host,page_path:location.pathname});
+    }catch(x){}
+  },true);
+})();
+</script>"""
+
+
+def telemetry_js() -> str:
+    return TELEMETRY_JS.replace("free-sandboxes", TELEMETRY_SITE_ID)
+
+# --- end Telemetry Standard v1 ---
+
+
 def gtag() -> str:
     ga_id = str(DATA.get("ga_measurement_id") or "").strip()
-    if not ga_id:
-        return ""
-    return (
-        f'<script async src="https://www.googletagmanager.com/gtag/js?id={esc(ga_id)}"></script>\n'
-        "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
-        f"gtag('js',new Date());gtag('config','{esc(ga_id)}');</script>"
-    )
+    parts = []
+    if ga_id:
+        parts.append(
+            f'<script async src="https://www.googletagmanager.com/gtag/js?id={esc(ga_id)}"></script>\n'
+            "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
+            f"gtag('js',new Date());gtag('config','{esc(ga_id)}');</script>"
+        )
+    parts.append(telemetry_js())
+    return "\n".join(parts)
 
 
 def clarity_snippet() -> str:
@@ -630,7 +661,7 @@ def newsletter_box() -> str:
       }});
       var d = await res.json();
       msg.textContent = d.success ? d.message : (d.error || 'Subscription failed.');
-      if(d.success){{ form.reset(); {ts_reset} }}
+      if(d.success){{ form.reset(); {ts_reset} if(window.siteTrack)window.siteTrack('subscribe',{{status:'success',surface:'web'}}); }}
       else {{ {ts_reset} }}
     }} catch(err){{ msg.textContent = 'Network error. Please retry.'; }}
     return false;
