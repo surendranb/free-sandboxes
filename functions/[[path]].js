@@ -1,5 +1,6 @@
 // Content negotiation & raw edge telemetry for freesandboxes.com (Telemetry Standard v1 — docs/telemetry.md).
-import { emitRequestEvent, deriveClient } from "./_telemetry.js";
+import { emitRequestEvent } from "./_telemetry.js";
+import { classifyClient } from "./_classifier.js";
 
 const TELEMETRY_SITE = "free-sandboxes";
 const EVENTS_BINDING = "FS_EVENTS";
@@ -51,7 +52,7 @@ async function sendGaHit(context, pathname, eventName, fileType) {
     const accept = req.headers.get("accept") || "*/*";
     const country = req.headers.get("cf-ipcountry") || "unknown";
     const asnOrg = (req.cf && req.cf.asOrganization) ? req.cf.asOrganization : "unknown";
-    const derived = deriveClient(ua);
+    const derived = classifyClient(ua);
     const ip = req.headers.get("cf-connecting-ip") || "anonymous";
     let hash = 0;
     const str = ip + ua;
@@ -105,7 +106,7 @@ export async function onRequest(context) {
         latencyMs: Date.now() - started,
         res,
       });
-      const derived = deriveClient(req.headers.get("user-agent") || "");
+      const derived = classifyClient(req.headers.get("user-agent") || "");
       const shouldGa = ga && res
         && (spec.event === "data_fetch" || (spec.event === "page_view" && derived.client_class !== "browser"));
       if (shouldGa && typeof context.waitUntil === "function") {
