@@ -360,5 +360,25 @@
     "status": "rejected",
     "evaluated_on": "2026-12-20",
     "summary": "Decision gate rejected $0 free eligibility (p_free=0.449272547381593, p_cloud=0.0597825904672554)."
+  },
+  {
+    "name": "kern",
+    "url": "https://getkern.dev",
+    "docs_url": "https://getkern.dev",
+    "source": "github_search",
+    "discovered_on": "2026-12-25",
+    "status": "rejected",
+    "evaluated_on": "2026-12-25",
+    "summary": "Kern is a local open-source runtime with no public cloud pricing or active free hosted sandbox tier. Its hosted cloud offering at kern.run is invite-only via a waitlist."
+  },
+  {
+    "name": "celasay",
+    "url": "https://celasay.vercel.app",
+    "docs_url": "https://celasay.vercel.app",
+    "source": "github_search",
+    "discovered_on": "2026-12-25",
+    "status": "pending",
+    "evaluated_on": "2026-12-25",
+    "summary": "web acquisition failed (AGENT_TIMEOUT): "
   }
 ]
