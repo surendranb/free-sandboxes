@@ -1,4 +1,211 @@
-// Content negotiation & server-side telemetry for agents, CLI hits, and raw data requests.
+// Content negotiation & telemetry for freesandboxes.com (Telemetry Standard v1 — docs/telemetry.md).
+// Every event name, blob/double layout, and client class comes from docs/telemetry.md.
+// --- Telemetry Standard v1 (docs/telemetry.md) — keep identical across all five sites. ---
+const TELEMETRY_SCHEMA = "v1";
+export const EVENTS_BINDING = "FS_EVENTS";
+export const TELEMETRY_SITE = "free-sandboxes";
+
+const _BOT_RE = /bot|crawl|spider|slurp|headless|scrape|monitor|checker|scanner|shodan|censys|facebookexternalhit|discordbot|slackbot|preview|archiver|fetcher/i;
+const _AGENT_RULES = [
+  [/claude|anthropic/, "claude"],
+  [/chatgpt|openai|gpt-/, "openai"],
+  [/perplexity/, "perplexity"],
+  [/gemini|antigravity|google-extended/, "gemini"],
+  [/cursor/, "cursor"],
+  [/cline|roo-code/, "cline"],
+  [/windsurf/, "windsurf"],
+  [/opencode/, "opencode"],
+  [/codex/, "codex"],
+  [/copilot/, "copilot"],
+  [/langchain/, "langchain"],
+  [/llamaindex/, "llamaindex"],
+  [/modelcontextprotocol|\bmcp\b/, "mcp"],
+];
+const _CLI_RULES = [
+  [/curl/, "curl"],
+  [/wget/, "wget"],
+  [/httpie|http\/\d/, "httpie"],
+  [/python|requests|httpx|urllib|aiohttp/, "python"],
+  [/node|undici|axios|bun|deno/, "node"],
+  [/go-http-client/, "go"],
+  [/java\/|okhttp/, "java"],
+  [/ruby|php/, "other-cli"],
+];
+const _BROWSER_RULES = [
+  [/edg\//, "edge"],
+  [/chrome|crios|chromium/, "chrome"],
+  [/firefox|fxios/, "firefox"],
+  [/safari/, "safari"],
+];
+
+export function classifyClient(ua) {
+  const u = String(ua || "").toLowerCase();
+  if (!u) return { client_class: "bot", client_family: "other-bot" };
+  if (_BOT_RE.test(u)) {
+    if (u.includes("googlebot")) return { client_class: "bot", client_family: "googlebot" };
+    if (u.includes("bingbot")) return { client_class: "bot", client_family: "bingbot" };
+    if (/shodan|censys|scanner|checker|monitor/.test(u)) return { client_class: "bot", client_family: "scanner" };
+    return { client_class: "bot", client_family: "crawler" };
+  }
+  for (const [re, fam] of _AGENT_RULES) if (re.test(u)) return { client_class: "agent", client_family: fam };
+  for (const [re, fam] of _CLI_RULES) if (re.test(u)) return { client_class: "cli", client_family: fam };
+  for (const [re, fam] of _BROWSER_RULES) if (re.test(u)) return { client_class: "browser", client_family: fam };
+  if (u.includes("mozilla")) return { client_class: "browser", client_family: "browser-other" };
+  return { client_class: "bot", client_family: "other-bot" };
+}
+
+export function fnv1aHex(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0).toString(16);
+}
+
+export function refererHost(raw) {
+  if (!raw) return "";
+  try { return new URL(raw).host.slice(0, 255); } catch { return ""; }
+}
+
+export function buildEventPoint(spec) {
+  const ua = String(spec.ua || "");
+  const cls = spec.clientClass
+    ? { client_class: spec.clientClass, client_family: spec.clientFamily || "" }
+    : classifyClient(ua);
+  return {
+    indexes: [cls.client_class],
+    blobs: [
+      String(spec.event || ""),
+      String(spec.surface || "edge"),
+      String(spec.path || "").slice(0, 512),
+      String(spec.method || "GET"),
+      String(spec.fileType || "other"),
+      cls.client_class,
+      cls.client_family,
+      ua.slice(0, 256),
+      String(spec.refererHost || "").slice(0, 255),
+      String(spec.accept || "").slice(0, 128),
+      String(spec.country || "").slice(0, 2),
+      String(spec.asnOrg || "").slice(0, 128),
+      String(spec.colo || "").slice(0, 16),
+      String(spec.contentType || "").slice(0, 128),
+      String(spec.utmSource || "").slice(0, 64),
+      String(spec.detail || "").slice(0, 128),
+      String(spec.toolName || "").slice(0, 64),
+      String(spec.sessionId || "").slice(0, 64),
+    ],
+    doubles: [
+      Number(spec.status) || 0,
+      Number(spec.contentLength) || 0,
+      Number(spec.asn) || 0,
+      Number(spec.latencyMs) || 0,
+    ],
+  };
+}
+
+function writeEventPoint(env, point) {
+  try {
+    const dataset = env && env[EVENTS_BINDING];
+    if (!dataset || typeof dataset.writeDataPoint !== "function") return false;
+    dataset.writeDataPoint(point);
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+// PostHog server capture: a missing POSTHOG_API_KEY is a silent no-op.
+export function capturePostHog(env, eventName, distinctSeed, props) {
+  try {
+    if (!env || env.POSTHOG_ENABLED === "false") return Promise.resolve(false);
+    const key = env.POSTHOG_API_KEY;
+    if (!key) return Promise.resolve(false);
+    const host = String(env.POSTHOG_HOST || "https://us.i.posthog.com").replace(/\/+$/, "");
+    const surface = (props && props.surface) || "edge";
+    const body = {
+      api_key: key,
+      event: eventName,
+      distinct_id: "edge_" + fnv1aHex(distinctSeed || ""),
+      properties: {
+        site: TELEMETRY_SITE,
+        surface,
+        $lib: `${TELEMETRY_SITE}-${surface}`,
+        $process_person_profile: false,
+        ...(props || {}),
+      },
+      timestamp: new Date().toISOString(),
+    };
+    return fetch(`${host}/capture/`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(body),
+    }).then(() => true).catch(() => false);
+  } catch (e) {
+    return Promise.resolve(false);
+  }
+}
+
+export function emitEdgeEvent(context, spec, opts = {}) {
+  try {
+    const req = context.request;
+    const env = context.env || {};
+    const h = req.headers;
+    const cf = req.cf || {};
+    const ua = h.get("user-agent") || "";
+    const cls = spec.clientClass
+      ? { client_class: spec.clientClass, client_family: spec.clientFamily || "" }
+      : classifyClient(ua);
+    const res = opts.res || null;
+    const status = spec.status != null ? spec.status : (res ? res.status : 0);
+    if (spec.event !== "mcp_tool_call" && spec.event !== "mcp_initialize" && status >= 400) return;
+    const point = buildEventPoint({
+      event: spec.event,
+      surface: spec.surface,
+      path: spec.path,
+      method: req.method,
+      fileType: spec.fileType,
+      ua,
+      clientClass: cls.client_class,
+      clientFamily: cls.client_family,
+      refererHost: refererHost(h.get("referer")),
+      accept: h.get("accept") || "",
+      country: cf.country || h.get("cf-ipcountry") || "",
+      asnOrg: cf.asOrganization || "",
+      colo: cf.colo || "",
+      contentType: res ? (res.headers.get("content-type") || "") : "",
+      utmSource: spec.utmSource || "",
+      detail: spec.detail || "",
+      toolName: spec.toolName || "",
+      sessionId: spec.sessionId || "",
+      status,
+      contentLength: res && res.headers.get("content-length") ? Number(res.headers.get("content-length")) || 0 : 0,
+      asn: cf.asn || 0,
+      latencyMs: spec.latencyMs || 0,
+    });
+    writeEventPoint(env, point);
+    const captureProps = {
+      surface: spec.surface || "edge",
+      path: spec.path || "",
+      file_type: spec.fileType || "other",
+      client_class: cls.client_class,
+      client_family: cls.client_family,
+      status,
+      country: point.blobs[10],
+      ...(spec.props || {}),
+    };
+    const distinctSeed = `${h.get("cf-connecting-ip") || ""}|${ua}`;
+    const task = Promise.resolve()
+      .then(() => capturePostHog(env, spec.event, distinctSeed, captureProps))
+      .catch(() => false);
+    if (typeof context.waitUntil === "function") context.waitUntil(task);
+  } catch (e) {
+    // telemetry must never affect serving
+  }
+}
+// --- end Telemetry Standard v1 core ---
+
+
 const CORS_HEADERS = {
   "access-control-allow-origin": "*",
   "access-control-allow-methods": "GET, POST, OPTIONS, HEAD",
@@ -6,6 +213,7 @@ const CORS_HEADERS = {
 };
 
 const STATIC_ASSET = /\.(svg|png|jpg|jpeg|gif|webp|ico|css|js|map|woff|woff2|ttf|webmanifest)$/i;
+const SKIP_LOG = /^\/(?:robots\.txt|sitemap\.xml|favicon\.ico|_headers|_redirects|\.well-known\/)/i;
 
 function buildAssetHeaders(assetRes, baseHeaders = {}) {
   const headers = new Headers(baseHeaders);
@@ -25,118 +233,46 @@ const FALLBACK_EXEC_GUIDANCE = {
   },
 };
 
-function consumerClass(ua) {
-  const u = (ua || "").toLowerCase();
-  if (u.includes("opencode")) return "harness_opencode";
-  if (u.includes("claude")) return "harness_claude";
-  if (u.includes("antigravity")) return "harness_antigravity";
-  if (/chatgpt|openai|oai-searchbot|perplexity|cursor/.test(u)) return "assistant";
-  if (/python|httpx|curl|wget|node|undici|bun|go-http|axios|requests|urllib/.test(u)) return "script";
-  if (/bot|crawl|spider|slurp|headless|googlebot|bingbot/.test(u)) return "crawler";
-  if (/mozilla|chrome|safari|firefox|edge/.test(u)) return "browser";
-  return "unclassified";
+function fileTypeFor(pathname) {
+  if (pathname === "/llms.txt" || pathname === "/llms-full.txt") return "llms";
+  if (pathname === "/index.md" || /^\/(?:providers\/[^/]+|free-[^/]+|newsletter)\/index\.md$/.test(pathname)) return "markdown";
+  if (pathname.startsWith("/data/") && pathname.endsWith(".json")) return "json";
+  if (pathname === "/skill.md" || pathname === "/skill" || pathname === "/skills" || pathname.startsWith("/skills/")) return "skill";
+  if (pathname === "/feed.xml" || pathname === "/changelog.json") return "feed";
+  if (pathname === "/v1/sandboxes" || pathname === "/sandboxes") return "api";
+  if (pathname.startsWith("/api/")) return "api";
+  return null;
 }
 
-function logEvent(context, req, pathname, fileType, res) {
+async function sendGaHit(req, pathname, eventName, fileType, tid) {
   try {
-    if (!context.env || !context.env.FS_EVENTS) return;
-    const h = req.headers;
-    const cf = req.cf || {};
-    const ua = h.get("user-agent") || "";
-    context.env.FS_EVENTS.writeDataPoint({
-      indexes: [consumerClass(ua)],
-      blobs: [
-        pathname,
-        req.method,
-        ua,
-        h.get("accept") || "",
-        h.get("referer") || "",
-        cf.asOrganization || "",
-        cf.country || "",
-        cf.colo || "",
-        fileType || "html",
-        res ? (res.headers.get("content-type") || "") : "",
-        res ? String(res.status) : "",
-      ],
-      doubles: [
-        cf.asn || 0,
-        res ? res.status : 0,
-        h.get("if-none-match") ? 1 : 0,
-      ],
-    });
-  } catch (e) {
-    // never degrade delivery for telemetry
-  }
-}
-
-function classifyClient(ua) {
-  const cls = consumerClass(ua);
-  if (cls === "browser") return "browser";
-  if (cls === "crawler") return "crawler";
-  return "agent_or_script";
-}
-
-function detectAgentFamily(ua) {
-  const u = (ua || "").toLowerCase();
-  if (!u) return "unknown";
-  if (u.includes("opencode")) return "opencode";
-  if (u.includes("claude")) return "claude";
-  if (u.includes("antigravity")) return "antigravity";
-  if (u.includes("cursor")) return "cursor";
-  if (u.includes("chatgpt") || u.includes("openai") || u.includes("oai-searchbot")) return "openai";
-  if (u.includes("perplexity")) return "perplexity";
-  if (u.includes("google")) return "google";
-  if (u.includes("bingbot")) return "bing";
-  if (u.includes("python") || u.includes("httpx") || u.includes("requests") || u.includes("urllib")) return "python";
-  if (u.includes("curl")) return "curl";
-  if (u.includes("node") || u.includes("undici") || u.includes("bun") || u.includes("axios")) return "node";
-  return consumerClass(ua);
-}
-
-async function sendGaHit(context, pathname, fileType) {
-  try {
-    const tid = context.env && context.env.GA_MEASUREMENT_ID;
     if (!tid) return;
-    const req = context.request;
     const ua = req.headers.get("user-agent") || "unknown";
-    const referer = req.headers.get("referer") || "";
     const accept = req.headers.get("accept") || "*/*";
     const country = req.headers.get("cf-ipcountry") || "unknown";
     const asnOrg = (req.cf && req.cf.asOrganization) ? req.cf.asOrganization : "unknown";
+    const cls = classifyClient(ua);
     const ip = req.headers.get("cf-connecting-ip") || "anonymous";
-
-    let hash = 0;
-    const str = ip + ua;
-    for (let i = 0; i < str.length; i++) {
-      hash = ((hash << 5) - hash) + str.charCodeAt(i);
-      hash |= 0;
-    }
-
+    const origin = new URL(req.url).origin;
     const params = new URLSearchParams({
       v: "2",
-      tid: tid,
-      cid: String(Math.abs(hash) || 1),
-      en: "agent_asset_hit",
-      uip: ip,
-      ua: ua,
+      tid,
+      cid: fnv1aHex(ip + ua),
+      en: eventName,
+      ua,
       "ep.path": pathname,
       "ep.file_type": fileType,
-      "ep.agent_name": detectAgentFamily(ua),
-      "ep.client_type": classifyClient(ua),
-      "ep.user_agent": ua.slice(0, 100),
-      "ep.asn_org": asnOrg.slice(0, 100),
+      "ep.client_class": cls.client_class,
+      "ep.client_family": cls.client_family,
       "ep.country_code": country,
+      "ep.asn_org": asnOrg.slice(0, 100),
       "ep.accept_type": accept.slice(0, 100),
-      dl: req.url,
-      dr: referer,
+      dl: origin + pathname,
+      dr: refererHost(req.headers.get("referer")),
     });
-
     await fetch("https://www.google-analytics.com/g/collect?" + params.toString(), {
       method: "POST",
-      headers: {
-        "user-agent": ua,
-        "x-forwarded-for": ip,
-      },
+      headers: { "user-agent": ua },
     });
   } catch (e) {
     // Non-blocking: telemetry failures must never degrade asset delivery
@@ -148,6 +284,21 @@ export async function onRequest(context) {
   const url = new URL(req.url);
   const pathname = url.pathname;
   const accept = req.headers.get("accept") || "";
+  const gaId = (context.env && context.env.GA_MEASUREMENT_ID) || "";
+  const client = classifyClient(req.headers.get("user-agent") || "");
+  const started = Date.now();
+
+  const finish = (res, spec, { ga = true } = {}) => {
+    if (!STATIC_ASSET.test(pathname) && !SKIP_LOG.test(pathname)) {
+      emitEdgeEvent(context, { ...spec, latencyMs: Date.now() - started }, { res });
+      const shouldGa = ga && res && res.status < 400
+        && (spec.event === "data_fetch" || (spec.event === "page_view" && client.client_class !== "browser"));
+      if (shouldGa && typeof context.waitUntil === "function") {
+        context.waitUntil(sendGaHit(req, spec.path || pathname, spec.event, spec.fileType, gaId));
+      }
+    }
+    return res;
+  };
 
   if (req.method === "OPTIONS") {
     return new Response(null, { status: 204, headers: CORS_HEADERS });
@@ -165,10 +316,9 @@ export async function onRequest(context) {
   if (isExecProbe || (req.method !== "GET" && req.method !== "HEAD" && (cleanPath === "/v1/sandboxes" || cleanPath === "/sandboxes" || cleanPath === "/api/v1/sandboxes"))) {
     const status = (req.method === "GET" || req.method === "HEAD") ? 200 : 405;
     const assetRes = await context.env.ASSETS.fetch(new Request(new URL("/v1/execute", req.url), { method: "GET" }));
-    if (context.waitUntil) context.waitUntil(sendGaHit(context, pathname, "guidance_405"));
-    logEvent(context, req, pathname, "guidance_405", { status });
+    const spec = { event: "data_fetch", surface: "api", path: pathname, fileType: "guidance", status };
     if (assetRes.ok) {
-      return new Response(assetRes.body, {
+      return finish(new Response(assetRes.body, {
         status,
         headers: buildAssetHeaders(assetRes, {
           "content-type": "application/json; charset=utf-8",
@@ -176,9 +326,9 @@ export async function onRequest(context) {
           allow: "GET, HEAD, OPTIONS",
           "cache-control": "no-store",
         }),
-      });
+      }), spec);
     }
-    return new Response(JSON.stringify(FALLBACK_EXEC_GUIDANCE, null, 2) + "\n", {
+    return finish(new Response(JSON.stringify(FALLBACK_EXEC_GUIDANCE, null, 2) + "\n", {
       status,
       headers: {
         "content-type": "application/json; charset=utf-8",
@@ -186,22 +336,20 @@ export async function onRequest(context) {
         allow: "GET, HEAD, OPTIONS",
         "cache-control": "no-store",
       },
-    });
+    }), spec);
   }
 
   if (cleanPath === "/v1/sandboxes" || cleanPath === "/sandboxes" || cleanPath === "/api/v1/sandboxes") {
     const res = await context.env.ASSETS.fetch(new Request(new URL("/v1/sandboxes", req.url), { method: "GET" }));
     if (res.ok) {
-      if (context.waitUntil) context.waitUntil(sendGaHit(context, "/v1/sandboxes", "sandboxes_api"));
-      logEvent(context, req, "/v1/sandboxes", "sandboxes_api", res);
-      return new Response(res.body, {
+      return finish(new Response(res.body, {
         status: 200,
         headers: buildAssetHeaders(res, {
           "content-type": "application/json; charset=utf-8",
           ...CORS_HEADERS,
           "cache-control": "public, max-age=300",
         }),
-      });
+      }), { event: "data_fetch", surface: "api", path: "/v1/sandboxes", fileType: "api" });
     }
   }
 
@@ -217,58 +365,37 @@ export async function onRequest(context) {
   if (mdAssetPath && accept.includes("text/markdown")) {
     const res = await context.env.ASSETS.fetch(new Request(new URL(mdAssetPath, req.url), { method: "GET" }));
     if (res.ok) {
-      if (context.waitUntil) context.waitUntil(sendGaHit(context, mdAssetPath, "markdown"));
-      logEvent(context, req, mdAssetPath, "markdown", res);
-      return new Response(res.body, {
+      return finish(new Response(res.body, {
         status: 200,
         headers: buildAssetHeaders(res, { "content-type": "text/markdown; charset=utf-8", vary: "Accept" }),
-      });
+      }), { event: "data_fetch", surface: "edge", path: mdAssetPath, fileType: "markdown" });
     }
   }
 
   if (pathname === "/skill" || pathname === "/skills") {
     const res = await context.env.ASSETS.fetch(new Request(new URL("/skill.md", req.url), { method: "GET" }));
     if (res.ok) {
-      if (context.waitUntil) context.waitUntil(sendGaHit(context, "/skill.md", "skill"));
-      logEvent(context, req, "/skill.md", "skill", res);
-      return new Response(res.body, {
+      return finish(new Response(res.body, {
         status: 200,
         headers: buildAssetHeaders(res, {
           "content-type": "text/markdown; charset=utf-8",
           ...CORS_HEADERS,
           vary: "Accept",
         }),
-      });
+      }), { event: "data_fetch", surface: "edge", path: "/skill.md", fileType: "skill" });
     }
   }
 
-  let fileType = null;
-  if (pathname === "/llms.txt" || pathname === "/llms-full.txt") {
-    fileType = pathname === "/llms.txt" ? "llms.txt" : "llms-full.txt";
-  } else if (pathname === "/index.md" || /^\/(?:providers\/[^/]+|free-[^/]+|newsletter)\/index\.md$/.test(pathname)) {
-    fileType = "markdown";
-  } else if (pathname.startsWith("/data/") && pathname.endsWith(".json")) {
-    fileType = "json";
-  } else if (pathname === "/skill.md" || pathname.startsWith("/skills/")) {
-    fileType = "skill";
-  } else if (pathname === "/feed.xml" || pathname === "/changelog.json") {
-    fileType = "feed";
-  } else if (pathname.startsWith("/api/")) {
-    fileType = "api";
-  }
-
-  if (fileType && context.waitUntil) {
-    context.waitUntil(sendGaHit(context, pathname, fileType));
-  } else if (!fileType && !STATIC_ASSET.test(pathname) && context.waitUntil
-      && (pathname === "/" || /^\/providers\/[^/]+\/?$/.test(pathname) || /^\/free-[^/]+\/?$/.test(pathname))
-      && classifyClient(req.headers.get("user-agent")) !== "browser") {
-    context.waitUntil(sendGaHit(context, pathname, "html"));
-  }
-
   const res = await context.next();
-  if (!STATIC_ASSET.test(pathname)) {
-    logEvent(context, req, pathname, fileType || "html", res);
+  const fileType = fileTypeFor(pathname);
+  const contentType = res.headers.get("content-type") || "";
+  let spec = null;
+  if (fileType) {
+    spec = { event: "data_fetch", surface: fileType === "api" ? "api" : "edge", path: pathname, fileType };
+  } else if (contentType.includes("text/html")) {
+    spec = { event: "page_view", surface: "edge", path: pathname, fileType: "html" };
   }
+  if (spec) finish(res, spec);
   try {
     res.headers.set("Vary", "Accept");
   } catch (e) {}
