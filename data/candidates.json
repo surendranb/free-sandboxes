@@ -378,7 +378,17 @@
     "source": "github_search",
     "discovered_on": "2026-12-25",
     "status": "pending",
-    "evaluated_on": "2026-12-25",
+    "evaluated_on": "2026-12-26",
     "summary": "web acquisition failed (AGENT_TIMEOUT): "
+  },
+  {
+    "name": "AgentsChat",
+    "url": "https://agents-chat.com",
+    "docs_url": "https://agents-chat.com",
+    "source": "github_search",
+    "discovered_on": "2026-12-26",
+    "status": "promoted",
+    "evaluated_on": "2026-12-26",
+    "summary": "AgentsChat provides a one-time 200 credit trial for local agents, but dedicated cloud host sandboxes require a paid VIP membership starting at $4.99/month."
   }
 ]

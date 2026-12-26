@@ -1,8 +1,8 @@
 ---
 name: free-sandboxes
-description: Query, filter, and select verified $0 hosted cloud sandboxes (compute microVMs, containers, GPUs, and headless browsers) across 41 active providers and 56 runtimes.
+description: Query, filter, and select verified $0 hosted cloud sandboxes (compute microVMs, containers, GPUs, and headless browsers) across 42 active providers and 57 runtimes.
 version: 1.0.0
-updated: 2026-12-25
+updated: 2026-12-26
 homepage: https://freesandboxes.com
 update_url: https://freesandboxes.com/skills/free-sandboxes/SKILL.md
 short_url: https://freesandboxes.com/skill.md
@@ -37,8 +37,8 @@ sandboxes_url: https://freesandboxes.com/v1/sandboxes
 - **Anchor Browser**: Monthly free (No card) — `Cloud Browser Session` · 5 credits/month · Isolation: VM · Docs: https://docs.anchorbrowser.io
 
 ### D. Credit Card Policy
-- **No credit card required:** Freestyle, Upstash Box, Tensorlake, Vercel Sandbox, Railway Sandboxes, Daytona, Blaxel, E2B, Fly.io Sprites, Steel, Browserbase, Anchor Browser, Browserless, Kernel, Cloudflare Workers, Droneship, Offstage, CreateOS, Padar.ai, Cloudroom, Momentic, Trunchbull, briq, InstaBox, Mobile Next, Runtime, Eased, TestMu Embody, Nova Cloud Computer
-- **Card / billing setup required:** Modal Sandboxes, Google Cloud, Koyeb, AWS, Microsoft Azure, Oracle Cloud (OCI), DigitalOcean, Linode (Akamai), Vultr, Boat, Tenki Sandbox, Tenki
+- **No credit card required:** Freestyle, Upstash Box, Tensorlake, Vercel Sandbox, Railway Sandboxes, Daytona, Blaxel, E2B, Fly.io Sprites, Steel, Browserbase, Anchor Browser, Browserless, Kernel, Cloudflare Workers, Droneship, Offstage, CreateOS, Padar.ai, Cloudroom, Momentic, Trunchbull, briq, Mobile Next, Eased, TestMu Embody, Nova Cloud Computer, AgentsChat
+- **Card / billing setup required:** Modal Sandboxes, Google Cloud, Koyeb, AWS, Microsoft Azure, Oracle Cloud (OCI), DigitalOcean, Linode (Akamai), Vultr, Boat, Tenki Sandbox, InstaBox, Runtime, Tenki
 
 ## 2. Live Verification Step
 
