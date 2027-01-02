@@ -48,7 +48,7 @@ Verified `2027-01-02` · `43` active providers · `59` active runtimes.
 | [AgentsChat](https://agents-chat.com) | Monthly free | compute, macos, persistent_fs | Container | 0 platform Credits with your own subscription | Not published | 10 local agents | No card |
 | [Luxor Sandbox](https://luxor.ai/docs/sandbox/sdk) | Trial credits | compute, persistent_fs, checkpoints | Firecracker | $100 in free credits | Not published | Up to 250 vCPUs | Card required |
 | [Homemade](https://www.homemade.dev/) | Monthly free | compute, persistent_fs, checkpoints | VM | 20 vCPU-hours a month (10 hours on tiny or 40 on nano) | Not published | 1 computer at a time | No card |
-| [ChronoVM](https://chronovm.com) | Trial credits | compute, browser, gpu, persistent_fs, checkpoints | Firecracker | $5 free starter credit | Unlimited | 2 concurrent sandboxes | No card |
+| [ChronoVM](https://chronovm.com) | Trial credits | compute, browser, gpu, persistent_fs, checkpoints | KVM | $5 free starter credit | Unlimited | 2 concurrent sandboxes | No card |
 
 ## Agent Endpoints
 - `https://freesandboxes.com/v1/sandboxes` — Machine JSON list of active runtimes

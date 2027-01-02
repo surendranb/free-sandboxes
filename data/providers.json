@@ -2768,16 +2768,19 @@
     {
       "name": "ChronoVM",
       "url": "https://chronovm.com",
-      "docs_url": "https://chronovm.com",
+      "docs_url": "https://chronovm.com/docs/mcp",
       "free_type": "Trial credits",
       "access_method": "api_key",
       "sdk_languages": [
+        "python",
+        "typescript",
+        "rust",
         "rest"
       ],
       "card_required": false,
       "status": "active",
       "failure_streak": 0,
-      "notes": "Paid tiers include Builder ($29/mo), Pro ($149/mo), and Scale ($999/mo) with higher concurrency and elastic burst capabilities.",
+      "notes": "Bare-metal AMD Zen 5 Linux 6.12 KVM microVMs (~12-15 ms TTI, live Merkle CoW forks, $0.00/hr idle sleep). Also supports zero-browser $0.25 autonomous agent trials via POST https://chronovm.com/edge/v1/agent/trial or MCP tool mint_agent_trial_key.",
       "sandboxes": [
         {
           "name": "Free Starter",
@@ -2790,7 +2793,7 @@
             "persistent_fs",
             "checkpoints"
           ],
-          "isolation": "Firecracker",
+          "isolation": "KVM",
           "vcpu": "Up to 4 vCPU",
           "ram": "8 GiB",
           "disk": "Not published",
@@ -2810,7 +2813,7 @@
             "compute",
             "persistent_fs"
           ],
-          "isolation": "Firecracker",
+          "isolation": "KVM",
           "vcpu": "2 vCPU",
           "ram": "2 GiB",
           "disk": "Not published",
