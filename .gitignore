@@ -1,7 +1,4 @@
-__pycache__/
-*.py[cod]
-*.tmp
-.DS_Store
-.wrangler/
 dist/
-.env
+__pycache__/
+*.pyc
+.wrangler/
