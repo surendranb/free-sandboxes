@@ -1,6 +1,6 @@
 ---
 name: free-sandboxes
-description: Query, filter, and select verified $0 hosted cloud sandboxes (compute microVMs, containers, GPUs, and headless browsers) across 43 active providers and 59 runtimes.
+description: Query, filter, and select verified $0 hosted cloud sandboxes (compute microVMs, containers, GPUs, and headless browsers) across 44 active providers and 60 runtimes.
 version: 1.0.0
 updated: 2027-01-02
 homepage: https://freesandboxes.com
@@ -37,7 +37,7 @@ sandboxes_url: https://freesandboxes.com/v1/sandboxes
 - **Anchor Browser**: Monthly free (No card) — `Cloud Browser Session` · 5 credits/month · Isolation: VM · Docs: https://docs.anchorbrowser.io
 
 ### D. Credit Card Policy
-- **No credit card required:** Freestyle, Upstash Box, Tensorlake, Vercel Sandbox, Railway Sandboxes, Daytona, Blaxel, E2B, Fly.io Sprites, Steel, Browserbase, Anchor Browser, Browserless, Kernel, Cloudflare Workers, Droneship, Offstage, CreateOS, Padar.ai, Cloudroom, Momentic, Trunchbull, briq, Mobile Next, Eased, TestMu Embody, Nova Cloud Computer, AgentsChat, Homemade, ChronoVM
+- **No credit card required:** Freestyle, Upstash Box, Tensorlake, Vercel Sandbox, Railway Sandboxes, Daytona, Blaxel, E2B, Fly.io Sprites, Steel, Browserbase, Anchor Browser, Browserless, Kernel, Cloudflare Workers, Droneship, Offstage, CreateOS, Padar.ai, Cloudroom, Momentic, Trunchbull, briq, Mobile Next, Eased, TestMu Embody, Nova Cloud Computer, AgentsChat, Homemade, ChronoVM, Corevelos
 - **Card / billing setup required:** Modal Sandboxes, Google Cloud, AWS, Microsoft Azure, Oracle Cloud (OCI), DigitalOcean, Linode (Akamai), Vultr, Boat, Tenki Sandbox, InstaBox, Tenki, Luxor Sandbox
 
 ## 2. Live Verification Step

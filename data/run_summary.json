@@ -1,6 +1,6 @@
 {
-  "run_id": "916884a1801c",
-  "timestamp": "2027-01-02T09:47:09.537976+00:00",
+  "run_id": "75ef00982a38",
+  "timestamp": "2027-01-02T10:15:44.073286+00:00",
   "entry_point": "nightly_ci",
   "model_cascade": [
     "gemini-3.5-flash-lite",
@@ -10,25 +10,15 @@
     "gemini-3.6-flash",
     "gemini-2.5-flash"
   ],
-  "audited": 3,
-  "active": 2,
+  "audited": 0,
+  "active": 0,
   "changed": 0,
-  "deprecated": 1,
+  "deprecated": 0,
   "inconclusive": 0,
   "discovered": 0,
-  "promoted": 1,
-  "routes": {
-    "web": {
-      "audited": 3,
-      "active": 2,
-      "changed": 0,
-      "deprecated": 1,
-      "inconclusive": 0
-    }
-  },
-  "contradictions": [
-    "cloudfield [DEPRECATED]: Deprecation or paywall flagged; preserved catalog pending corroboration."
-  ],
+  "promoted": 0,
+  "routes": {},
+  "contradictions": [],
   "night": {
     "verdict": "ok",
     "blocking": [],
@@ -39,193 +29,17 @@
       "coverage_48h": 1.0,
       "oldest_active_verified": "2027-01-02",
       "oldest_active_age_days": 0,
-      "audited": 3,
+      "audited": 0,
       "inconclusive": 0,
       "inconclusive_providers": [],
-      "browser_attempts": 2,
-      "browser_ok": 2,
+      "browser_attempts": 0,
+      "browser_ok": 0,
       "stale_providers": [],
-      "renamed": [
-        "skills"
-      ]
+      "renamed": []
     },
     "cleaned_fields": 0,
-    "api_budgets": {
-      "agent": {
-        "limits": {
-          "rpm": 54,
-          "tpm": 90000,
-          "rpd": 100
-        },
-        "requests": 2,
-        "tokens": 250118,
-        "peak_tokens_per_minute": 137935,
-        "waited_s": 0.0,
-        "throttled_by_api": 0
-      },
-      "decision:gemini-decision-1": {
-        "limits": {
-          "rpm": 180,
-          "tpm": 45000,
-          "rpd": 10000
-        },
-        "requests": 0,
-        "tokens": 0,
-        "peak_tokens_per_minute": 0,
-        "waited_s": 0.0,
-        "throttled_by_api": 0
-      },
-      "decision:gemini-decision-2": {
-        "limits": {
-          "rpm": 180,
-          "tpm": 45000,
-          "rpd": 10000
-        },
-        "requests": 5,
-        "tokens": 10582,
-        "peak_tokens_per_minute": 6495,
-        "waited_s": 0.0,
-        "throttled_by_api": 0
-      },
-      "text:gemini-2.5-flash": {
-        "limits": {
-          "rpm": 4,
-          "tpm": 225000,
-          "rpd": 20
-        },
-        "requests": 0,
-        "tokens": 0,
-        "peak_tokens_per_minute": 0,
-        "waited_s": 0.0,
-        "throttled_by_api": 0
-      },
-      "text:gemini-3.1-flash-lite": {
-        "limits": {
-          "rpm": 13,
-          "tpm": 225000,
-          "rpd": 500
-        },
-        "requests": 0,
-        "tokens": 0,
-        "peak_tokens_per_minute": 0,
-        "waited_s": 0.0,
-        "throttled_by_api": 0
-      },
-      "text:gemini-3.5-flash-lite": {
-        "limits": {
-          "rpm": 13,
-          "tpm": 225000,
-          "rpd": 500
-        },
-        "requests": 3,
-        "tokens": 10560,
-        "peak_tokens_per_minute": 5702,
-        "waited_s": 0.0,
-        "throttled_by_api": 1
-      },
-      "text:gemini-3.6-flash": {
-        "limits": {
-          "rpm": 4,
-          "tpm": 225000,
-          "rpd": 20
-        },
-        "requests": 0,
-        "tokens": 0,
-        "peak_tokens_per_minute": 0,
-        "waited_s": 0.0,
-        "throttled_by_api": 0
-      },
-      "text:gemma-4-26b-a4b-it": {
-        "limits": {
-          "rpm": 27,
-          "tpm": 14400,
-          "rpd": 14400
-        },
-        "requests": 0,
-        "tokens": 0,
-        "peak_tokens_per_minute": 0,
-        "waited_s": 0.0,
-        "throttled_by_api": 0
-      },
-      "text:gemma-4-31b-it": {
-        "limits": {
-          "rpm": 27,
-          "tpm": 14400,
-          "rpd": 14400
-        },
-        "requests": 0,
-        "tokens": 0,
-        "peak_tokens_per_minute": 0,
-        "waited_s": 0.0,
-        "throttled_by_api": 0
-      }
-    },
+    "api_budgets": {},
     "newly_stale": []
   },
-  "results": [
-    {
-      "provider": "skills",
-      "route": "web",
-      "acquisition_mode": "llms_md",
-      "ok": true,
-      "status": "active",
-      "is_free_active": true,
-      "summary": "Corevelos provides a hardware-isolated microVM runtime for agents and apps with a 14-day Free Trial offering 1 vCPU, 2 GiB RAM, 1 active VM, and 5-minute idle auto-pause.",
-      "duration_s": 4.05,
-      "error_code": null,
-      "agent_meta": {
-        "acquisition_mode": "llms_md"
-      },
-      "write_applied": true,
-      "review_required": false,
-      "review_reason": "",
-      "sandboxes_before": 0,
-      "sandboxes_after": 1,
-      "renamed_from": "skills"
-    },
-    {
-      "provider": "cloudfield",
-      "route": "web",
-      "acquisition_mode": "llms_then_chrome",
-      "ok": true,
-      "status": "deprecated",
-      "is_free_active": false,
-      "summary": "Decision gate rejected $0 free eligibility (p_free=0.1629921667012524, p_cloud=0.11348053340448323).",
-      "duration_s": 94.77,
-      "error_code": null,
-      "agent_meta": {
-        "acquisition_mode": "antigravity_chrome",
-        "steps": 16,
-        "attempts": 1
-      },
-      "write_applied": false,
-      "review_required": true,
-      "review_reason": "Deprecation or paywall flagged; preserved catalog pending corroboration.",
-      "sandboxes_before": 0,
-      "sandboxes_after": 0,
-      "renamed_from": ""
-    },
-    {
-      "provider": "CreateOS",
-      "route": "web",
-      "acquisition_mode": "antigravity_chrome",
-      "ok": true,
-      "status": "active",
-      "is_free_active": true,
-      "summary": "CreateOS provides Firecracker-isolated micro-VM and browser sandboxes through the createos.sh domain, offering 500 free trial credits for new accounts with a 1 vCPU / 1 GiB RAM / 10 GiB disk limit.",
-      "duration_s": 266.22,
-      "error_code": null,
-      "agent_meta": {
-        "acquisition_mode": "antigravity_chrome",
-        "steps": 18,
-        "attempts": 1
-      },
-      "write_applied": true,
-      "review_required": false,
-      "review_reason": "",
-      "sandboxes_before": 1,
-      "sandboxes_after": 1,
-      "renamed_from": ""
-    }
-  ]
+  "results": []
 }

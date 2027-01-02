@@ -2,7 +2,7 @@
 
 > Free hosted cloud sandboxes you can build and run agents with: grab an API key or CLI login and spin up microVMs, containers, GPUs, or headless browsers for $0. Self-hosted runtimes and pay-from-minute-one sandboxes are excluded.
 
-Verified `2027-01-02` · `43` active providers · `59` active runtimes.
+Verified `2027-01-02` · `44` active providers · `60` active runtimes.
 
 | Provider | Free type | Capabilities | Isolation | Headline allowance | Max session | Concurrency | Card? |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -49,6 +49,7 @@ Verified `2027-01-02` · `43` active providers · `59` active runtimes.
 | [Luxor Sandbox](https://luxor.ai/docs/sandbox/sdk) | Trial credits | compute, persistent_fs, checkpoints | Firecracker | $100 in free credits | Not published | Up to 250 vCPUs | Card required |
 | [Homemade](https://www.homemade.dev/) | Monthly free | compute, persistent_fs, checkpoints | VM | 20 vCPU-hours a month (10 hours on tiny or 40 on nano) | Not published | 1 computer at a time | No card |
 | [ChronoVM](https://chronovm.com) | Trial credits | compute, browser, gpu, persistent_fs, checkpoints | Firecracker | $5 free starter credit | Unlimited | 2 concurrent sandboxes | No card |
+| [Corevelos](https://corevelos.com) | Time-limited trial | compute, persistent_fs | KVM | 14-day free trial | 1h hard VM lifetime | 1 active VM | No card |
 
 ## Agent Endpoints
 - `https://freesandboxes.com/v1/sandboxes` — Machine JSON list of active runtimes
