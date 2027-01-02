@@ -46,6 +46,7 @@ def max_verified(rows=None) -> str:
 
 
 VERIFIED_MAX = max_verified(ROWS)
+YEAR = datetime.now(timezone.utc).year  # titles roll over at New Year; never freeze a literal year
 DATA_VERSION = f"{VERIFIED_MAX}.{len(ROWS)}.{sum(len(p.get('sandboxes', [])) for p in ROWS)}"
 
 
@@ -398,7 +399,7 @@ FREE_PAGES_CONFIG = {
     },
     "free-tier-sandboxes": {
         "h1": "Free Tier Sandboxes — Every Verified $0 Cloud Sandbox Free Tier",
-        "title": "Free Tier Sandboxes — $0 Cloud Sandbox Free Tiers Compared (2026)",
+        "title": f"Free Tier Sandboxes — $0 Cloud Sandbox Free Tiers Compared ({YEAR})",
         "meta_desc": "Every verified cloud sandbox free tier in one table: recurring monthly $0 tiers, one-time trial credits, time-limited trials, and promo free offers, with credit card policy noted.",
         "filter_prov": lambda p: provider_is_active(p) and p.get("free_type") in CANONICAL_FREE_TYPES,
         "filter_sb": lambda p, s: True,
